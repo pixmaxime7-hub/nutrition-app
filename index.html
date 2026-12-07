@@ -947,12 +947,13 @@
   ===================================================================== */
   :root{
     --bg: #000000;
-    --surface: #0D0D0F;
-    --surface-soft: #17171A;
-    --line: #222226;
-    --ink: #F4F4F5;
-    --ink-dim: #A1A1AA;
-    --ink-faint: #67676F;
+    --surface: #151518;
+    --surface-soft: #1F1F24;
+    --line: #2D2D33;
+    --line-strong: #3C3C44;
+    --ink: #F7F7F8;
+    --ink-dim: #B4B4BC;
+    --ink-faint: #7C7C86;
 
     --protein: #FF6B4A;
     --protein-soft: rgba(255,107,74,0.14);
@@ -1215,6 +1216,153 @@
   .weight-delta span{ font-weight:500; color: var(--ink-faint); font-size:12px; }
   .weight-input-row{ align-items:center; margin-top: 4px; }
   .weight-input-row .btn{ margin:0; }
+
+  /* Fiches techniques */
+  .tech-info{
+    display:inline-flex; align-items:center; justify-content:center; vertical-align: 2px;
+    width:18px; height:18px; border-radius:50%; margin-left:6px; padding:0;
+    border:1px solid var(--line-strong, #3A3A40); background: transparent; color: var(--ink-dim);
+    font: italic 700 11px/1 Georgia, 'Times New Roman', serif;
+  }
+  .tech-info:active{ background: var(--brand-soft); color: var(--brand); border-color: var(--brand); }
+  .label-with-info{ display:flex !important; align-items:center; }
+  .tech-info-form{ margin-left:8px; }
+  .tech-sheet{ animation: sheetUp 0.28s cubic-bezier(.2,.8,.2,1); }
+  @keyframes sheetUp{ from{ transform: translateY(40px); opacity:0; } to{ transform:none; opacity:1; } }
+  .tech-muscles{ display:flex; flex-wrap:wrap; gap:6px; margin: 2px 0 14px; }
+  .tech-muscles span{ font-size:11.5px; font-weight:600; color: var(--brand); background: var(--brand-soft); border-radius: 999px; padding: 4px 10px; }
+  .tech-figure-wrap{ background: radial-gradient(120% 90% at 50% 0%, #1B1D1C 0%, #0E0F0F 70%); border:1px solid var(--line); border-radius: 16px; padding: 10px 10px 6px; margin-bottom: 16px; }
+  .tech-figure{ width:100%; height:auto; display:block; }
+  .tech-figure-cap{ text-align:center; font-size:10.5px; color: var(--ink-faint); letter-spacing:0.08em; text-transform:uppercase; margin-top: 2px; }
+  .fig{ stroke: #F4F4F5; stroke-width: 5; stroke-linecap: round; }
+  .fig-back .fig{ stroke: #6B6B73; }
+  .fig-head{ fill: #F4F4F5; }
+  .fig-ground{ stroke: #2E2E34; stroke-width: 1.5; }
+  .fig-prop{ fill: #3A3A42; }
+  .fig-prop-l{ stroke: #3A3A42; stroke-width: 3; stroke-linecap: round; }
+  .fig-prop-w{ stroke: #55555E; stroke-width: 4; stroke-linecap: round; }
+  .fig-cable{ stroke: #7C7C86; stroke-width: 1.4; stroke-dasharray: 3 3; }
+  .fig-plate{ fill: var(--brand); opacity: 0.95; }
+  .fig-hub{ fill: #000; }
+  .fig-db{ fill: var(--brand); }
+  .tech-steps{ margin: 0 0 16px; padding: 0; list-style: none; counter-reset: step; }
+  .tech-steps li{ counter-increment: step; position:relative; padding: 9px 0 9px 36px; font-size: 14px; line-height: 1.45; color: var(--ink); border-bottom: 1px solid var(--line); }
+  .tech-steps li:last-child{ border-bottom:none; }
+  .tech-steps li::before{ content: counter(step); position:absolute; left:0; top:9px; width:24px; height:24px; border-radius:50%; background: var(--surface-soft); border:1px solid var(--line); color: var(--ink-dim); font-size:12px; font-weight:700; display:flex; align-items:center; justify-content:center; }
+  .tech-video{ display:flex; gap:12px; align-items:center; text-decoration:none; background: var(--surface-soft); border:1px solid var(--line); border-radius: 14px; padding: 10px; color: var(--ink); }
+  .tech-video:active{ background: var(--line); }
+  .tech-thumb{ position:relative; width: 112px; aspect-ratio: 16/9; border-radius: 9px; background: #111 center/cover no-repeat; flex-shrink:0; display:flex; align-items:center; justify-content:center; }
+  .tech-thumb-empty{ background: linear-gradient(135deg, #2a0f0f, #3b1212); }
+  .tech-play{ width:30px; height:30px; border-radius:50%; background: rgba(255,0,0,0.92); color:#fff; font-size:11px; display:flex; align-items:center; justify-content:center; padding-left:2px; }
+  .tech-vtext{ display:flex; flex-direction:column; gap:3px; min-width:0; }
+  .tech-vtext b{ font-size: 14px; }
+  .tech-vtext span{ font-size: 12px; color: var(--ink-dim); line-height:1.35; }
+  .tech-vtext em{ font-style:normal; font-size: 11px; color: var(--ink-faint); }
+
+  /* Cartes plus lisibles sur fond noir */
+  .card{
+    background: linear-gradient(180deg, #19191D 0%, #131316 100%);
+    border: 1px solid rgba(255,255,255,0.11);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.05), 0 8px 24px -16px rgba(0,0,0,0.9);
+  }
+  .history-day, .food-item, .session-row, .repeat-meal, .quick-chip, .cat-tab, .scan-btn{
+    background: #17171B; border: 1px solid rgba(255,255,255,0.11);
+  }
+  .goal-chip, .stat-box, .macro-ring-item, .legend-item, .exo-entry, .rpe-summary, .last-hint{
+    background: var(--surface-soft); border: 1px solid rgba(255,255,255,0.08);
+  }
+  .portion-sheet{ background: #141417; border-color: rgba(255,255,255,0.12); }
+  .meal-entry, .micro-row, .analysis-list li{ border-bottom-color: rgba(255,255,255,0.07); }
+  .card-title{ color: #8E8E98; }
+  .field input, .field select, .search-wrap input{ background: #1C1C21; border-color: rgba(255,255,255,0.12); }
+
+  /* Écran d'ouverture */
+  .intro{ position:fixed; inset:0; background:#000; display:flex; flex-direction:column; align-items:center; justify-content:center; z-index:100; overflow:hidden; cursor:pointer; }
+  .intro.intro-out{ animation: introOut 0.38s ease forwards; }
+  @keyframes introOut{ to{ opacity:0; transform: scale(1.04); filter: blur(4px); } }
+  .intro-glow{ position:absolute; width:340px; height:340px; border-radius:50%; background: radial-gradient(circle, rgba(52,211,153,0.28) 0%, rgba(52,211,153,0.06) 45%, transparent 70%); opacity:0; animation: glowIn 1.6s ease 0.6s forwards; }
+  @keyframes glowIn{ 0%{ opacity:0; transform:scale(0.6); } 60%{ opacity:1; transform:scale(1.08); } 100%{ opacity:0.75; transform:scale(1); } }
+  .intro-logo{ width:112px; height:112px; position:relative; margin-bottom: 26px; }
+  .intro-logo svg{ width:100%; height:100%; overflow:visible; }
+  .intro-ring{ fill:none; stroke: rgba(255,255,255,0.14); stroke-width:0.35; stroke-dasharray:1; stroke-dashoffset:1; animation: draw 1.1s cubic-bezier(.6,0,.2,1) 0.05s forwards; }
+  .leaf-outline{ fill:none; stroke:#7CF0C0; stroke-width:0.45; stroke-linejoin:round; stroke-dasharray:1; stroke-dashoffset:1; animation: draw 0.9s cubic-bezier(.6,0,.2,1) 0.15s forwards, fadeOutStroke 0.4s ease 1.05s forwards; }
+  .leaf-vein{ fill:none; stroke:#000; stroke-width:1.05; stroke-linecap:round; stroke-dasharray:1; stroke-dashoffset:1; animation: draw 0.45s ease-out 0.95s forwards; }
+  @keyframes draw{ to{ stroke-dashoffset:0; } }
+  @keyframes fadeOutStroke{ to{ opacity:0; } }
+  .leaf-piece{ opacity:0; transform-box: fill-box; transform-origin: center; }
+  .leaf-piece-a{ animation: pieceA 0.75s cubic-bezier(.2,.9,.25,1.15) 0.45s forwards; }
+  .leaf-piece-b{ animation: pieceB 0.75s cubic-bezier(.2,.9,.25,1.15) 0.55s forwards; }
+  @keyframes pieceA{ from{ opacity:0; transform: translate(-7px,-7px) rotate(-18deg) scale(0.7); } to{ opacity:1; transform:none; } }
+  @keyframes pieceB{ from{ opacity:0; transform: translate(7px,7px) rotate(18deg) scale(0.7); } to{ opacity:1; transform:none; } }
+  .intro-logo::after{ content:''; position:absolute; inset:-6px; border-radius:50%; box-shadow: 0 0 0 0 rgba(52,211,153,0.5); animation: pulseRing 1s ease-out 1.15s; }
+  @keyframes pulseRing{ 0%{ box-shadow: 0 0 0 0 rgba(52,211,153,0.45); } 100%{ box-shadow: 0 0 0 26px rgba(52,211,153,0); } }
+  .intro-word{ margin:0; font-size: 34px; font-weight: 800; letter-spacing: -0.035em; color: var(--ink); display:flex; }
+  .intro-word span{ display:inline-block; opacity:0; transform: translateY(14px); animation: letterUp 0.5s cubic-bezier(.2,.8,.2,1) forwards; }
+  .intro-word span.accent{ color: var(--brand); }
+  @keyframes letterUp{ to{ opacity:1; transform:none; } }
+  .intro-hello{ margin: 14px 0 0; font-size: 17px; color: var(--ink-dim); opacity:0; animation: helloIn 0.7s ease 1.55s forwards; }
+  .intro-hello b{ color: var(--ink); font-weight:700; }
+  .intro-tag{ position:absolute; bottom: calc(40px + env(safe-area-inset-bottom)); margin:0; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-faint); opacity:0; animation: helloIn 0.8s ease 1.8s forwards; }
+  @keyframes helloIn{ from{ opacity:0; transform: translateY(6px); } to{ opacity:1; transform:none; } }
+  @media (prefers-reduced-motion: reduce){ .intro *{ animation-duration: 0.01ms !important; animation-delay: 0s !important; } }
+
+  /* Profil détaillé */
+  .form-section{ font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--brand); margin: 20px 0 10px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.08); }
+  .calc-details{ margin-top: 14px; background: var(--surface-soft); border: 1px solid rgba(255,255,255,0.08); border-radius: 13px; padding: 2px 14px; }
+  .calc-details summary{ cursor:pointer; list-style:none; padding: 12px 0; font-size: 13.5px; font-weight: 600; color: var(--ink); display:flex; justify-content:space-between; align-items:center; }
+  .calc-details summary::-webkit-details-marker{ display:none; }
+  .calc-details summary::after{ content:'›'; font-size: 20px; color: var(--ink-faint); transition: transform 0.2s ease; }
+  .calc-details[open] summary::after{ transform: rotate(90deg); }
+  .calc-rows div{ display:flex; justify-content:space-between; gap: 10px; padding: 7px 0; font-size: 13px; color: var(--ink-dim); border-top: 1px solid rgba(255,255,255,0.06); }
+  .calc-rows div span em{ display:block; font-style:normal; font-size: 11px; color: var(--ink-faint); }
+  .calc-rows b{ color: var(--ink); white-space: nowrap; }
+  .calc-rows .calc-total{ color: var(--ink); font-weight: 700; }
+  .calc-rows .calc-total b{ color: var(--brand); }
+  .calc-macros{ display:grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin: 10px 0 4px; }
+  .calc-macros div{ background: #141417; border-radius: 10px; padding: 9px; text-align:center; display:flex; flex-direction:column; gap: 2px; }
+  .calc-macros b{ font-size: 15px; }
+  .calc-macros span{ font-size: 11px; color: var(--ink-faint); }
+  .calc-details .chart-note{ padding-bottom: 12px; }
+
+  /* Bilan de la journée */
+  .review-open{ width:100%; display:flex; align-items:center; gap:12px; text-align:left; margin-bottom:14px;
+    background: linear-gradient(135deg, rgba(52,211,153,0.12), rgba(52,211,153,0.03)); border:1px solid rgba(52,211,153,0.35);
+    border-radius: 16px; padding: 14px; color: var(--ink); }
+  .review-open > span:nth-child(2){ display:flex; flex-direction:column; gap:2px; flex:1; }
+  .review-open b{ font-size: 14.5px; }
+  .review-open > span:nth-child(2) span{ font-size: 12px; color: var(--ink-dim); }
+  .review-open-icon{ width:34px; height:34px; border-radius:10px; background: var(--brand); color: var(--on-brand); display:flex; align-items:center; justify-content:center; font-size:16px; flex-shrink:0; }
+  .review-chev{ font-size: 22px; color: var(--ink-faint); }
+  .review-score{ display:flex; align-items:center; gap: 14px; margin-bottom: 14px; }
+  .review-ring{ --pct: 0; width:62px; height:62px; border-radius:50%; flex-shrink:0; display:flex; align-items:center; justify-content:center;
+    background: conic-gradient(var(--brand) calc(var(--pct) * 1%), rgba(255,255,255,0.08) 0); position:relative; }
+  .review-ring::before{ content:''; position:absolute; inset:6px; border-radius:50%; background:#151518; }
+  .review-ring span{ position:relative; font-size: 18px; font-weight: 800; }
+  .review-ring small{ font-size: 11px; color: var(--ink-faint); font-weight:600; }
+  .review-headline{ font-size: 16px; font-weight: 700; }
+  .review-sub{ font-size: 12.5px; color: var(--ink-dim); line-height: 1.45; margin-top: 3px; }
+  .review-oks{ display:flex; flex-wrap:wrap; gap:6px; margin-bottom: 12px; }
+  .review-oks span{ font-size: 11.5px; font-weight: 600; color: var(--brand); background: var(--brand-soft); border-radius: 999px; padding: 4px 10px; }
+  .review-oks span.margin{ color: #C8E9DA; background: rgba(52,211,153,0.08); }
+  .review-oks em{ font-style: normal; font-weight: 500; opacity: 0.75; }
+  .review-gap{ border-top: 1px solid rgba(255,255,255,0.08); padding: 14px 0 4px; }
+  .review-gap-head{ display:flex; justify-content:space-between; align-items:baseline; gap:8px; flex-wrap:wrap; }
+  .review-gap-head b{ font-size: 14.5px; }
+  .review-gap-head span{ font-size: 12px; color: var(--ink-dim); }
+  .review-gap-head strong{ color: var(--carbs); font-weight: 700; }
+  .review-gap.severe .review-gap-head strong{ color: var(--danger); }
+  .review-bar{ height: 6px; border-radius: 4px; background: rgba(255,255,255,0.07); margin: 8px 0; overflow:hidden; }
+  .review-bar i{ display:block; height:100%; background: var(--carbs); border-radius: 4px; }
+  .review-gap.severe .review-bar i{ background: var(--danger); }
+  .review-tip{ font-size: 12.5px; color: var(--ink-dim); line-height: 1.45; margin-bottom: 10px; }
+  .review-foods{ display:flex; flex-direction:column; gap:6px; margin-bottom: 8px; }
+  .review-food{ display:flex; align-items:center; gap:10px; text-align:left; background: var(--surface-soft); border:1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 9px 9px 9px 12px; color: var(--ink); }
+  .review-food:active{ transform: scale(0.98); }
+  .rf-name{ font-size: 13.5px; font-weight: 600; flex: 1; min-width: 0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .rf-meta{ font-size: 11.5px; color: var(--ink-faint); white-space: nowrap; }
+  .review-excess{ margin-top: 10px; font-size: 12.5px; color: var(--ink-dim); background: var(--danger-soft); border:1px solid rgba(248,113,113,0.25); border-radius: 12px; padding: 10px 12px; line-height: 1.45; }
+  .review-excess b{ color: var(--danger); margin-right: 4px; }
+  @media (max-width: 380px){ .review-food{ flex-wrap: wrap; } .rf-meta{ order: 3; width: 100%; } }
 
   /* Adaptation à chaque taille d'écran */
   @media (max-width: 360px){
@@ -1929,6 +2077,9 @@
     scanMsg: '',
     macroRange: 7,
     justAddedExoId: null,
+    techExercise: null,
+    reviewOpen: false,
+    reviewAll: false,
     customFoodOpen: false,
     customFoodCategory: 'aliment',
     theme: { ...DEFAULT_THEME },
@@ -1970,39 +2121,92 @@
   /* ---------------------------------------------------------------------
      CALCUL DES OBJECTIFS
   --------------------------------------------------------------------- */
+  /*  Calcul des besoins (références : Mifflin-St Jeor / Katch-McArdle pour
+      le métabolisme de base, ISSN 2017 et Helms 2014 pour les protéines,
+      ANSES pour les lipides et les fibres).
+      Compatible avec les anciens profils (champ « activite » seul).        */
+  const JOB_PAL = { bureau: 1.3, mixte: 1.45, debout: 1.55, physique: 1.75 };
+  const SPORT_MET = { muscu: 5, mixte: 6.5, endurance: 8 };
+  const RATE_KG = { perte: { doux: 0.25, modere: 0.5, rapide: 0.75 }, prise: { propre: 0.2, standard: 0.35 } };
+  const LEGACY_ACTIVITY = {
+    sedentaire: { job:'bureau', sessions:0 }, leger: { job:'bureau', sessions:2 },
+    modere: { job:'bureau', sessions:4 }, actif: { job:'mixte', sessions:6 }, tresActif: { job:'physique', sessions:6 },
+  };
+
   function computeTargets(p){
-    const bmr = p.sexe === 'homme'
-      ? 10*p.poids + 6.25*p.taille - 5*p.age + 5
-      : 10*p.poids + 6.25*p.taille - 5*p.age - 161;
-
-    const activityMap = { sedentaire:1.2, leger:1.375, modere:1.55, actif:1.725, tresActif:1.9 };
-    const tdee = bmr * (activityMap[p.activite] || 1.2);
-
-    let calories;
-    if (p.objectif === 'perte') calories = tdee * 0.8;
-    else if (p.objectif === 'prise') calories = tdee * 1.15;
-    else calories = tdee;
-
-    const proteinPerKg = p.objectif === 'perte' ? 2.2 : (p.objectif === 'prise' ? 2.0 : 1.8);
-    const protein = proteinPerKg * p.poids;
-    const fat = (calories * 0.25) / 9;
-    const carbs = Math.max((calories - protein*4 - fat*9) / 4, 0);
-
     const isMan = p.sexe === 'homme';
+    const legacy = LEGACY_ACTIVITY[p.activite] || LEGACY_ACTIVITY.modere;
+    const job = p.metier || legacy.job;
+    const sessions = p.seances != null ? Number(p.seances) : legacy.sessions;
+    const duration = Number(p.dureeSeance) || 60;
+    const sport = p.typeSport || 'muscu';
+    const bf = Number(p.masseGrasse) > 3 && Number(p.masseGrasse) < 60 ? Number(p.masseGrasse) : null;
+    const lbm = bf ? p.poids * (1 - bf / 100) : null;
+
+    // 1. Métabolisme de base
+    const bmr = lbm
+      ? 370 + 21.6 * lbm
+      : (isMan ? 10*p.poids + 6.25*p.taille - 5*p.age + 5 : 10*p.poids + 6.25*p.taille - 5*p.age - 161);
+
+    // 2. Dépense quotidienne : vie de tous les jours + sport (lissé sur la semaine)
+    const daily = bmr * (JOB_PAL[job] || 1.3);
+    const sportKcal = sessions * ((SPORT_MET[sport] || 5) - 1) * p.poids * (duration / 60) / 7;
+    const steps = Number(p.pas) || 0;
+    const stepsKcal = steps > 7000 ? (steps - 7000) * 0.04 * (p.poids / 75) : 0;   // au-delà d'un niveau « normal » de marche
+    const tdee = daily + sportKcal + stepsKcal;
+
+    // 3. Ajustement selon l'objectif et le rythme
+    const obj = p.objectif || 'maintien';
+    let adjust = 0;
+    if(obj === 'perte'){
+      const rate = RATE_KG.perte[p.rythme] || RATE_KG.perte.modere;
+      adjust = -Math.min(rate * 7700 / 7, tdee * 0.25);            // jamais plus de 25 % de déficit
+    } else if(obj === 'prise'){
+      const rate = RATE_KG.prise[p.rythme] || RATE_KG.prise.propre;
+      adjust = rate * 7700 / 7 * 0.6;                                // une partie du surplus sert à construire du muscle
+    } else if(obj === 'recompo'){
+      adjust = -tdee * 0.08;
+    }
+    let calories = tdee + adjust;
+    calories = Math.max(calories, isMan ? 1500 : 1200);
+
+    // 4. Protéines
+    let protein;
+    if(lbm){
+      const perLbm = obj === 'perte' ? 2.6 : obj === 'recompo' ? 2.5 : obj === 'prise' ? 2.2 : 2.0;
+      protein = perLbm * lbm;
+    } else {
+      const perKg = obj === 'perte' ? 2.2 : obj === 'recompo' ? 2.1 : obj === 'prise' ? 1.8 : 1.6;
+      protein = perKg * p.poids;
+    }
+    if(sessions === 0) protein = Math.min(protein, 1.4 * p.poids);
+
+    // 5. Lipides : ~0,9 g/kg (1 g/kg pour les femmes), entre 20 % et 35 % des calories
+    let fat = (isMan ? 0.9 : 1.0) * p.poids;
+    fat = Math.min(Math.max(fat, calories * 0.20 / 9), calories * 0.35 / 9);
+
+    // 6. Glucides : le reste
+    const carbs = Math.max((calories - protein*4 - fat*9) / 4, 0);
 
     return {
       calories: Math.round(calories),
       protein: Math.round(protein),
       carbs: Math.round(carbs),
       fat: Math.round(fat),
-      fiber: isMan ? 38 : 25,
-      vitC: isMan ? 90 : 75,
-      iron: isMan ? 8 : 18,
-      calcium: 1000,
+      fiber: Math.round(Math.max(isMan ? 30 : 25, calories / 1000 * 14)),
+      vitC: isMan ? 110 : 95,
+      iron: isMan ? 11 : 16,
+      calcium: p.age < 25 ? 1000 : 950,
       vitD: 15,
-      potassium: 3400,
-      magnesium: isMan ? 400 : 310,
+      potassium: 3500,
+      magnesium: isMan ? 420 : 360,
       sodiumMax: 2300,
+      meta: {
+        bmr: Math.round(bmr), formula: lbm ? 'Katch-McArdle' : 'Mifflin-St Jeor',
+        daily: Math.round(daily), sport: Math.round(sportKcal + stepsKcal), tdee: Math.round(tdee),
+        adjust: Math.round(calories - tdee), lbm: lbm ? Math.round(lbm * 10) / 10 : null,
+        pKg: Math.round(protein / p.poids * 10) / 10, fKg: Math.round(fat / p.poids * 10) / 10, cKg: Math.round(carbs / p.poids * 10) / 10,
+      },
     };
   }
 
@@ -2350,15 +2554,52 @@
   function iconLeaf(){ return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20c8 0 14-6 14-14V4h-2C8 4 4 10 4 18v2Z"/><path d="M4 20 14 10"/></svg>`; }
 
   function renderSplash(){
+    const prenom = state.profile && state.profile.prenom ? state.profile.prenom.trim() : '';
+    const hour = new Date().getHours();
+    const hello = hour < 5 ? 'Bonne nuit' : hour < 18 ? 'Bonjour' : 'Bonsoir';
+    const leaf = 'M4 20c8 0 14-6 14-14V4h-2C8 4 4 10 4 18v2Z';
+    const word = 'NutriPanel';
+    scheduleIntroExit();
     return `
-      <div class="splash-wrap" data-action="enter-app">
-        <div class="splash-logo">${iconLeaf()}</div>
-        <h1 class="splash-title">Nutri<b>Panel</b></h1>
-        <p class="splash-tag">Ton suivi nutrition & entraînement</p>
-        <button class="btn splash-btn" data-action="enter-app">Appuyer pour continuer</button>
-        <div class="splash-hint">Touche l'écran pour ouvrir l'application</div>
+      <div class="intro" data-action="enter-app">
+        <div class="intro-glow"></div>
+        <div class="intro-logo">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <defs>
+              <linearGradient id="leafGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#7CF0C0"/><stop offset="1" stop-color="#1FA874"/>
+              </linearGradient>
+              <clipPath id="leafTop"><polygon points="0,0 24,0 24,0 4,20 0,20"/></clipPath>
+              <clipPath id="leafBot"><polygon points="4,20 24,0 24,24 0,24"/></clipPath>
+            </defs>
+            <circle class="intro-ring" cx="12" cy="12" r="11" pathLength="1"/>
+            <g class="leaf-piece leaf-piece-a"><path d="${leaf}" clip-path="url(#leafTop)" fill="url(#leafGrad)"/></g>
+            <g class="leaf-piece leaf-piece-b"><path d="${leaf}" clip-path="url(#leafBot)" fill="url(#leafGrad)"/></g>
+            <path class="leaf-outline" d="${leaf}" pathLength="1"/>
+            <path class="leaf-vein" d="M4 20 14 10" pathLength="1"/>
+          </svg>
+        </div>
+        <h1 class="intro-word">${word.split('').map((c, i) => `<span style="animation-delay:${0.95 + i * 0.045}s" class="${i >= 5 ? 'accent' : ''}">${c}</span>`).join('')}</h1>
+        <p class="intro-hello">${prenom ? `${hello}, <b>${escHtml(prenom)}</b>` : 'Bienvenue'}</p>
+        <p class="intro-tag">Nutrition · Entraînement · Progression</p>
       </div>
     `;
+  }
+
+  let introTimer = null;
+  function scheduleIntroExit(){
+    if(introTimer) return;
+    introTimer = setTimeout(() => { leaveIntro(); }, 2900);
+  }
+  function leaveIntro(){
+    clearTimeout(introTimer); introTimer = null;
+    if(state.screen !== 'splash') return;
+    const el = document.querySelector('.intro');
+    const go = () => {
+      state.screen = state.afterSplashScreen || (state.profile ? 'today' : 'welcome');
+      render();
+    };
+    if(el){ el.classList.add('intro-out'); setTimeout(go, 380); } else go();
   }
 
   function renderWelcome(){
@@ -2437,6 +2678,8 @@
           ` : ''}
         </div>
 
+        ${renderDayReview()}
+
         <div class="card">
           <div class="card-title">Calories</div>
           <div class="ring-cluster">
@@ -2508,18 +2751,41 @@
           `).join('')}
         </div>
       </div>
+      ${state.portionFood ? renderPortionSheet() : ''}
     `;
   }
 
   /* ---------------------------------------------------------------------
      ÉCRAN: AJOUTER UN REPAS / BOISSON
   --------------------------------------------------------------------- */
+  // Recherche tolérante : sans accents, mots dans n'importe quel ordre
+  function normTxt(s){ return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+  function foodListHtml(){
+    const words = normTxt(state.searchQuery.trim()).split(/\s+/).filter(Boolean);
+    let filtered = FOODS.concat(Object.values(state.customFoods));
+    if(state.foodCategory !== 'tous') filtered = filtered.filter(f => f.category === state.foodCategory);
+    if(words.length) filtered = filtered.filter(f => { const n = normTxt(f.name); return words.every(w => n.includes(w)); });
+    if(filtered.length === 0) return `<div class="empty-state">Aucun résultat.${state.searchQuery.trim() ? '<br>Essaie le scanner, ou ajoute-le en aliment personnalisé.' : ''}</div>`;
+    return filtered.map(f => `
+            <button class="food-item" data-action="pick-food" data-food="${escHtml(f.id)}">
+              <span class="food-item-name">${(state.favorites || []).includes(f.id) ? '<span class="quick-star">★</span> ' : ''}${escHtml(f.name)}</span>
+              <span class="food-item-kcal">${f.unitType === 'piece' ? Math.round(f.kcal*f.pieceGrams/100) + ' kcal/' + f.pieceLabel : f.kcal + ' kcal/100' + f.unit}${f.custom ? ' · perso' : ''}</span>
+            </button>`).join('');
+  }
+
+  let searchFrame = null;
+  function updateFoodSearch(){
+    cancelAnimationFrame(searchFrame);
+    searchFrame = requestAnimationFrame(() => {
+      const list = document.querySelector('.food-list');
+      if(list) list.innerHTML = foodListHtml();
+      const qa = document.getElementById('quick-add-wrap');
+      if(qa) qa.style.display = state.searchQuery.trim() ? 'none' : '';
+    });
+  }
+
   function renderAdd(){
     const q = state.searchQuery.trim().toLowerCase();
-    const allFoods = FOODS.concat(Object.values(state.customFoods));
-    let filtered = allFoods;
-    if(state.foodCategory !== 'tous') filtered = filtered.filter(f => f.category === state.foodCategory);
-    if(q) filtered = filtered.filter(f => f.name.toLowerCase().includes(q));
 
     return `
       <div class="screen">
@@ -2531,7 +2797,7 @@
           `).join('')}
         </div>
 
-        ${q ? '' : renderQuickAdd()}
+        <div id="quick-add-wrap" style="${q ? 'display:none;' : ''}">${renderQuickAdd()}</div>
 
         <div class="cat-tabs">
           <button class="cat-tab ${state.foodCategory==='tous'?'active':''}" data-action="set-category" data-cat="tous">Tous</button>
@@ -2547,12 +2813,7 @@
         </div>
 
         <div class="food-list">
-          ${filtered.length === 0 ? `<div class="empty-state">Aucun résultat.</div>` : filtered.map(f => `
-            <button class="food-item" data-action="pick-food" data-food="${f.id}">
-              <span class="food-item-name">${(state.favorites || []).includes(f.id) ? '<span class="quick-star">★</span> ' : ''}${escHtml(f.name)}</span>
-              <span class="food-item-kcal">${f.unitType === 'piece' ? Math.round(f.kcal*f.pieceGrams/100) + ' kcal/' + f.pieceLabel : f.kcal + ' kcal/100' + f.unit}${f.custom ? ' · perso' : ''}</span>
-            </button>
-          `).join('')}
+          ${foodListHtml()}
         </div>
 
         <button class="add-session-btn" data-action="open-custom-food" style="margin-top:10px;">+ Ajouter un aliment personnalisé</button>
@@ -2711,6 +2972,38 @@
   /* ---------------------------------------------------------------------
      ÉCRAN: PROFIL & OBJECTIFS
   --------------------------------------------------------------------- */
+  function rythmeOptions(obj, cur){
+    const opts = obj === 'prise'
+      ? [['propre','Prise propre (~0,2 kg/semaine) — recommandé'],['standard','Prise plus rapide (~0,35 kg/semaine)']]
+      : [['doux','Doux (~0,25 kg/semaine)'],['modere','Modéré (~0,5 kg/semaine) — recommandé'],['rapide','Rapide (~0,75 kg/semaine)']];
+    const def = obj === 'prise' ? 'propre' : 'modere';
+    return opts.map(o => `<option value="${o[0]}" ${(cur || def) === o[0] ? 'selected' : ''}>${o[1]}</option>`).join('');
+  }
+
+  function renderTargetsExplain(t){
+    const m = t && t.meta;
+    if(!m) return '';
+    const sign = n => (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n);
+    return `
+      <details class="calc-details">
+        <summary>Comment tes besoins sont calculés</summary>
+        <div class="calc-rows">
+          <div><span>Métabolisme de base <em>${m.formula}${m.lbm ? ' · masse maigre ' + String(m.lbm).replace('.', ',') + ' kg' : ''}</em></span><b>${m.bmr} kcal</b></div>
+          <div><span>Vie quotidienne</span><b>${m.daily} kcal</b></div>
+          <div><span>Sport & pas (moyenne/jour)</span><b>+${m.sport} kcal</b></div>
+          <div class="calc-total"><span>Dépense totale</span><b>${m.tdee} kcal</b></div>
+          <div><span>Ajustement objectif</span><b>${sign(m.adjust)} kcal</b></div>
+          <div class="calc-total"><span>Objectif calorique</span><b>${t.calories} kcal</b></div>
+        </div>
+        <div class="calc-macros">
+          <div><b style="color:var(--protein)">${String(m.pKg).replace('.', ',')} g/kg</b><span>protéines</span></div>
+          <div><b style="color:var(--carbs)">${String(m.cKg).replace('.', ',')} g/kg</b><span>glucides</span></div>
+          <div><b style="color:var(--fat)">${String(m.fKg).replace('.', ',')} g/kg</b><span>lipides</span></div>
+        </div>
+        <div class="chart-note">Références : ISSN (protéines 1,6 à 2,2 g/kg, plus en sèche), ANSES (lipides 20 à 35 % des calories). Ce sont des estimations : ajuste selon l'évolution de ton poids sur 2 à 3 semaines.</div>
+      </details>`;
+  }
+
   function renderProfile(){
     const p = state.profile || {};
     const targets = state.profile ? state.profile.targets : null;
@@ -2771,22 +3064,58 @@
               <input type="number" id="f-taille" value="${p.taille || ''}" placeholder="178">
             </div>
           </div>
+          <div class="form-section">Ton quotidien</div>
           <div class="field">
-            <label>Niveau d'activité physique</label>
-            <select id="f-activite">
-              <option value="sedentaire" ${p.activite==='sedentaire'?'selected':''}>Sédentaire (peu ou pas de sport)</option>
-              <option value="leger" ${p.activite==='leger'?'selected':''}>Léger (1-3x/semaine)</option>
-              <option value="modere" ${p.activite==='modere'?'selected':''}>Modéré (3-5x/semaine)</option>
-              <option value="actif" ${p.activite==='actif'?'selected':''}>Actif (6-7x/semaine)</option>
-              <option value="tresActif" ${p.activite==='tresActif'?'selected':''}>Très actif (sport intense quotidien / physique)</option>
+            <label>Activité au travail / en journée</label>
+            <select id="f-metier">
+              ${[['bureau','Assis la plupart du temps (bureau, études)'],['mixte','Mixte : assis et debout'],['debout','Debout, en mouvement (vente, restauration…)'],['physique','Très physique (chantier, manutention…)']].map(o => `<option value="${o[0]}" ${(p.metier || (LEGACY_ACTIVITY[p.activite] || {}).job || 'bureau') === o[0] ? 'selected' : ''}>${o[1]}</option>`).join('')}
             </select>
           </div>
           <div class="field">
+            <label>Pas par jour en moyenne (optionnel)</label>
+            <input type="number" inputmode="numeric" id="f-pas" value="${p.pas || ''}" placeholder="Ex : 8000">
+          </div>
+
+          <div class="form-section">Ton sport</div>
+          <div class="field-row">
+            <div class="field">
+              <label>Séances / semaine</label>
+              <select id="f-seances">
+                ${[0,1,2,3,4,5,6,7].map(n => `<option value="${n}" ${Number(p.seances != null ? p.seances : ((LEGACY_ACTIVITY[p.activite] || {}).sessions != null ? (LEGACY_ACTIVITY[p.activite] || {}).sessions : 3)) === n ? 'selected' : ''}>${n}</option>`).join('')}
+              </select>
+            </div>
+            <div class="field">
+              <label>Durée</label>
+              <select id="f-duree">
+                ${[30,45,60,75,90,120].map(n => `<option value="${n}" ${Number(p.dureeSeance || 60) === n ? 'selected' : ''}>${n} min</option>`).join('')}
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label>Type d'entraînement</label>
+            <select id="f-typesport">
+              ${[['muscu','Musculation'],['mixte','Mixte (muscu + cardio, sports collectifs)'],['endurance','Endurance (course, vélo, natation…)']].map(o => `<option value="${o[0]}" ${(p.typeSport || 'muscu') === o[0] ? 'selected' : ''}>${o[1]}</option>`).join('')}
+            </select>
+          </div>
+
+          <div class="form-section">Ton corps & ton objectif</div>
+          <div class="field">
+            <label>Masse grasse en % (optionnel, rend le calcul plus précis)</label>
+            <input type="text" inputmode="decimal" id="f-mg" value="${p.masseGrasse ? String(p.masseGrasse).replace('.', ',') : ''}" placeholder="Ex : 15 (balance à impédance ou estimation)">
+          </div>
+          <div class="field">
             <label>Objectif</label>
-            <select id="f-objectif">
-              <option value="perte" ${p.objectif==='perte'?'selected':''}>Perte de poids</option>
+            <select id="f-objectif" data-action="objectif-change">
+              <option value="perte" ${p.objectif==='perte'?'selected':''}>Perte de gras</option>
               <option value="maintien" ${p.objectif==='maintien'?'selected':''}>Maintien</option>
-              <option value="prise" ${p.objectif==='prise'?'selected':''}>Prise de masse</option>
+              <option value="recompo" ${p.objectif==='recompo'?'selected':''}>Recomposition (perdre du gras, prendre du muscle)</option>
+              <option value="prise" ${p.objectif==='prise'?'selected':''}>Prise de muscle</option>
+            </select>
+          </div>
+          <div class="field" id="f-rythme-wrap" style="${p.objectif === 'perte' || p.objectif === 'prise' ? '' : 'display:none;'}">
+            <label>Rythme</label>
+            <select id="f-rythme">
+              ${rythmeOptions(p.objectif, p.rythme)}
             </select>
           </div>
           <button class="btn" data-action="save-profile">Calculer mes objectifs</button>
@@ -2827,6 +3156,9 @@
                 <div class="goal-chip"><div class="g-label">Sodium max</div><div class="g-val">${targets.sodiumMax} mg</div></div>
               </div>
             `}
+            ${!state.editingGoals ? (state.profile && state.profile.targetsManual
+              ? `<div class="chart-note">Objectifs personnalisés à la main. Appuie sur « Calculer mes objectifs » pour revenir au calcul automatique.</div>`
+              : (targets.meta ? renderTargetsExplain(targets) : `<div class="chart-note">Appuie sur « Calculer mes objectifs » pour profiter du nouveau calcul détaillé.</div>`)) : ''}
           </div>
         ` : ''}
         ${Object.keys(state.customExercises || {}).length ? `
@@ -3674,6 +4006,463 @@
       </div>`;
   }
 
+
+  /* ---------------------------------------------------------------------
+     FICHES TECHNIQUES D'EXERCICES
+     Schéma animé (bonhomme vu de profil), consignes et vidéo d'un coach
+     diplômé : Olymp'Fit (préparateur physique, Master STAPS, BF2/BF3) en
+     français, ou Renaissance Periodization (Dr Mike Israetel, PhD en
+     sciences du sport) quand Olymp'Fit n'a pas de vidéo dédiée.
+  --------------------------------------------------------------------- */
+  const VIDEO_SOURCES = {
+    O: { name: "Olymp'Fit", who: 'Préparateur physique diplômé (Master STAPS)', lang: 'FR' },
+    R: { name: 'RP Strength', who: 'Dr Mike Israetel, docteur en sciences du sport', lang: 'EN' },
+  };
+  const EXERCISE_VIDEOS = {"Développé couché barre": ["O", "feWp7jZopI8"], "Développé couché haltères": ["O", "HBXn_SAlPw0"], "Développé incliné barre": ["O", "-y2MyXZ1eF4"], "Développé incliné haltères": ["O", "-y2MyXZ1eF4"], "Développé décliné barre": ["O", "-y2MyXZ1eF4"], "Écarté couché haltères": ["O", "PbxQJt1l1YU"], "Écarté à la poulie vis-à-vis": ["R", "4mfLHnFL0Uw"], "Pec deck (machine)": ["R", "O-OBCfyh9Fw"], "Développé couché Smith machine": ["O", "feWp7jZopI8"], "Presse pectoraux (machine)": ["R", "NwzUje3z0qY"], "Chest press (machine)": ["R", "NwzUje3z0qY"], "Dips prise large": ["O", "ZzDqRHgcvcI"], "Dips": ["O", "ZzDqRHgcvcI"], "Dips assistés (machine)": ["O", "ZzDqRHgcvcI"], "Pompes lestées": ["O", "DrJwXsAIy78"], "Pompes classiques": ["O", "DrJwXsAIy78"], "Tractions pronation": ["O", "z7CCVwDfn0I"], "Tractions supination": ["O", "z7CCVwDfn0I"], "Tractions assistées (machine)": ["O", "FYLGbuTf0eY"], "Rowing barre": ["O", "WrZakCulDuY"], "Rowing haltère un bras": ["O", "2P2TyrYyTmU"], "Tirage horizontal poulie basse": ["O", "w2Q7LbkhtLI"], "Tirage vertical poulie haute": ["O", "qgkKyENeK7o"], "Tirage vertical prise serrée": ["O", "qgkKyENeK7o"], "Lat pulldown (machine)": ["O", "qgkKyENeK7o"], "Rowing assis (machine)": ["R", "UCXxvVItLoM"], "Rowing T-bar": ["O", "WrZakCulDuY"], "Soulevé de terre": ["O", "YIqGlgzrMZI"], "Pull-over à la poulie": ["R", "G9uNaXGTJ4w"], "Hyperextensions": ["O", "9uJr3JixLi4"], "Développé militaire barre": ["O", "G5lGF7znQYQ"], "Développé militaire haltères": ["O", "CE9KiCPFw0E"], "Développé Arnold": ["O", "CE9KiCPFw0E"], "Développé épaules (machine)": ["O", "CE9KiCPFw0E"], "Élévations latérales haltères": ["O", "q_DYeb_daeY"], "Élévations latérales à la poulie": ["O", "q_DYeb_daeY"], "Oiseau (élévations arrière)": ["O", "4MP8yZbxI1k"], "Rowing menton": ["R", "um3VVzqunPU"], "Élévations frontales": ["R", "hRJ6tR5-if0"], "Face pull à la poulie": ["O", "4MP8yZbxI1k"], "Curl barre": ["R", "JnLFSFurrqQ"], "Curl barre EZ": ["R", "tJIFTI9wZOw"], "Curl haltères alterné": ["R", "iixND1P2lik"], "Curl marteau": ["R", "XOEL4MgekYE"], "Curl pupitre (Scott)": ["R", "sxA__DoLsgo"], "Curl à la poulie basse": ["R", "opFVuRi_3b8"], "Curl concentré": ["R", "fuK3nFvwgXk"], "Curl biceps (machine)": ["R", "Ja6ZlIDONac"], "Extension nuque haltère": ["R", "IaJWPqP-Bjo"], "Barre au front": ["R", "l3rHYPtMUo8"], "Pushdown à la poulie (corde)": ["R", "-xa-6cQaZKY"], "Pushdown à la poulie (barre)": ["R", "6Fzep104f0s"], "Extension triceps (machine)": ["R", "Bx8ga1BLHLE"], "Squat barre": ["O", "Dr41gZwfTfM"], "Squat gobelet": ["O", "3rauZXP9HOA"], "Squat Smith machine": ["O", "1XRisq9RF_o"], "Presse à cuisses (machine)": ["O", "3bfNzVnS3TM"], "Fentes marchées": ["O", "HH9FQpjXw7A"], "Fentes bulgares": ["O", "eCJxHKDXBqk"], "Leg extension (machine)": ["R", "m0FOpMEgero"], "Leg curl allongé (machine)": ["R", "n5WDXD_mpVY"], "Leg curl assis (machine)": ["R", "Orxowest56U"], "Soulevé de terre jambes tendues": ["O", "83MFpxS0778"], "Soulevé de terre roumain": ["O", "83MFpxS0778"], "Hack squat (machine)": ["R", "4cxt_Tldugw"], "Mollets debout (machine)": ["R", "N3awlEyTY98"], "Mollets assis (machine)": ["R", "Xa18jxyeSnM"], "Hip thrust": ["O", "eYXN9SW2j4I"], "Hip thrust (machine)": ["O", "eYXN9SW2j4I"], "Squat sumo": ["R", "4eDJa5MnAmY"], "Kickback fessiers à la poulie": ["R", "NLDBFtSNhqg"], "Good morning": ["R", "dEJ0FTm-CEk"], "Crunch": ["O", "PtqG6BmZW4o"], "Crunch (machine)": ["O", "PtqG6BmZW4o"], "Crunch à la poulie haute": ["O", "PtqG6BmZW4o"], "Planche": ["O", "bG17b4f_4bg"], "Gainage latéral": ["O", "bG17b4f_4bg"], "Relevé de jambes suspendu": ["R", "7FwGZ8qY5OU"], "Ab wheel (roulette abdominale)": ["O", "yJ2Or6zX3LM"], "Kettlebell swing": ["O", "hnPJ1XhN1jE"], "Circuit full body": ["O", "4vpBxKWwgQc"]};
+
+  // Longueurs des segments du bonhomme
+  const SEG = { torso: 36, head: 9, thigh: 24, shin: 24, up: 18, fore: 17, foot: 10 };
+  const ST = { p:[100,76], t:-90, th:90, sh:90, ua:90, fa:90, ft:0 };   // debout, bras le long du corps
+  const P = (o) => ({ ...ST, ...o });
+
+  // Chaque mouvement : deux positions (A ↔ B) + accessoires
+  const MOVES = {
+    squat:   { A: P({ ua:135, fa:-110 }), B: P({ p:[86,100], t:-60, th:-8, sh:115, ua:160, fa:-95 }), props:['ground','barNeck'] },
+    hinge:   { A: P({ p:[92,86], t:-22, th:78, sh:100 }), B: P({}), props:['ground','barHand'] },
+    goodmorning: { A: P({ ua:135, fa:-110 }), B: P({ p:[94,82], t:-15, th:84, sh:96, ua:110, fa:-120 }), props:['ground','barNeck'] },
+    row:     { A: P({ p:[90,84], t:-20, th:80, sh:100 }), B: P({ p:[90,84], t:-20, th:80, sh:100, ua:150, fa:90 }), props:['ground','barHand'] },
+    rowDb:   { A: P({ p:[90,84], t:-20, th:80, sh:100 }), B: P({ p:[90,84], t:-20, th:80, sh:100, ua:150, fa:90 }), props:['ground','dbHand'] },
+    ohp:     { A: P({ ua:70, fa:-80 }), B: P({ ua:-85, fa:-88 }), props:['ground','barHand'] },
+    ohpDb:   { A: P({ ua:70, fa:-80 }), B: P({ ua:-85, fa:-88 }), props:['ground','dbHand'] },
+    bench:   { A: P({ p:[125,78], t:180, th:60, sh:100, ua:80, fa:-88 }), B: P({ p:[125,78], t:180, th:60, sh:100, ua:-88, fa:-90 }), props:['ground','bench','barHand'] },
+    benchDb: { A: P({ p:[125,78], t:180, th:60, sh:100, ua:80, fa:-88 }), B: P({ p:[125,78], t:180, th:60, sh:100, ua:-88, fa:-90 }), props:['ground','bench','dbHand'] },
+    incline: { A: P({ p:[122,84], t:-150, th:50, sh:100, ua:60, fa:-100 }), B: P({ p:[122,84], t:-150, th:50, sh:100, ua:-110, fa:-110 }), props:['ground','inclineBench','barHand'] },
+    fly:     { A: P({ p:[125,78], t:180, th:60, sh:100, ua:-90, fa:-90 }), B: P({ p:[125,78], t:180, th:60, sh:100, ua:115, fa:150 }), props:['ground','bench','dbHand'] },
+    flyFront:{ A: P({ ua:-8, fa:12 }), B: P({ ua:32, fa:150 }), front:true, props:['ground'] },
+    pushup:  { A: P({ p:[124,92], t:192, th:36, sh:36, ua:92, fa:88 }), B: P({ p:[124,106], t:184, th:18, sh:18, ua:-20, fa:120 }), props:['ground'] },
+    dip:     { A: P({ p:[100,86], th:100, sh:150, ua:90, fa:90 }), B: P({ p:[100,100], t:-80, th:100, sh:150, ua:50, fa:159 }), props:['ground','dipBars'] },
+    pullup:  { A: P({ p:[100,88], th:100, sh:155, ua:-90, fa:-90 }), B: P({ p:[100,56], th:100, sh:155, ua:60, fa:-120 }), props:['pullBar'] },
+    pulldown:{ A: P({ p:[95,92], t:-100, th:0, sh:90, ua:-80, fa:-85 }), B: P({ p:[95,92], t:-100, th:0, sh:90, ua:100, fa:-75 }), props:['ground','seat','cableTop'] },
+    seatedRow:{ A: P({ p:[85,100], t:-90, th:0, sh:15, ua:0, fa:0 }), B: P({ p:[85,100], t:-95, th:0, sh:15, ua:140, fa:5 }), props:['ground','seatLow','cableFront'] },
+    pullover:{ A: P({ p:[95,80], t:-70, th:85, sh:95, ua:-55, fa:-55 }), B: P({ p:[95,80], t:-70, th:85, sh:95, ua:80, fa:80 }), props:['ground','cableTop'] },
+    raise:   { A: P({ ua:95, fa:95 }), B: P({ ua:2, fa:0 }), front:true, props:['ground','dbHand'] },
+    frontRaise:{ A: P({ ua:90, fa:90 }), B: P({ ua:-5, fa:-5 }), props:['ground','dbHand'] },
+    rearRaise:{ A: P({ p:[92,86], t:-20, th:78, sh:100, ua:90, fa:90 }), B: P({ p:[92,86], t:-20, th:78, sh:100, ua:175, fa:175 }), props:['ground','dbHand'] },
+    uprightRow:{ A: P({ ua:90, fa:90 }), B: P({ ua:-20, fa:110 }), props:['ground','barHand'] },
+    facepull:{ A: P({ t:-95, ua:0, fa:0 }), B: P({ t:-95, ua:170, fa:-60 }), props:['ground','cableFront'] },
+    curl:    { A: P({ ua:92, fa:90 }), B: P({ ua:85, fa:-75 }), props:['ground','dbHand'] },
+    curlBar: { A: P({ ua:92, fa:90 }), B: P({ ua:85, fa:-75 }), props:['ground','barHand'] },
+    preacher:{ A: P({ p:[95,92], t:-95, th:0, sh:90, ua:40, fa:30 }), B: P({ p:[95,92], t:-95, th:0, sh:90, ua:40, fa:-80 }), props:['ground','seat','pad','dbHand'] },
+    pushdown:{ A: P({ t:-82, ua:95, fa:-40 }), B: P({ t:-82, ua:95, fa:95 }), props:['ground','cableHigh'] },
+    overheadExt:{ A: P({ ua:-100, fa:-95 }), B: P({ ua:-100, fa:95 }), props:['ground','dbHand'] },
+    skull:   { A: P({ p:[125,78], t:180, th:60, sh:100, ua:-75, fa:-85 }), B: P({ p:[125,78], t:180, th:60, sh:100, ua:-75, fa:200 }), props:['ground','bench','barHand'] },
+    lunge:   { A: P({ th:80, sh:90, th2:100, sh2:90 }), B: P({ p:[100,98], th:-2, sh:90, th2:120, sh2:175, ft2:180 }), props:['ground'] },
+    legPress:{ A: P({ p:[110,96], t:-150, th:-70, sh:30, ua:60, fa:60 }), B: P({ p:[110,96], t:-150, th:-28, sh:-28, ua:60, fa:60 }), props:['ground','sled'] },
+    legExt:  { A: P({ p:[95,92], t:-95, th:0, sh:95, ft:0 }), B: P({ p:[95,92], t:-95, th:0, sh:5, ft:-90 }), props:['ground','seat','ankPad'] },
+    legCurl: { A: P({ p:[110,82], t:180, th:0, sh:0, ft:90, ua:120, fa:180 }), B: P({ p:[110,82], t:180, th:0, sh:-100, ft:-10, ua:120, fa:180 }), props:['ground','bench','ankPad'] },
+    calf:    { A: P({}), B: P({ p:[100,70], ft:32 }), props:['ground','dbHand'] },
+    hipThrust:{ A: P({ p:[116,112], t:206, th:-40, sh:85, ua:200, fa:20 }), B: P({ p:[112,94], t:182, th:-8, sh:100, ua:200, fa:20 }), props:['ground','lowBench','barHip'] },
+    kickback:{ A: P({ t:-80, th:90, sh:90 }), B: P({ t:-75, th:150, sh:170 }), props:['ground','cableLow'] },
+    abduction:{ A: P({ th:90, sh:90 }), B: P({ th:62, sh:68 }), front:true, props:['ground'] },
+    crunch:  { A: P({ p:[110,118], t:180, th:-50, sh:60, ua:150, fa:-30 }), B: P({ p:[110,118], t:212, th:-50, sh:60, ua:190, fa:10 }), props:['ground'] },
+    legRaise:{ A: P({ p:[100,88], th:96, sh:120, ua:-90, fa:-90 }), B: P({ p:[100,86], th:0, sh:5, ua:-90, fa:-90 }), props:['pullBar'] },
+    plank:   { A: P({ p:[120,108], t:188, th:15, sh:15, ua:90, fa:0 }), B: P({ p:[120,105], t:186, th:14, sh:14, ua:90, fa:0 }), props:['ground'] },
+    swing:   { A: P({ p:[90,86], t:-32, th:78, sh:100, ua:100, fa:105 }), B: P({ ua:0, fa:-5 }), props:['ground','kbHand'] },
+    run:     { A: P({ t:-80, th:55, sh:125, th2:120, sh2:80, ua:55, fa:-40, ua2:125, fa2:70 }), B: P({ t:-80, th:120, sh:80, th2:55, sh2:125, ua:125, fa:70, ua2:55, fa2:-40 }), props:['ground'] },
+  };
+
+  // Exercice → [mouvement, muscles, consignes]
+  const TECH = {
+    'Développé couché barre': ['bench', 'Pectoraux · triceps · épaules avant', ['Omoplates serrées et basses, léger cambré, pieds bien ancrés au sol.', 'Prise un peu plus large que les épaules, poignets alignés sur les avant-bras.', 'Descends la barre contrôlée jusqu’au bas des pecs, coudes à ~45° du buste.', 'Pousse en gardant les fesses sur le banc ; expire en fin de poussée.']],
+    'Développé couché haltères': ['benchDb', 'Pectoraux · triceps · épaules avant', ['Installe-toi haltères posés sur les cuisses, puis bascule en arrière.', 'Omoplates serrées, haltères au-dessus des épaules, paumes vers les pieds.', 'Descends jusqu’à sentir l’étirement des pecs, coudes à ~45°.', 'Remonte en rapprochant légèrement les haltères, sans les cogner.']],
+    'Développé incliné barre': ['incline', 'Haut des pectoraux · épaules avant · triceps', ['Banc incliné à 30° environ : plus haut, ce sont surtout les épaules qui travaillent.', 'Omoplates serrées, pieds au sol, poitrine sortie.', 'Descends la barre vers le haut des pecs, sous les clavicules.', 'Pousse vers le haut, légèrement vers l’arrière, sans décoller les fesses.']],
+    'Développé incliné haltères': ['incline', 'Haut des pectoraux · épaules avant · triceps', ['Banc à 30°, haltères au-dessus du haut de la poitrine.', 'Descends lentement, coudes légèrement rentrés, étirement en bas.', 'Remonte en arc de cercle, haltères qui se rapprochent sans se toucher.', 'Garde les omoplates collées au banc pendant toute la série.']],
+    'Développé décliné barre': ['bench', 'Bas des pectoraux · triceps', ['Jambes bien calées sous les boudins, tête plus basse que les hanches.', 'Fais-toi aider pour sortir la barre si elle est lourde.', 'Descends vers le bas des pecs, coudes à ~45°.', 'Pousse droit au-dessus des épaules, sans rebond.']],
+    'Écarté couché haltères': ['fly', 'Pectoraux', ['Bras presque tendus, coudes légèrement fléchis et fixes.', 'Ouvre les bras en arc de cercle jusqu’à un bon étirement des pecs.', 'Ne descends pas plus bas que la ligne des épaules.', 'Referme comme si tu enlaçais un tronc d’arbre, sans cogner les haltères.']],
+    'Écarté à la poulie vis-à-vis': ['flyFront', 'Pectoraux', ['Un pied devant, buste légèrement penché, coudes un peu fléchis.', 'Ramène les mains devant la poitrine en arc de cercle.', 'Serre les pecs une seconde, mains qui se croisent légèrement.', 'Reviens lentement jusqu’à l’étirement, sans laisser partir les épaules.']],
+    'Pec deck (machine)': ['flyFront', 'Pectoraux', ['Règle le siège pour avoir les poignées à hauteur de poitrine.', 'Dos plaqué au dossier, omoplates serrées.', 'Rapproche les bras en contractant les pecs, sans pousser avec les épaules.', 'Reviens lentement jusqu’à un étirement confortable.']],
+    'Développé couché Smith machine': ['bench', 'Pectoraux · triceps · épaules avant', ['Place le banc pour que la barre descende sur le bas des pecs.', 'Omoplates serrées, pieds au sol.', 'Descends contrôlé, coudes à ~45°.', 'Pense à verrouiller les crochets de sécurité à la fin.']],
+    'Presse pectoraux (machine)': ['pushup', 'Pectoraux · triceps · épaules avant', ['Poignées à hauteur du milieu de la poitrine.', 'Dos et omoplates collés au dossier.', 'Pousse sans verrouiller complètement les coudes.', 'Reviens lentement jusqu’à l’étirement des pecs.']],
+    'Chest press (machine)': ['pushup', 'Pectoraux · triceps · épaules avant', ['Poignées à hauteur du milieu de la poitrine.', 'Dos et omoplates collés au dossier.', 'Pousse sans verrouiller complètement les coudes.', 'Reviens lentement jusqu’à l’étirement des pecs.']],
+    'Dips prise large': ['dip', 'Bas des pectoraux · triceps', ['Buste penché vers l’avant pour cibler les pecs.', 'Descends jusqu’à ce que les épaules arrivent au niveau des coudes, pas plus bas.', 'Épaules basses, loin des oreilles.', 'Remonte en poussant fort, sans à-coup.']],
+    'Pompes lestées': ['pushup', 'Pectoraux · triceps · gainage', ['Corps gainé en planche, fessiers et abdos serrés.', 'Mains un peu plus larges que les épaules.', 'Descends la poitrine près du sol, coudes à ~45°.', 'Charge sur le haut du dos (gilet ou disque), jamais sur les lombaires.']],
+    'Pompes classiques': ['pushup', 'Pectoraux · triceps · gainage', ['Corps aligné de la tête aux talons, abdos et fessiers serrés.', 'Mains un peu plus larges que les épaules.', 'Descends la poitrine près du sol, coudes à ~45°.', 'Pousse le sol pour remonter, sans creuser le dos.']],
+    'Tractions pronation': ['pullup', 'Grand dorsal · biceps · haut du dos', ['Prise paumes vers l’avant, un peu plus large que les épaules.', 'Démarre en abaissant les épaules, comme pour les ranger dans les poches.', 'Tire les coudes vers les hanches jusqu’à passer le menton.', 'Redescends lentement jusqu’aux bras tendus.']],
+    'Tractions supination': ['pullup', 'Grand dorsal · biceps', ['Prise paumes vers toi, largeur des épaules.', 'Épaules basses avant de tirer.', 'Monte en tirant les coudes vers le bas jusqu’au menton au-dessus de la barre.', 'Contrôle la descente, sans balancer les jambes.']],
+    'Tractions assistées (machine)': ['pullup', 'Grand dorsal · biceps', ['Plus le contrepoids est lourd, plus c’est facile.', 'Épaules basses, poitrine sortie.', 'Tire les coudes vers les hanches.', 'Diminue l’assistance au fil des semaines.']],
+    'Rowing barre': ['row', 'Dos (grand dorsal, trapèzes) · biceps', ['Buste penché à ~45°, dos plat, genoux légèrement fléchis.', 'Tire la barre vers le nombril en ramenant les coudes près du corps.', 'Serre les omoplates en haut.', 'Redescends lentement sans arrondir le dos.']],
+    'Rowing haltère un bras': ['rowDb', 'Grand dorsal · haut du dos · biceps', ['Main et genou en appui sur le banc, dos plat.', 'Tire l’haltère vers la hanche, coude près du corps.', 'Ne tourne pas le buste pour tricher.', 'Étire bien en bas, bras tendu.']],
+    'Tirage horizontal poulie basse': ['seatedRow', 'Dos · biceps', ['Assis, genoux légèrement fléchis, buste droit.', 'Tire la poignée vers le bas du ventre.', 'Serre les omoplates en fin de mouvement.', 'Reviens en laissant les épaules s’avancer, sans arrondir le bas du dos.']],
+    'Tirage vertical poulie haute': ['pulldown', 'Grand dorsal · biceps', ['Cuisses calées sous les boudins, buste légèrement incliné en arrière.', 'Abaisse d’abord les épaules, puis tire la barre vers le haut de la poitrine.', 'Coudes vers le bas et l’arrière.', 'Remonte lentement jusqu’aux bras tendus.']],
+    'Tirage vertical prise serrée': ['pulldown', 'Grand dorsal · biceps', ['Poignée triangle, paumes face à face.', 'Buste légèrement en arrière, poitrine sortie.', 'Tire vers le haut de la poitrine, coudes collés au corps.', 'Contrôle la remontée.']],
+    'Lat pulldown (machine)': ['pulldown', 'Grand dorsal · biceps', ['Cuisses bien calées, buste légèrement en arrière.', 'Abaisse les épaules avant de tirer.', 'Tire vers le haut de la poitrine.', 'Remonte lentement.']],
+    'Rowing assis (machine)': ['seatedRow', 'Dos · biceps', ['Poitrine contre l’appui, dos droit.', 'Tire les poignées vers toi en serrant les omoplates.', 'Garde les épaules basses.', 'Reviens lentement jusqu’à l’étirement.']],
+    'Rowing T-bar': ['row', 'Dos · trapèzes · biceps', ['Pieds de part et d’autre de la barre, dos plat, buste à ~45°.', 'Tire la poignée vers le bas de la poitrine.', 'Serre les omoplates en haut.', 'Redescends sans arrondir le dos.']],
+    'Soulevé de terre': ['hinge', 'Chaîne postérieure · dos · fessiers · ischios', ['Barre au-dessus du milieu des pieds, tibias proches de la barre.', 'Dos plat, poitrine sortie, bras tendus.', 'Pousse le sol avec les jambes, la barre glisse le long des jambes.', 'Verrouille en serrant les fessiers, sans te pencher en arrière.']],
+    'Pull-over à la poulie': ['pullover', 'Grand dorsal', ['Face à la poulie haute, buste légèrement penché.', 'Bras presque tendus, ramène la barre vers les cuisses en arc de cercle.', 'Serre les dorsaux en bas.', 'Remonte lentement jusqu’à l’étirement.']],
+    'Hyperextensions': ['hinge', 'Lombaires · fessiers · ischios', ['Bassin calé juste au-dessus de l’appui.', 'Descends le buste dos plat.', 'Remonte jusqu’à l’alignement du corps, pas au-delà.', 'Serre les fessiers en haut.']],
+    'Développé militaire barre': ['ohp', 'Épaules · triceps', ['Debout, fessiers et abdos serrés, barre sur le haut des pecs.', 'Pousse la barre à la verticale en reculant légèrement la tête.', 'Passe la tête sous la barre en haut, bras tendus.', 'Redescends contrôlé sans cambrer le bas du dos.']],
+    'Développé militaire haltères': ['ohpDb', 'Épaules · triceps', ['Haltères à hauteur d’épaules, coudes légèrement vers l’avant.', 'Pousse vers le haut sans cambrer.', 'Arrête juste avant de verrouiller les coudes.', 'Redescends lentement.']],
+    'Développé Arnold': ['ohpDb', 'Épaules (avant et côtés) · triceps', ['Départ paumes vers toi, haltères devant le visage.', 'Pousse en tournant les poignets pour finir paumes vers l’avant.', 'Fais le chemin inverse à la descente.', 'Charge plus légère qu’au développé classique.']],
+    'Développé épaules (machine)': ['ohp', 'Épaules · triceps', ['Règle le siège : poignées à hauteur d’épaules.', 'Dos collé au dossier.', 'Pousse sans verrouiller les coudes.', 'Redescends lentement.']],
+    'Élévations latérales haltères': ['raise', 'Épaules (faisceau moyen)', ['Coudes légèrement fléchis, buste un peu penché.', 'Monte les haltères sur les côtés jusqu’à hauteur d’épaules.', 'Pense à pousser vers l’extérieur plutôt qu’à monter.', 'Redescends lentement, sans élan.']],
+    'Élévations latérales à la poulie': ['raise', 'Épaules (faisceau moyen)', ['Poulie basse, câble qui passe devant ou derrière toi.', 'Monte le bras sur le côté jusqu’à hauteur d’épaule.', 'Tension continue : ne laisse pas la charge se reposer.', 'Redescends lentement.']],
+    'Oiseau (élévations arrière)': ['rearRaise', 'Arrière d’épaules · haut du dos', ['Buste penché presque parallèle au sol, dos plat.', 'Écarte les bras sur les côtés, coudes légèrement fléchis.', 'Monte jusqu’à l’alignement des épaules, sans serrer les omoplates à fond.', 'Charges légères, mouvement contrôlé.']],
+    'Rowing menton': ['uprightRow', 'Épaules · trapèzes', ['Prise largeur d’épaules ou un peu plus (prise trop serrée = épaules en souffrance).', 'Monte la barre le long du corps, coudes en premier.', 'Arrête quand les coudes arrivent à hauteur d’épaules.', 'Redescends contrôlé.']],
+    'Élévations frontales': ['frontRaise', 'Épaules avant', ['Debout, abdos serrés, légère flexion des coudes.', 'Monte les haltères devant toi jusqu’à hauteur des yeux.', 'Sans balancer le buste.', 'Redescends lentement.']],
+    'Face pull à la poulie': ['facepull', 'Arrière d’épaules · coiffe des rotateurs', ['Poulie à hauteur du visage, corde en main.', 'Tire vers le front en écartant les mains.', 'Finis coudes hauts et pouces vers l’arrière.', 'Reviens lentement.']],
+    'Curl barre': ['curlBar', 'Biceps', ['Debout, coudes collés au corps.', 'Monte la barre en fléchissant les coudes, sans balancer.', 'Serre en haut une seconde.', 'Redescends lentement jusqu’aux bras tendus.']],
+    'Curl barre EZ': ['curlBar', 'Biceps · avant-bras', ['Prise sur les parties inclinées de la barre.', 'Coudes fixes le long du corps.', 'Monte sans élan, serre en haut.', 'Descente lente.']],
+    'Curl haltères alterné': ['curl', 'Biceps', ['Un bras après l’autre, coudes collés au corps.', 'Tourne le poignet paume vers le haut en montant.', 'Serre le biceps en haut.', 'Redescends lentement.']],
+    'Curl marteau': ['curl', 'Biceps · brachial · avant-bras', ['Paumes face à face (prise marteau) tout le long.', 'Coudes fixes.', 'Monte sans balancer le buste.', 'Descente contrôlée.']],
+    'Curl pupitre (Scott)': ['preacher', 'Biceps', ['Aisselles calées en haut du pupitre.', 'Descends jusqu’aux bras presque tendus.', 'Monte sans décoller les coudes.', 'Ne laisse pas la charge tomber en bas.']],
+    'Curl à la poulie basse': ['curlBar', 'Biceps', ['Face à la poulie basse, coudes collés au corps.', 'Tension continue grâce au câble.', 'Serre en haut.', 'Redescends lentement.']],
+    'Curl concentré': ['preacher', 'Biceps', ['Assis, coude calé contre l’intérieur de la cuisse.', 'Monte l’haltère vers l’épaule.', 'Serre une seconde en haut.', 'Descends jusqu’au bras tendu.']],
+    'Curl biceps (machine)': ['preacher', 'Biceps', ['Aisselles calées sur le pupitre.', 'Axe de la machine aligné avec le coude.', 'Monte sans élan.', 'Descente lente.']],
+    'Dips': ['dip', 'Triceps · pectoraux', ['Buste plutôt droit pour cibler les triceps.', 'Descends jusqu’à ce que les épaules arrivent au niveau des coudes.', 'Épaules basses, loin des oreilles.', 'Pousse jusqu’aux bras tendus.']],
+    'Extension nuque haltère': ['overheadExt', 'Triceps (longue portion)', ['Haltère tenu à deux mains au-dessus de la tête.', 'Coudes pointés vers l’avant, fixes.', 'Descends derrière la nuque jusqu’à l’étirement.', 'Remonte en tendant les bras.']],
+    'Barre au front': ['skull', 'Triceps', ['Allongé, bras verticaux, barre au-dessus du visage.', 'Fléchis seulement les coudes pour descendre vers le front.', 'Coudes serrés et fixes.', 'Remonte en tendant les bras.']],
+    'Pushdown à la poulie (corde)': ['pushdown', 'Triceps', ['Coudes collés au corps, buste légèrement penché.', 'Pousse la corde vers le bas en écartant les mains en fin de mouvement.', 'Serre les triceps en bas.', 'Remonte jusqu’à ce que les avant-bras soient horizontaux.']],
+    'Pushdown à la poulie (barre)': ['pushdown', 'Triceps', ['Coudes collés au corps.', 'Pousse la barre vers le bas jusqu’aux bras tendus.', 'Ne laisse pas les épaules avancer.', 'Remonte lentement.']],
+    'Kickback haltère': ['rowDb', 'Triceps', ['Buste penché, bras collé au corps, coude à 90°.', 'Tends le bras vers l’arrière.', 'Serre le triceps bras tendu.', 'Reviens lentement.']],
+    'Extension triceps (machine)': ['pushdown', 'Triceps', ['Coudes alignés avec l’axe de la machine.', 'Tends les bras complètement.', 'Serre en bas.', 'Reviens lentement.']],
+    'Dips assistés (machine)': ['dip', 'Triceps · pectoraux', ['Plus le contrepoids est lourd, plus c’est facile.', 'Épaules basses.', 'Descends jusqu’aux coudes à 90°.', 'Pousse jusqu’aux bras tendus.']],
+    'Squat barre': ['squat', 'Quadriceps · fessiers · adducteurs', ['Barre sur les trapèzes, pieds largeur d’épaules, pointes légèrement ouvertes.', 'Gonfle le ventre et gaine avant de descendre.', 'Descends en poussant les genoux dans l’axe des pieds, dos plat.', 'Remonte en poussant le sol, talons ancrés.']],
+    'Squat gobelet': ['squat', 'Quadriceps · fessiers', ['Haltère ou kettlebell tenu contre la poitrine.', 'Pieds largeur d’épaules, buste droit.', 'Descends entre les talons, coudes entre les genoux.', 'Remonte en poussant le sol.']],
+    'Squat Smith machine': ['squat', 'Quadriceps · fessiers', ['Pieds légèrement devant la barre.', 'Dos plat, gainage serré.', 'Descends jusqu’aux cuisses au moins parallèles au sol.', 'Remonte en poussant le sol.']],
+    'Presse à cuisses (machine)': ['legPress', 'Quadriceps · fessiers', ['Pieds largeur d’épaules au milieu de la plateforme.', 'Descends tant que le bas du dos reste collé au dossier.', 'Pousse sans verrouiller les genoux.', 'Ne laisse jamais les genoux rentrer vers l’intérieur.']],
+    'Fentes marchées': ['lunge', 'Quadriceps · fessiers', ['Grand pas en avant, buste droit.', 'Descends jusqu’à ce que le genou arrière frôle le sol.', 'Genou avant dans l’axe du pied.', 'Pousse sur le talon avant pour enchaîner.']],
+    'Fentes bulgares': ['lunge', 'Quadriceps · fessiers', ['Pied arrière posé sur un banc.', 'Descends à la verticale, genou avant dans l’axe.', 'Buste légèrement penché = plus de fessiers.', 'Remonte en poussant sur le pied avant.']],
+    'Leg extension (machine)': ['legExt', 'Quadriceps', ['Genou aligné avec l’axe de la machine.', 'Tends les jambes et serre les quadriceps en haut.', 'Redescends lentement.', 'Garde les fesses collées au siège.']],
+    'Leg curl allongé (machine)': ['legCurl', 'Ischio-jambiers', ['Boudin juste au-dessus des talons.', 'Hanches plaquées sur le banc.', 'Ramène les talons vers les fesses.', 'Redescends lentement.']],
+    'Leg curl assis (machine)': ['legExt', 'Ischio-jambiers', ['Cuisses bien calées sous l’appui.', 'Fléchis les genoux en ramenant les talons sous le siège.', 'Serre en fin de mouvement.', 'Reviens lentement.']],
+    'Soulevé de terre jambes tendues': ['hinge', 'Ischio-jambiers · fessiers', ['Genoux presque tendus (légère flexion).', 'Descends la barre le long des jambes en poussant les fesses en arrière.', 'Dos plat : arrête quand il commence à s’arrondir.', 'Remonte en serrant les fessiers.']],
+    'Hack squat (machine)': ['squat', 'Quadriceps · fessiers', ['Dos et épaules collés à l’appui.', 'Pieds largeur d’épaules au milieu de la plateforme.', 'Descends profond, genoux dans l’axe des pieds.', 'Pousse sans verrouiller les genoux.']],
+    'Mollets debout (machine)': ['calf', 'Mollets', ['Avant des pieds sur la marche, talons dans le vide.', 'Descends les talons au maximum.', 'Monte sur la pointe des pieds, pause en haut.', 'Genoux tendus mais pas verrouillés.']],
+    'Mollets assis (machine)': ['calf', 'Mollets (soléaire)', ['Genoux à 90° sous l’appui.', 'Descends les talons au maximum.', 'Monte sur la pointe, pause en haut.', 'Mouvement lent, sans rebond.']],
+    'Hip thrust': ['hipThrust', 'Fessiers · ischios', ['Haut du dos appuyé sur le banc, barre sur les hanches.', 'Pieds à plat, tibias verticaux en haut.', 'Pousse les hanches vers le haut en serrant les fessiers.', 'Menton rentré, ne cambre pas le bas du dos.']],
+    'Hip thrust (machine)': ['hipThrust', 'Fessiers · ischios', ['Haut du dos calé, ceinture sur les hanches.', 'Pieds à plat.', 'Monte les hanches en serrant les fessiers.', 'Redescends lentement.']],
+    'Squat sumo': ['squat', 'Adducteurs · fessiers · quadriceps', ['Pieds très écartés, pointes ouvertes à ~45°.', 'Buste droit, charge entre les jambes.', 'Descends en poussant les genoux vers l’extérieur.', 'Remonte en serrant les fessiers.']],
+    'Soulevé de terre roumain': ['hinge', 'Ischio-jambiers · fessiers', ['Départ debout, barre en main.', 'Pousse les fesses en arrière, genoux légèrement fléchis.', 'Descends la barre le long des cuisses jusqu’à l’étirement des ischios.', 'Remonte en serrant les fessiers.']],
+    'Abduction hanche (machine)': ['abduction', 'Moyen fessier', ['Dos collé au dossier.', 'Écarte les cuisses en contrôlant.', 'Pause une seconde à l’ouverture.', 'Reviens lentement sans relâcher la tension.']],
+    'Kickback fessiers à la poulie': ['kickback', 'Fessiers', ['Sangle à la cheville, mains en appui.', 'Tends la jambe vers l’arrière en serrant le fessier.', 'Ne cambre pas le bas du dos.', 'Reviens lentement.']],
+    'Good morning': ['goodmorning', 'Ischios · fessiers · lombaires', ['Barre sur les trapèzes, genoux légèrement fléchis.', 'Pousse les fesses en arrière, dos plat.', 'Descends le buste jusqu’à l’étirement des ischios.', 'Charges légères pour commencer.']],
+    'Crunch': ['crunch', 'Abdominaux', ['Allongé, genoux fléchis, mains aux tempes.', 'Enroule le haut du dos en rapprochant les côtes du bassin.', 'Expire en montant.', 'Le bas du dos reste au sol.']],
+    'Crunch à la poulie haute': ['crunch', 'Abdominaux', ['À genoux face à la poulie, corde au niveau de la tête.', 'Enroule le buste vers le bas, coudes vers les genoux.', 'Les hanches restent fixes.', 'Remonte lentement.']],
+    'Planche': ['plank', 'Gainage · abdominaux', ['Avant-bras au sol, coudes sous les épaules.', 'Corps aligné, fessiers et abdos serrés.', 'Ne laisse pas le bassin tomber ni monter.', 'Respire calmement.']],
+    'Relevé de jambes suspendu': ['legRaise', 'Abdominaux (bas) · fléchisseurs de hanche', ['Suspendu, épaules actives.', 'Monte les jambes en enroulant le bassin.', 'Pas de balancier.', 'Redescends lentement.']],
+    'Gainage latéral': ['plank', 'Obliques · gainage', ['Sur un avant-bras, coude sous l’épaule.', 'Corps aligné, hanches hautes.', 'Pieds empilés ou décalés.', 'Tiens sans laisser tomber la hanche.']],
+    'Ab wheel (roulette abdominale)': ['plank', 'Abdominaux · gainage', ['À genoux, roue sous les épaules.', 'Roule vers l’avant en gardant le dos plat.', 'Arrête avant que le bas du dos se creuse.', 'Reviens en contractant les abdos.']],
+    'Crunch (machine)': ['crunch', 'Abdominaux', ['Règle la machine pour que l’axe soit au niveau du nombril.', 'Enroule le buste en expirant.', 'Contrôle le retour.', 'Pas de traction avec les bras.']],
+    'Russian twist': ['crunch', 'Obliques', ['Assis, buste incliné en arrière, pieds au sol ou décollés.', 'Tourne le buste d’un côté à l’autre.', 'Le mouvement vient du buste, pas des bras.', 'Dos droit.']],
+    'Burpees': ['pushup', 'Corps entier · cardio', ['Accroupi, mains au sol.', 'Saute les pieds en arrière en planche.', 'Ramène les pieds et saute en l’air.', 'Atterris en douceur.']],
+    'Corde à sauter': ['run', 'Mollets · cardio', ['Sauts petits, sur l’avant des pieds.', 'Les poignets font tourner la corde, pas les bras.', 'Coudes près du corps.', 'Respire régulièrement.']],
+    'Rameur': ['seatedRow', 'Dos · jambes · cardio', ['Ordre : jambes, puis buste, puis bras.', 'Au retour : bras, buste, puis jambes.', 'Dos droit tout le long.', 'La puissance vient surtout des jambes.']],
+    'Mountain climbers': ['plank', 'Gainage · cardio', ['Position de pompe, mains sous les épaules.', 'Ramène les genoux vers la poitrine en alternance.', 'Hanches basses et stables.', 'Rythme soutenu mais contrôlé.']],
+    'Circuit full body': ['run', 'Corps entier', ['Enchaîne les exercices avec peu de repos.', 'Garde une bonne technique même fatigué.', 'Hydrate-toi entre les tours.', 'Adapte le rythme à ton niveau.']],
+    'Vélo elliptique': ['run', 'Cardio', ['Dos droit, regard devant.', 'Pousse et tire les poignées.', 'Résistance modérée, rythme régulier.', 'Garde les talons en contact.']],
+    'Tapis de course': ['run', 'Cardio', ['Foulée naturelle, pas trop longue.', 'Regard devant, épaules relâchées.', 'Évite de te tenir aux barres.', 'Augmente l’inclinaison plutôt que la vitesse si besoin.']],
+    'Vélo d\'appartement': ['run', 'Cardio · quadriceps', ['Selle à hauteur de hanche.', 'Jambe presque tendue en bas.', 'Dos droit, sans écraser le guidon.', 'Cadence régulière.']],
+    'Kettlebell swing': ['swing', 'Fessiers · ischios · cardio', ['Mouvement de charnière de hanche, pas un squat.', 'Pousse les hanches vers l’avant de façon explosive.', 'Les bras guident, la force vient des fessiers.', 'Kettlebell à hauteur de poitrine, dos plat.']],
+  };
+
+  function poseJoints(s){
+    const d = (a, l, from) => [from[0] + l * Math.cos(a * Math.PI / 180), from[1] + l * Math.sin(a * Math.PI / 180)];
+    const pel = s.p;
+    const neck = d(s.t, SEG.torso, pel);
+    const head = d(s.t, SEG.torso + SEG.head, pel);
+    const elbow = d(s.ua, SEG.up, neck), wrist = d(s.fa, SEG.fore, elbow);
+    const knee = d(s.th, SEG.thigh, pel), ankle = d(s.sh, SEG.shin, knee), toe = d(s.ft || 0, SEG.foot, ankle);
+    const j = { pel, neck, head, elbow, wrist, knee, ankle, toe };
+    if(s.th2 != null){ j.knee2 = d(s.th2, SEG.thigh, pel); j.ankle2 = d(s.sh2, SEG.shin, j.knee2); j.toe2 = d(s.ft2 || 0, SEG.foot, j.ankle2); }
+    if(s.ua2 != null){ j.elbow2 = d(s.ua2, SEG.up, neck); j.wrist2 = d(s.fa2, SEG.fore, j.elbow2); }
+    return j;
+  }
+
+  function lerpPose(A, B, t){
+    const out = {};
+    for(const k of Object.keys({ ...A, ...B })){
+      const a = A[k] != null ? A[k] : B[k], b = B[k] != null ? B[k] : A[k];
+      out[k] = Array.isArray(a) ? [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t] : a + (b - a) * t;
+    }
+    return out;
+  }
+
+  function figureSvgInner(move, s){
+    const j = poseJoints(s);
+    const L = (a, b, cls) => `<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" class="${cls || 'fig'}"/>`;
+    const mir = p => [2 * j.neck[0] - p[0], p[1]];
+    let props = '';
+    const has = k => move.props.includes(k);
+    if(has('ground')) props += `<line x1="10" y1="124.5" x2="190" y2="124.5" class="fig-ground"/>`;
+    if(has('bench')) props += `<rect x="72" y="83" width="66" height="6" rx="3" class="fig-prop"/><line x1="80" y1="89" x2="80" y2="124" class="fig-prop-l"/><line x1="130" y1="89" x2="130" y2="124" class="fig-prop-l"/>`;
+    if(has('inclineBench')) props += `<line x1="122" y1="90" x2="84" y2="66" class="fig-prop-w"/><line x1="118" y1="90" x2="118" y2="124" class="fig-prop-l"/><line x1="96" y1="76" x2="96" y2="124" class="fig-prop-l"/>`;
+    if(has('lowBench')) props += `<rect x="62" y="92" width="22" height="6" rx="3" class="fig-prop"/><line x1="73" y1="98" x2="73" y2="124" class="fig-prop-l"/>`;
+    if(has('seat')) props += `<rect x="80" y="95" width="32" height="6" rx="3" class="fig-prop"/><line x1="96" y1="101" x2="96" y2="124" class="fig-prop-l"/>`;
+    if(has('seatLow')) props += `<rect x="70" y="103" width="30" height="5" rx="2.5" class="fig-prop"/>`;
+    if(has('dipBars')) props += `<line x1="86" y1="86" x2="118" y2="86" class="fig-prop-w"/><line x1="112" y1="86" x2="112" y2="124" class="fig-prop-l"/>`;
+    if(has('pullBar')) props += `<line x1="60" y1="18" x2="140" y2="18" class="fig-prop-w"/>`;
+    if(has('sled')) props += `<line x1="${(j.toe[0] - 4).toFixed(1)}" y1="${(j.toe[1] - 14).toFixed(1)}" x2="${(j.toe[0] + 8).toFixed(1)}" y2="${(j.toe[1] + 10).toFixed(1)}" class="fig-prop-w"/><line x1="60" y1="110" x2="112" y2="104" class="fig-prop-w"/>`;
+    if(has('pad')) props += `<rect x="104" y="66" width="18" height="5" rx="2.5" class="fig-prop" transform="rotate(35 113 68)"/>`;
+    if(has('cableTop')) props += `<line x1="${j.wrist[0].toFixed(1)}" y1="${j.wrist[1].toFixed(1)}" x2="100" y2="4" class="fig-cable"/>`;
+    if(has('cableHigh')) props += `<line x1="${j.wrist[0].toFixed(1)}" y1="${j.wrist[1].toFixed(1)}" x2="128" y2="6" class="fig-cable"/>`;
+    if(has('cableFront')) props += `<line x1="${j.wrist[0].toFixed(1)}" y1="${j.wrist[1].toFixed(1)}" x2="186" y2="${(j.wrist[1] + 2).toFixed(1)}" class="fig-cable"/>`;
+    if(has('cableLow')) props += `<line x1="${j.ankle[0].toFixed(1)}" y1="${j.ankle[1].toFixed(1)}" x2="20" y2="120" class="fig-cable"/>`;
+
+    let body = '';
+    const leg = (k, a, t) => L(j.pel, k) + L(k, a) + L(a, t);
+    if(move.front){
+      body += leg(j.knee, j.ankle, j.toe) + leg(mir(j.knee), mir(j.ankle), mir(j.toe));
+      body += L(j.pel, j.neck);
+      body += L(j.neck, j.elbow) + L(j.elbow, j.wrist) + L(j.neck, mir(j.elbow)) + L(mir(j.elbow), mir(j.wrist));
+    } else {
+      if(j.knee2) body += `<g class="fig-back">${leg(j.knee2, j.ankle2, j.toe2)}</g>`;
+      if(j.elbow2) body += `<g class="fig-back">${L(j.neck, j.elbow2) + L(j.elbow2, j.wrist2)}</g>`;
+      body += leg(j.knee, j.ankle, j.toe) + L(j.pel, j.neck) + L(j.neck, j.elbow) + L(j.elbow, j.wrist);
+    }
+    body += `<circle cx="${j.head[0].toFixed(1)}" cy="${j.head[1].toFixed(1)}" r="7.5" class="fig-head"/>`;
+
+    let load = '';
+    const bar = p => `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="8" class="fig-plate"/><circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="2" class="fig-hub"/>`;
+    const db = p => `<rect x="${(p[0] - 6).toFixed(1)}" y="${(p[1] - 3).toFixed(1)}" width="12" height="6" rx="2" class="fig-db"/>`;
+    if(has('barHand')) load += bar(j.wrist);
+    if(has('barNeck')) load += bar([j.neck[0] - 2, j.neck[1] + 2]);
+    if(has('barHip')) load += bar([j.pel[0], j.pel[1] - 8]);
+    if(has('dbHand')){ load += db(j.wrist); if(move.front) load += db(mir(j.wrist)); }
+    if(has('kbHand')) load += `<circle cx="${j.wrist[0].toFixed(1)}" cy="${(j.wrist[1] + 6).toFixed(1)}" r="6" class="fig-db"/>`;
+    if(has('ankPad')) load += `<circle cx="${j.ankle[0].toFixed(1)}" cy="${j.ankle[1].toFixed(1)}" r="4.5" class="fig-prop"/>`;
+    return props + body + load;
+  }
+
+  let techAnim = null;
+  function startTechAnimation(){
+    cancelAnimationFrame(techAnim);
+    const svg = document.getElementById('tech-figure');
+    if(!svg) return;
+    const move = MOVES[svg.dataset.move];
+    if(!move) return;
+    const t0 = performance.now();
+    const loop = (now) => {
+      if(!document.body.contains(svg)) return;
+      const period = 2600;
+      const ph = ((now - t0) % period) / period;
+      const t = (1 - Math.cos(ph * 2 * Math.PI)) / 2;          // aller-retour fluide
+      svg.innerHTML = figureSvgInner(move, lerpPose(move.A, move.B, t));
+      techAnim = requestAnimationFrame(loop);
+    };
+    techAnim = requestAnimationFrame(loop);
+  }
+
+  function techFor(name){
+    return TECH[name] || null;
+  }
+
+  function videoLinkHtml(name){
+    const v = EXERCISE_VIDEOS[name];
+    if(v){
+      const src = VIDEO_SOURCES[v[0]];
+      return `
+        <a class="tech-video" href="https://www.youtube.com/watch?v=${v[1]}" target="_blank" rel="noopener">
+          <span class="tech-thumb" style="background-image:url('https://i.ytimg.com/vi/${v[1]}/mqdefault.jpg')"><span class="tech-play">▶</span></span>
+          <span class="tech-vtext"><b>Voir la démonstration</b><span>${src.name} · ${src.who}</span><em>Vidéo en ${src.lang === 'FR' ? 'français' : 'anglais'}</em></span>
+        </a>`;
+    }
+    const q = encodeURIComponent("Olymp'Fit " + name.replace(/\(.*?\)/g, '').trim());
+    return `
+      <a class="tech-video" href="https://www.youtube.com/results?search_query=${q}" target="_blank" rel="noopener">
+        <span class="tech-thumb tech-thumb-empty"><span class="tech-play">▶</span></span>
+        <span class="tech-vtext"><b>Chercher une démonstration</b><span>Recherche YouTube filtrée sur Olymp'Fit</span></span>
+      </a>`;
+  }
+
+  function renderTechSheet(){
+    const name = state.techExercise;
+    const t = techFor(name);
+    const custom = !t;
+    return `
+      <div class="portion-panel tech-panel">
+        <div class="portion-sheet tech-sheet">
+          <div class="sheet-header">
+            <h3>${escHtml(name)}</h3>
+            <button class="sheet-close-btn" data-action="close-tech" aria-label="Fermer">✕</button>
+          </div>
+          ${custom ? `
+            <div class="food-per100">Exercice personnalisé : pas encore de fiche détaillée.</div>
+          ` : `
+            <div class="tech-muscles">${t[1].split(' · ').map(m => `<span>${m}</span>`).join('')}</div>
+            <div class="tech-figure-wrap">
+              <svg id="tech-figure" data-move="${t[0]}" viewBox="0 0 200 130" class="tech-figure">${figureSvgInner(MOVES[t[0]], MOVES[t[0]].A)}</svg>
+              <div class="tech-figure-cap">Schéma du mouvement</div>
+            </div>
+            <div class="card-title" style="margin-top:4px;">Bien l'exécuter</div>
+            <ol class="tech-steps">${t[2].map(c => `<li>${c}</li>`).join('')}</ol>
+          `}
+          ${videoLinkHtml(name)}
+        </div>
+      </div>`;
+  }
+
+  function renderTechOverlay(){
+    closeTechOverlay(true);
+    const host = document.createElement('div');
+    host.id = 'tech-overlay';
+    host.innerHTML = renderTechSheet();
+    document.body.appendChild(host);
+    haptic('light');
+    startTechAnimation();
+  }
+
+  function closeTechOverlay(silent){
+    cancelAnimationFrame(techAnim);
+    const host = document.getElementById('tech-overlay');
+    if(host) host.remove();
+    if(!silent) state.techExercise = null;
+  }
+
+  function techButton(name){
+    return `<button type="button" class="tech-info" data-action="open-tech" data-name="${escHtml(name)}" aria-label="Comment bien faire ${escHtml(name)}">i</button>`;
+  }
+
+
+  /* ---------------------------------------------------------------------
+     BILAN DE LA JOURNÉE : marges de tolérance, carences, aliments conseillés
+  --------------------------------------------------------------------- */
+  const NUTRI_INFO = {
+    protein:   { label:'Protéines', unit:'g', tip:'Ajoute une vraie source de protéines au prochain repas ou en collation.' },
+    carbs:     { label:'Glucides', unit:'g', tip:'Les glucides rechargent tes muscles : féculents (complets si possible), fruits, pain.' },
+    fat:       { label:'Lipides', unit:'g', tip:'Vise les bonnes graisses : huile d’olive ou de colza, oléagineux, avocat, poissons gras.' },
+    fiber:     { label:'Fibres', unit:'g', tip:'Légumes, fruits, légumineuses et céréales complètes. Bois bien avec.' },
+    vitC:      { label:'Vitamine C', unit:'mg', tip:'Agrumes, kiwi, poivron… de préférence crus : la cuisson en détruit une partie.' },
+    iron:      { label:'Fer', unit:'mg', tip:'Associe-le à un aliment riche en vitamine C pour mieux l’absorber, et évite thé et café pendant le repas.' },
+    calcium:   { label:'Calcium', unit:'mg', tip:'Produits laitiers, eaux minérales riches en calcium, amandes, légumes verts.' },
+    vitD:      { label:'Vitamine D', unit:'µg', tip:'Poissons gras et œufs. L’alimentation couvre rarement tout l’hiver : parles-en à ton médecin si c’est récurrent.' },
+    potassium: { label:'Potassium', unit:'mg', tip:'Banane, pomme de terre, légumineuses, fruits secs, légumes.' },
+    magnesium: { label:'Magnésium', unit:'mg', tip:'Oléagineux, chocolat noir, légumineuses, céréales complètes.' },
+  };
+
+  // Marge acceptée en dessous de l'objectif
+  function toleranceFor(key, target){
+    if(key === 'protein' || key === 'carbs' || key === 'fat') return Math.max(10, target * 0.05);
+    if(key === 'kcal') return Math.max(100, target * 0.05);
+    return target * 0.2;                 // fibres et micronutriments : 80 % de l'objectif suffit sur une journée
+  }
+
+  function typicalPortion(f){
+    if(f.unitType === 'piece') return { qty: 1, grams: f.pieceGrams };
+    return { qty: f.unit === 'ml' ? 250 : 100, grams: f.unit === 'ml' ? 250 : 100 };
+  }
+
+  // Aliments qui comblent le mieux un manque, sans faire exploser les calories
+  function suggestFoods(key, gap, kcalLeft){
+    const pool = FOODS.concat(Object.values(state.customFoods)).filter(f => (f[key] || 0) > 0 && f.kcal >= 0);
+    const scored = pool.map(f => {
+      const per100 = f[key] || 0;
+      let grams = gap / per100 * 100;
+      const max = Math.min(f.unit === 'ml' ? 500 : 300, f.kcal > 0 ? 300 / f.kcal * 100 : 300);   // pas plus de ~300 kcal par suggestion
+      grams = Math.min(Math.max(grams, 30), max);
+      let qty, realGrams;
+      if(f.unitType === 'piece'){
+        qty = Math.max(1, Math.min(4, Math.round(grams / f.pieceGrams)));
+        realGrams = qty * f.pieceGrams;
+      } else {
+        qty = Math.round(grams / 10) * 10;
+        realGrams = qty;
+      }
+      const brings = per100 * realGrams / 100;
+      const kcal = f.kcal * realGrams / 100;
+      const coverage = Math.min(brings / gap, 1);
+      const density = brings / Math.max(kcal, 15);          // nutriment par calorie
+      const kcalPenalty = kcalLeft != null && kcal > Math.max(kcalLeft, 0) + 150 ? 0.4 : 1;
+      return { f, qty, brings, kcal, score: (coverage * 2 + density * (key === 'carbs' || key === 'fat' || key === 'protein' ? 3 : 30)) * kcalPenalty };
+    });
+    return scored.sort((a,b) => b.score - a.score).slice(0, 3);
+  }
+
+  function dayReview(dk){
+    const t = state.profile.targets;
+    const totals = dayTotals(dk);
+    const burned = Object.values(state.activities).filter(a => a.date === dk).reduce((s,a) => s + a.kcal, 0);
+    const kcalGoal = t.calories + burned;
+    const kcalLeft = kcalGoal - totals.kcal;
+    const keys = ['protein','carbs','fat','fiber','vitC','iron','calcium','vitD','potassium','magnesium'];
+    const ok = [], missing = [];
+    keys.forEach(k => {
+      const target = t[k];
+      if(!target) return;
+      const got = totals[k] || 0;
+      const gap = target - got;
+      const tol = toleranceFor(k, target);
+      if(gap <= tol) ok.push({ k, got, target, inMargin: gap > 0 });
+      else missing.push({ k, got, target, gap, severe: got < target * 0.5 });
+    });
+    const excess = [];
+    if(totals.sodium > t.sodiumMax * 1.1) excess.push({ label:'Sodium', text:`${Math.round(totals.sodium)} mg pour ${t.sodiumMax} mg max : limite plats préparés, charcuterie, sauces et sel ajouté demain.` });
+    if(totals.kcal > kcalGoal + toleranceFor('kcal', kcalGoal) * 2) excess.push({ label:'Calories', text:`${Math.round(totals.kcal - kcalGoal)} kcal au-dessus de ton objectif. Pas de panique sur un jour : c’est la moyenne de la semaine qui compte.` });
+    const kcalStatus = Math.abs(kcalLeft) <= toleranceFor('kcal', kcalGoal) ? 'ok' : kcalLeft > 0 ? 'under' : 'over';
+    missing.sort((a, b) => (b.severe - a.severe) || (b.gap / b.target - a.gap / a.target));
+    return { totals, kcalGoal, kcalLeft, kcalStatus, ok, missing, excess };
+  }
+
+  function fmtNum(v, unit){
+    const n = unit === 'µg' || v < 10 ? Math.round(v * 10) / 10 : Math.round(v);
+    return String(n).replace('.', ',') + ' ' + unit;
+  }
+
+  function renderDayReview(){
+    const dk = todayKey();
+    const entries = state.logs[dk] || [];
+    if(!entries.length) return '';
+    const hour = new Date().getHours();
+    const auto = hour >= 18;
+    if(!auto && !state.reviewOpen){
+      return `
+        <button class="review-open" data-action="open-review">
+          <span class="review-open-icon">✦</span>
+          <span><b>Analyser ma journée</b><span>Ce qui manque et les aliments pour le combler</span></span>
+          <span class="review-chev">›</span>
+        </button>`;
+    }
+    const r = dayReview(dk);
+    const total = r.ok.length + r.missing.length;
+    const kcalLine = r.kcalStatus === 'ok' ? 'Calories dans la cible ✓'
+      : r.kcalStatus === 'under' ? `Encore ${Math.round(r.kcalLeft)} kcal disponibles`
+      : `${Math.round(-r.kcalLeft)} kcal au-dessus de l’objectif`;
+    const shown = r.missing.slice(0, state.reviewAll ? 10 : 3);
+    return `
+      <div class="card review-card">
+        <div class="card-title"><span>${auto ? 'Bilan de la journée' : 'Analyse de la journée'}</span>${!auto ? '<button class="del-btn" data-action="close-review" aria-label="Fermer">✕</button>' : ''}</div>
+        <div class="review-score">
+          <div class="review-ring" style="--pct:${total ? r.ok.length / total * 100 : 0}"><span>${r.ok.length}<small>/${total}</small></span></div>
+          <div>
+            <div class="review-headline">${r.missing.length === 0 ? 'Journée complète, bravo 🎯' : r.missing.length <= 2 ? 'Presque parfait' : 'Quelques manques à combler'}</div>
+            <div class="review-sub">${kcalLine}<br>Une petite marge est tolérée : à 10 g près, c’est validé.</div>
+          </div>
+        </div>
+        ${r.ok.length ? `<div class="review-oks">${r.ok.map(o => `<span class="${o.inMargin ? 'margin' : ''}">✓ ${NUTRI_INFO[o.k].label}${o.inMargin ? ' <em>(dans la marge)</em>' : ''}</span>`).join('')}</div>` : ''}
+        ${shown.map(m => {
+          const info = NUTRI_INFO[m.k];
+          const sugg = suggestFoods(m.k, m.gap, r.kcalLeft);
+          return `
+            <div class="review-gap ${m.severe ? 'severe' : ''}">
+              <div class="review-gap-head">
+                <b>${info.label}</b>
+                <span>${fmtNum(m.got, info.unit)} / ${fmtNum(m.target, info.unit)} · <strong>il manque ${fmtNum(m.gap, info.unit)}</strong></span>
+              </div>
+              <div class="review-bar"><i style="width:${Math.min(100, m.got / m.target * 100)}%"></i></div>
+              <div class="review-tip">${info.tip}</div>
+              ${sugg.length ? `<div class="review-foods">${sugg.map(s => `
+                <button class="review-food" data-action="review-add-food" data-food="${escHtml(s.f.id)}" data-qty="${s.qty}">
+                  <span class="rf-name">${escHtml(s.f.name)}</span>
+                  <span class="rf-meta">${qtyLabel(s.f, s.qty)} · +${fmtNum(s.brings, info.unit)} · ${Math.round(s.kcal)} kcal</span>
+                  <span class="quick-plus">+</span>
+                </button>`).join('')}</div>` : ''}
+            </div>`;
+        }).join('')}
+        ${r.missing.length > 3 ? `<button class="add-session-btn" data-action="toggle-review-all">${state.reviewAll ? 'Voir moins' : `Voir les ${r.missing.length - 3} autres manques`}</button>` : ''}
+        ${r.excess.map(x => `<div class="review-excess"><b>${x.label}</b> ${x.text}</div>`).join('')}
+      </div>`;
+  }
+
   /* ---------------------------------------------------------------------
      EXERCICES PERSONNALISÉS & RPE
   --------------------------------------------------------------------- */
@@ -3778,7 +4567,7 @@
         </select>
       </div>
       <div class="field">
-        <label>Exercice</label>
+        <label class="label-with-info">Exercice <button type="button" class="tech-info tech-info-form" data-action="open-tech-form" data-prefix="${prefix}" aria-label="Voir comment faire l'exercice choisi">i</button></label>
         <select id="${prefix}-exercise-select" data-action="exercise-select-change" data-prefix="${prefix}">
           ${exerciseOptionsHtml(state.trainingLastGroup)}
         </select>
@@ -3829,7 +4618,7 @@
       <div class="exo-entry ${state.justAddedExoId === e.id ? 'just-added' : ''}">
         <div class="exo-entry-info">
           <div class="exo-group-tag">${e.group}</div>
-          <div class="exo-name">${escHtml(e.exercise)}</div>
+          <div class="exo-name">${escHtml(e.exercise)} ${techButton(e.exercise)}</div>
           <div class="exo-meta">${e.sets} séries × ${e.reps} reps${e.weight ? ' · ' + e.weight + ' kg' : ''}</div>
           ${state.rpeEditId === e.id ? `
             <div class="rpe-picker rpe-picker-inline">
@@ -4383,7 +5172,8 @@
               <select id="recap-objectif">
                 <option value="perte" ${state.profile.objectif==='perte'?'selected':''}>Perte de poids</option>
                 <option value="maintien" ${state.profile.objectif==='maintien'?'selected':''}>Maintien</option>
-                <option value="prise" ${state.profile.objectif==='prise'?'selected':''}>Prise de masse</option>
+                <option value="recompo" ${state.profile.objectif==='recompo'?'selected':''}>Recomposition</option>
+                <option value="prise" ${state.profile.objectif==='prise'?'selected':''}>Prise de muscle</option>
               </select>
             </div>
 
@@ -4614,6 +5404,10 @@
   --------------------------------------------------------------------- */
   document.addEventListener('click', async (e) => {
     unlockAudio();
+    if(e.target.classList && e.target.classList.contains('tech-panel')){
+      closeTechOverlay();
+      return;
+    }
     if(e.target.classList && e.target.classList.contains('scan-panel')){
       Scanner.close();
       return;
@@ -4660,8 +5454,7 @@
     if(action.startsWith('cloud-')){ await handleCloudAction(action); return; }
 
     if(action === 'enter-app'){
-      state.screen = state.afterSplashScreen || (state.profile ? 'today' : 'welcome');
-      render();
+      leaveIntro();
     }
 
     else if(action === 'start-onboarding'){
@@ -4680,8 +5473,16 @@
       const sexe = document.getElementById('f-sexe').value;
       const poids = parseFloat(document.getElementById('f-poids').value);
       const taille = parseFloat(document.getElementById('f-taille').value);
-      const activite = document.getElementById('f-activite').value;
       const objectif = document.getElementById('f-objectif').value;
+      const metier = document.getElementById('f-metier').value;
+      const pas = parseInt(document.getElementById('f-pas').value, 10) || null;
+      const seances = parseInt(document.getElementById('f-seances').value, 10) || 0;
+      const dureeSeance = parseInt(document.getElementById('f-duree').value, 10) || 60;
+      const typeSport = document.getElementById('f-typesport').value;
+      const mgRaw = parseFloat(String(document.getElementById('f-mg').value || '').replace(',', '.'));
+      const masseGrasse = mgRaw > 3 && mgRaw < 60 ? mgRaw : null;
+      const rythmeEl = document.getElementById('f-rythme');
+      const rythme = (objectif === 'perte' || objectif === 'prise') && rythmeEl ? rythmeEl.value : null;
       const prenom = document.getElementById('f-prenom').value.trim();
       const nom = document.getElementById('f-nom').value.trim();
 
@@ -4690,7 +5491,7 @@
         return;
       }
       const photo = (state.profile && state.profile.photo) || state.profilePhotoDraft || null;
-      const profile = { age, sexe, poids, taille, activite, objectif, prenom, nom, photo };
+      const profile = { age, sexe, poids, taille, objectif, metier, pas, seances, dureeSeance, typeSport, masseGrasse, rythme, prenom, nom, photo };
       profile.targets = computeTargets(profile);
       await saveProfile(profile);
       state.profilePhotoDraft = null;
@@ -4952,6 +5753,43 @@
       setTimeout(() => { state.justAddedExoId = null; }, 50);
       if(state.restDefault) startRest(state.restDefault);
       showToast(exercise + (savedNew ? ' ajouté et enregistré dans tes exercices ✓' : ' ajouté à la séance ✓'));
+    }
+
+    else if(action === 'open-tech'){
+      state.techExercise = el.dataset.name;
+      renderTechOverlay();
+    }
+
+    else if(action === 'open-tech-form'){
+      const sel = document.getElementById(el.dataset.prefix + '-exercise-select');
+      const v = sel ? sel.value : '';
+      if(!v || v === '__custom__'){ showToast('Choisis d’abord un exercice'); return; }
+      state.techExercise = v;
+      renderTechOverlay();
+    }
+
+    else if(action === 'close-tech'){
+      closeTechOverlay();
+    }
+
+    else if(action === 'open-review'){
+      state.reviewOpen = true; haptic('light'); render();
+    }
+
+    else if(action === 'close-review'){
+      state.reviewOpen = false; render();
+    }
+
+    else if(action === 'toggle-review-all'){
+      state.reviewAll = !state.reviewAll; render();
+    }
+
+    else if(action === 'review-add-food'){
+      const f = findFood(el.dataset.food);
+      if(!f) return;
+      const hr = new Date().getHours();
+      state.mealType = hr < 10 ? 'petit-dej' : hr < 15 ? 'dejeuner' : hr < 18 ? 'collation' : 'diner';
+      openPortionFor(f, parseFloat(el.dataset.qty) || null);
     }
 
     else if(action === 'pick-rpe'){
@@ -5264,6 +6102,13 @@
       if(wrap) wrap.style.display = e.target.value === '__custom__' ? 'block' : 'none';
       applyLastPerformance(prefix, e.target.value);
     }
+    if(e.target.id === 'f-objectif'){
+      const wrap = document.getElementById('f-rythme-wrap');
+      const sel = document.getElementById('f-rythme');
+      const v = e.target.value;
+      if(wrap) wrap.style.display = (v === 'perte' || v === 'prise') ? '' : 'none';
+      if(sel) sel.innerHTML = rythmeOptions(v, null);
+    }
     if(e.target.id && e.target.id.endsWith('-group')){
       const prefix = e.target.id.replace('-group', '');
       const group = e.target.value;
@@ -5310,7 +6155,7 @@
     if(e.target.id && /-(sets|reps|weight)$/.test(e.target.id)) delete e.target.dataset.prefilled;
     if(e.target.id === 'food-search'){
       state.searchQuery = e.target.value;
-      render();
+      updateFoodSearch();
     }
     if(e.target.id === 'portion-input'){
       const v = parseFloat(e.target.value);
