@@ -1362,6 +1362,10 @@
   .rf-meta{ font-size: 11.5px; color: var(--ink-faint); white-space: nowrap; }
   .review-excess{ margin-top: 10px; font-size: 12.5px; color: var(--ink-dim); background: var(--danger-soft); border:1px solid rgba(248,113,113,0.25); border-radius: 12px; padding: 10px 12px; line-height: 1.45; }
   .review-excess b{ color: var(--danger); margin-right: 4px; }
+  .review-close-day{ margin-top: 12px; font-size: 13.5px; }
+  .review-next{ color: var(--ink); background: var(--surface-soft); border-radius: 10px; padding: 8px 10px; }
+  .review-progress .review-gap-head strong{ color: var(--ink); }
+  .review-progress .review-bar i{ background: var(--brand); }
   @media (max-width: 380px){ .review-food{ flex-wrap: wrap; } .rf-meta{ order: 3; width: 100%; } }
 
   /* Adaptation à chaque taille d'écran */
@@ -4408,45 +4412,84 @@
     return String(n).replace('.', ',') + ' ' + unit;
   }
 
+  // Moment où la journée est considérée comme finie
+  const DAY_CLOSE_HOUR = 21.5;
+  function hourNow(){ const d = new Date(); return d.getHours() + d.getMinutes() / 60; }
+  function isDayClosed(dk){
+    try{ return localStorage.getItem('np_closed_' + dk) === '1'; }catch(e){ return false; }
+  }
+  function yesterdayKey(){ const d = new Date(); d.setDate(d.getDate() - 1); return dateKeyOf(d); }
+  function reviewSeen(dk){ try{ return localStorage.getItem('np_seen_' + dk) === '1'; }catch(e){ return false; } }
+
   function renderDayReview(){
     const dk = todayKey();
-    const entries = state.logs[dk] || [];
-    if(!entries.length) return '';
-    const hour = new Date().getHours();
-    const auto = hour >= 18;
-    if(!auto && !state.reviewOpen){
-      return `
+    const hr = hourNow();
+    let html = '';
+
+    // Le matin : bilan complet de la veille (la journée est vraiment terminée)
+    const yk = yesterdayKey();
+    if(hr < 12 && (state.logs[yk] || []).length && !reviewSeen(yk)){
+      html += renderReviewCard(yk, 'final', { title: 'Bilan d’hier', dismiss: true });
+    }
+
+    if(!(state.logs[dk] || []).length) return html;
+    const final = isDayClosed(dk) || hr >= DAY_CLOSE_HOUR;
+    if(final){
+      html += renderReviewCard(dk, 'final', { title: 'Bilan de la journée' });
+    } else if(state.reviewOpen){
+      html += renderReviewCard(dk, 'progress', { title: 'Point d’étape', closable: true });
+    } else {
+      html += `
         <button class="review-open" data-action="open-review">
           <span class="review-open-icon">✦</span>
-          <span><b>Analyser ma journée</b><span>Ce qui manque et les aliments pour le combler</span></span>
+          <span><b>Point d’étape</b><span>Ce qu’il te reste à caser aujourd’hui, et avec quoi</span></span>
           <span class="review-chev">›</span>
         </button>`;
     }
+    return html;
+  }
+
+  function renderReviewCard(dk, mode, opts){
     const r = dayReview(dk);
+    const isFinal = mode === 'final';
+    const hr = hourNow();
+    // En cours de journée : on compare à ce qu'on devrait avoir mangé à cette heure-ci
+    const pace = isFinal ? 1 : Math.max(0, Math.min((hr - 7) / (DAY_CLOSE_HOUR - 7), 1));
+    const behind = isFinal ? r.missing : r.missing.filter(m => m.got < m.target * pace - toleranceFor(m.k, m.target));
     const total = r.ok.length + r.missing.length;
-    const kcalLine = r.kcalStatus === 'ok' ? 'Calories dans la cible ✓'
-      : r.kcalStatus === 'under' ? `Encore ${Math.round(r.kcalLeft)} kcal disponibles`
-      : `${Math.round(-r.kcalLeft)} kcal au-dessus de l’objectif`;
-    const shown = r.missing.slice(0, state.reviewAll ? 10 : 3);
+    const kcalLine = isFinal
+      ? (r.kcalStatus === 'ok' ? 'Calories dans la cible ✓' : r.kcalStatus === 'under' ? `${Math.round(r.kcalLeft)} kcal sous l’objectif` : `${Math.round(-r.kcalLeft)} kcal au-dessus de l’objectif`)
+      : (r.kcalLeft > 0 ? `Il te reste ${Math.round(r.kcalLeft)} kcal pour la fin de journée` : `Objectif calorique déjà atteint`);
+    const headline = isFinal
+      ? (r.missing.length === 0 ? 'Journée complète, bravo 🎯' : r.missing.length <= 2 ? 'Presque parfait' : 'Quelques manques à combler')
+      : (behind.length === 0 ? 'Tu es dans le rythme 👌' : 'À caser d’ici ce soir');
+    const sub = isFinal
+      ? 'Une petite marge est tolérée : à 10 g près, c’est validé.'
+      : 'Rien d’alarmant : la journée n’est pas finie. Voici de quoi rattraper au prochain repas.';
+    const list = isFinal ? behind : behind;
+    const shown = list.slice(0, state.reviewAll ? 10 : 3);
     return `
-      <div class="card review-card">
-        <div class="card-title"><span>${auto ? 'Bilan de la journée' : 'Analyse de la journée'}</span>${!auto ? '<button class="del-btn" data-action="close-review" aria-label="Fermer">✕</button>' : ''}</div>
+      <div class="card review-card ${isFinal ? '' : 'review-progress'}">
+        <div class="card-title"><span>${opts.title}</span>
+          ${opts.closable ? '<button class="del-btn" data-action="close-review" aria-label="Fermer">✕</button>' : ''}
+          ${opts.dismiss ? `<button class="del-btn" data-action="dismiss-review" data-day="${dk}" aria-label="Masquer">✕</button>` : ''}
+        </div>
         <div class="review-score">
           <div class="review-ring" style="--pct:${total ? r.ok.length / total * 100 : 0}"><span>${r.ok.length}<small>/${total}</small></span></div>
           <div>
-            <div class="review-headline">${r.missing.length === 0 ? 'Journée complète, bravo 🎯' : r.missing.length <= 2 ? 'Presque parfait' : 'Quelques manques à combler'}</div>
-            <div class="review-sub">${kcalLine}<br>Une petite marge est tolérée : à 10 g près, c’est validé.</div>
+            <div class="review-headline">${headline}</div>
+            <div class="review-sub">${kcalLine}<br>${sub}</div>
           </div>
         </div>
         ${r.ok.length ? `<div class="review-oks">${r.ok.map(o => `<span class="${o.inMargin ? 'margin' : ''}">✓ ${NUTRI_INFO[o.k].label}${o.inMargin ? ' <em>(dans la marge)</em>' : ''}</span>`).join('')}</div>` : ''}
         ${shown.map(m => {
           const info = NUTRI_INFO[m.k];
-          const sugg = suggestFoods(m.k, m.gap, r.kcalLeft);
+          const sugg = isFinal && dk !== todayKey() ? [] : suggestFoods(m.k, m.gap, r.kcalLeft);
           return `
-            <div class="review-gap ${m.severe ? 'severe' : ''}">
+            <div class="review-gap ${isFinal && m.severe ? 'severe' : ''}">
               <div class="review-gap-head">
                 <b>${info.label}</b>
-                <span>${fmtNum(m.got, info.unit)} / ${fmtNum(m.target, info.unit)} · <strong>il manque ${fmtNum(m.gap, info.unit)}</strong></span>
+                <span>${fmtNum(m.got, info.unit)} / ${fmtNum(m.target, info.unit)} · <strong>${isFinal ? 'il a manqué' : 'reste'} ${fmtNum(m.gap, info.unit)}</strong></span>
               </div>
               <div class="review-bar"><i style="width:${Math.min(100, m.got / m.target * 100)}%"></i></div>
               <div class="review-tip">${info.tip}</div>
@@ -4456,10 +4499,12 @@
                   <span class="rf-meta">${qtyLabel(s.f, s.qty)} · +${fmtNum(s.brings, info.unit)} · ${Math.round(s.kcal)} kcal</span>
                   <span class="quick-plus">+</span>
                 </button>`).join('')}</div>` : ''}
+              ${isFinal && dk !== todayKey() ? `<div class="review-tip review-next">À prévoir aujourd’hui : ${suggestFoods(m.k, m.gap, null).map(s => escHtml(s.f.name).toLowerCase()).join(', ')}.</div>` : ''}
             </div>`;
         }).join('')}
-        ${r.missing.length > 3 ? `<button class="add-session-btn" data-action="toggle-review-all">${state.reviewAll ? 'Voir moins' : `Voir les ${r.missing.length - 3} autres manques`}</button>` : ''}
-        ${r.excess.map(x => `<div class="review-excess"><b>${x.label}</b> ${x.text}</div>`).join('')}
+        ${list.length > 3 ? `<button class="add-session-btn" data-action="toggle-review-all">${state.reviewAll ? 'Voir moins' : `Voir les ${list.length - 3} autres`}</button>` : ''}
+        ${isFinal ? r.excess.map(x => `<div class="review-excess"><b>${x.label}</b> ${x.text}</div>`).join('') : ''}
+        ${!isFinal ? `<button class="btn secondary review-close-day" data-action="close-day">J’ai fini de manger aujourd’hui → voir le bilan</button>` : ''}
       </div>`;
   }
 
@@ -5778,6 +5823,18 @@
 
     else if(action === 'close-review'){
       state.reviewOpen = false; render();
+    }
+
+    else if(action === 'close-day'){
+      try{ localStorage.setItem('np_closed_' + todayKey(), '1'); }catch(e){}
+      state.reviewOpen = false; state.reviewAll = false;
+      haptic('success');
+      render();
+    }
+
+    else if(action === 'dismiss-review'){
+      try{ localStorage.setItem('np_seen_' + el.dataset.day, '1'); }catch(e){}
+      render();
     }
 
     else if(action === 'toggle-review-all'){
