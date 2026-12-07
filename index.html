@@ -137,6 +137,8 @@
     margin-bottom: 14px;
     box-shadow: var(--shadow-card);
   }
+  .cloud-text{ font-size:13.5px; line-height:1.5; color:var(--ink-dim); margin:4px 0 12px; }
+  .cloud-msg{ font-size:13px; color:var(--brand-dark, #1d6b52); margin:10px 0 0; font-weight:600; }
   .card-title{
     font-family: var(--font-display);
     font-size: 12.5px;
@@ -980,6 +982,336 @@
   }
 
   /* ---------------------------------------------------------------------
+     SYNCHRONISATION CLOUD (Supabase)
+     Les données restent d'abord dans le stockage local (l'app marche hors
+     ligne). Quand on est connecté à son compte, chaque modification est
+     envoyée vers Supabase, et au démarrage on récupère ce qui a été fait
+     sur les autres appareils. En cas de conflit, la version la plus
+     récente gagne.
+  --------------------------------------------------------------------- */
+  const SUPABASE_URL = 'https://lomhsahxibcefqraqvxa.supabase.co';
+  const SUPABASE_KEY = 'sb_publishable_j2RTlbIpuT_5QTcW95h32A_6Kpr7c_O';
+  const META_TS = 'nutripanel_meta__ts';
+  const META_SYNCED = 'nutripanel_meta__synced';
+  const META_PENDING = 'nutripanel_meta__pending';
+  const META_LASTSYNC = 'nutripanel_meta__lastsync';
+
+  const rawStorage = {
+    get: window.storage.get.bind(window.storage),
+    set: window.storage.set.bind(window.storage),
+    delete: window.storage.delete.bind(window.storage),
+    list: window.storage.list.bind(window.storage),
+  };
+
+  function readMeta(k, fallback){
+    try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : fallback; }catch(e){ return fallback; }
+  }
+  function writeMeta(k, v){
+    try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){ /* ignore */ }
+  }
+
+  const Cloud = {
+    client: null,
+    available: false,
+    user: null,
+    busy: false,
+    message: '',
+    pushTimer: null,
+
+    markChange(key, op){
+      const ts = readMeta(META_TS, {});
+      ts[key] = Date.now();
+      writeMeta(META_TS, ts);
+      const pending = readMeta(META_PENDING, {});
+      pending[key] = op;
+      writeMeta(META_PENDING, pending);
+      this.schedulePush();
+    },
+
+    schedulePush(){
+      if(!this.user) return;
+      clearTimeout(this.pushTimer);
+      this.pushTimer = setTimeout(() => this.pushPending(), 1200);
+    },
+
+    async pushPending(){
+      if(!this.client || !this.user || !navigator.onLine) return;
+      const pending = readMeta(META_PENDING, {});
+      const keys = Object.keys(pending);
+      if(!keys.length) return;
+      const ts = readMeta(META_TS, {});
+      const synced = new Set(readMeta(META_SYNCED, []));
+      const upserts = [];
+      const dels = [];
+      for(const k of keys){
+        if(pending[k] === 'del'){ dels.push(k); continue; }
+        const r = await rawStorage.get(k, false);
+        if(r) upserts.push({ user_id: this.user.id, key: k, value: r.value, updated_at: new Date(ts[k] || Date.now()).toISOString() });
+        else dels.push(k);
+      }
+      try{
+        if(upserts.length){
+          const { error } = await this.client.from('kv').upsert(upserts, { onConflict: 'user_id,key' });
+          if(error) throw error;
+          upserts.forEach(u => synced.add(u.key));
+        }
+        if(dels.length){
+          const { error } = await this.client.from('kv').delete().in('key', dels);
+          if(error) throw error;
+          dels.forEach(k => synced.delete(k));
+        }
+        const now = readMeta(META_PENDING, {});
+        keys.forEach(k => { if(now[k] === pending[k]) delete now[k]; });
+        writeMeta(META_PENDING, now);
+        writeMeta(META_SYNCED, [...synced]);
+        writeMeta(META_LASTSYNC, Date.now());
+      }catch(e){
+        console.warn('[NutriPanel] push échoué', e);
+      }
+    },
+
+    async fetchAllRemote(){
+      const rows = [];
+      const step = 1000;
+      for(let from = 0; ; from += step){
+        const { data, error } = await this.client.from('kv').select('key,value,updated_at').range(from, from + step - 1);
+        if(error) throw error;
+        rows.push(...data);
+        if(data.length < step) break;
+      }
+      return rows;
+    },
+
+    /* Synchronisation complète : renvoie true si des données locales ont changé */
+    async syncAll(){
+      if(!this.client || !this.user || this.busy) return false;
+      this.busy = true;
+      let changed = false;
+      try{
+        await this.pushPending();
+        const remote = await this.fetchAllRemote();
+        const remoteMap = new Map(remote.map(r => [r.key, r]));
+        const ts = readMeta(META_TS, {});
+        const pending = readMeta(META_PENDING, {});
+        const synced = new Set(readMeta(META_SYNCED, []));
+        const localKeys = ((await rawStorage.list('nutripanel:', false)) || {}).keys || [];
+        const localSet = new Set(localKeys);
+        const toPush = [];
+        const toDelete = [];
+
+        for(const row of remote){
+          const remoteTs = Date.parse(row.updated_at) || 0;
+          if(!localSet.has(row.key)){
+            if(pending[row.key] === 'del'){ toDelete.push(row.key); continue; }
+            await rawStorage.set(row.key, row.value, false);
+            ts[row.key] = remoteTs;
+            changed = true;
+          } else {
+            const local = await rawStorage.get(row.key, false);
+            if(local && local.value === row.value){ ts[row.key] = Math.max(ts[row.key] || 0, remoteTs); continue; }
+            const localTs = ts[row.key] || 0;
+            if(pending[row.key] === 'set' || localTs > remoteTs){
+              toPush.push(row.key);
+            } else {
+              await rawStorage.set(row.key, row.value, false);
+              ts[row.key] = remoteTs;
+              changed = true;
+            }
+          }
+          synced.add(row.key);
+        }
+
+        for(const k of localKeys){
+          if(remoteMap.has(k)) continue;
+          if(synced.has(k) && !pending[k]){
+            // supprimé sur un autre appareil
+            await rawStorage.delete(k, false);
+            synced.delete(k);
+            delete ts[k];
+            changed = true;
+          } else {
+            toPush.push(k);
+          }
+        }
+
+        const newPending = {};
+        toPush.forEach(k => { newPending[k] = 'set'; if(!ts[k]) ts[k] = Date.now(); });
+        toDelete.forEach(k => { newPending[k] = 'del'; });
+        writeMeta(META_TS, ts);
+        writeMeta(META_SYNCED, [...synced]);
+        writeMeta(META_PENDING, newPending);
+        this.busy = false;
+        await this.pushPending();
+        writeMeta(META_LASTSYNC, Date.now());
+        this.message = '';
+      }catch(e){
+        console.warn('[NutriPanel] synchro échouée', e);
+        this.message = 'Synchronisation impossible pour le moment.';
+      }
+      this.busy = false;
+      return changed;
+    },
+
+    async init(){
+      // Toute écriture passe désormais par ici pour être envoyée au cloud
+      window.storage.set = async (key, value, shared) => {
+        const r = await rawStorage.set(key, value, shared);
+        if(String(key).startsWith('nutripanel:')) this.markChange(key, 'set');
+        return r;
+      };
+      window.storage.delete = async (key, shared) => {
+        const r = await rawStorage.delete(key, shared);
+        if(String(key).startsWith('nutripanel:')) this.markChange(key, 'del');
+        return r;
+      };
+
+      try{
+        const mod = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
+        this.client = mod.createClient(SUPABASE_URL, SUPABASE_KEY, {
+          auth: { persistSession: true, autoRefreshToken: true, storageKey: 'nutripanel-auth' }
+        });
+        this.available = true;
+      }catch(e){
+        this.available = false;
+        if(state.screen === 'profile') render();
+        return;
+      }
+
+      const { data } = await this.client.auth.getSession();
+      this.user = data && data.session ? data.session.user : null;
+      this.client.auth.onAuthStateChange((_evt, session) => {
+        this.user = session ? session.user : null;
+      });
+      if(this.user) await this.syncAndRefresh();
+      else if(state.screen === 'profile') render();
+
+      document.addEventListener('visibilitychange', () => {
+        if(document.visibilityState === 'visible') this.syncAndRefresh();
+        else this.pushPending();
+      });
+      window.addEventListener('online', () => this.syncAndRefresh());
+    },
+
+    async syncAndRefresh(){
+      const changed = await this.syncAll();
+      if(changed){
+        await loadData();
+        if(state.profile){
+          if(state.afterSplashScreen === 'welcome') state.afterSplashScreen = 'today';
+          if(state.screen === 'welcome') state.screen = 'today';
+        }
+      }
+      if(changed || state.screen === 'profile') render();
+    },
+
+    async signIn(email, password){
+      const { data, error } = await this.client.auth.signInWithPassword({ email, password });
+      if(error) throw error;
+      this.user = data.user;
+      await this.syncAndRefresh();
+    },
+
+    async signUp(email, password){
+      const { data, error } = await this.client.auth.signUp({ email, password, options: { emailRedirectTo: location.origin + location.pathname } });
+      if(error) throw error;
+      if(data.session){
+        this.user = data.user;
+        await this.syncAndRefresh();
+        return 'ok';
+      }
+      return 'confirm';
+    },
+
+    async signOut(){
+      await this.pushPending();
+      await this.client.auth.signOut();
+      this.user = null;
+      writeMeta(META_SYNCED, []);
+    },
+  };
+
+  function lastSyncLabel(){
+    const t = readMeta(META_LASTSYNC, 0);
+    if(!t) return 'jamais';
+    const d = new Date(t);
+    const sameDay = d.toDateString() === new Date().toDateString();
+    const hm = d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+    return sameDay ? 'aujourd’hui à ' + hm : d.toLocaleDateString('fr-FR') + ' à ' + hm;
+  }
+
+  function renderCloudCard(){
+    const esc = s => String(s || '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+    let body;
+    if(!Cloud.available){
+      body = `<p class="cloud-text">Connexion internet nécessaire pour activer la sauvegarde. Tes données restent enregistrées sur cet appareil.</p>`;
+    } else if(Cloud.user){
+      const pendingCount = Object.keys(readMeta(META_PENDING, {})).length;
+      body = `
+        <p class="cloud-text">Connecté : <strong>${esc(Cloud.user.email)}</strong><br>
+        Dernière synchro : ${lastSyncLabel()}${pendingCount ? ` · ${pendingCount} modif. en attente` : ''}</p>
+        <div class="field-row">
+          <button class="btn secondary" data-action="cloud-signout" style="flex:1;">Se déconnecter</button>
+          <button class="btn" data-action="cloud-sync" style="flex:1;">${Cloud.busy ? 'Synchro…' : 'Synchroniser'}</button>
+        </div>`;
+    } else {
+      body = `
+        <p class="cloud-text">Connecte-toi pour retrouver tes repas, séances et profil sur tous tes appareils (iPhone, Mac…).</p>
+        <div class="field"><label>E-mail</label><input type="email" id="cloud-email" autocomplete="email" autocapitalize="off" value="${esc(state.cloudEmail)}"></div>
+        <div class="field"><label>Mot de passe (6 caractères min.)</label><input type="password" id="cloud-password" autocomplete="current-password"></div>
+        <div class="field-row">
+          <button class="btn secondary" data-action="cloud-signup" style="flex:1;">Créer un compte</button>
+          <button class="btn" data-action="cloud-signin" style="flex:1;">Se connecter</button>
+        </div>`;
+    }
+    return `
+      <div class="card cloud-card">
+        <div class="card-title">☁️ Sauvegarde & synchronisation</div>
+        ${body}
+        ${Cloud.message ? `<p class="cloud-msg">${esc(Cloud.message)}</p>` : ''}
+      </div>`;
+  }
+
+  async function handleCloudAction(action){
+    const emailEl = document.getElementById('cloud-email');
+    const passEl = document.getElementById('cloud-password');
+    const email = emailEl ? emailEl.value.trim() : '';
+    const password = passEl ? passEl.value : '';
+    state.cloudEmail = email;
+    Cloud.message = '';
+    try{
+      if(action === 'cloud-signin' || action === 'cloud-signup'){
+        if(!email || password.length < 6){ Cloud.message = 'Renseigne ton e-mail et un mot de passe de 6 caractères minimum.'; render(); return; }
+        Cloud.message = 'Connexion…'; render();
+        if(action === 'cloud-signin'){
+          await Cloud.signIn(email, password);
+          Cloud.message = '';
+          showToast('Connecté, données synchronisées ✓');
+        } else {
+          const r = await Cloud.signUp(email, password);
+          Cloud.message = r === 'confirm'
+            ? 'Compte créé. Ouvre le mail de confirmation reçu, puis reviens ici et appuie sur « Se connecter ».'
+            : '';
+          if(r === 'ok') showToast('Compte créé, données sauvegardées ✓');
+        }
+      } else if(action === 'cloud-sync'){
+        Cloud.message = 'Synchronisation…'; render();
+        await Cloud.syncAndRefresh();
+        if(!Cloud.message) showToast('Synchronisé ✓');
+      } else if(action === 'cloud-signout'){
+        await Cloud.signOut();
+        showToast('Déconnecté. Tes données restent sur cet appareil.');
+      }
+    }catch(e){
+      const m = (e && e.message) || '';
+      Cloud.message = /Invalid login/i.test(m) ? 'E-mail ou mot de passe incorrect.'
+        : /not confirmed/i.test(m) ? 'Confirme d’abord ton adresse via le mail reçu.'
+        : /already registered/i.test(m) ? 'Ce compte existe déjà : appuie sur « Se connecter ».'
+        : 'Erreur : ' + m;
+    }
+    render();
+  }
+
+  /* ---------------------------------------------------------------------
      DONNÉES ALIMENTS & BOISSONS (valeurs approx. pour 100 g / 100 ml)
   --------------------------------------------------------------------- */
   const FOODS = [
@@ -1367,7 +1699,8 @@
   /* ---------------------------------------------------------------------
      STOCKAGE
   --------------------------------------------------------------------- */
-  async function loadAll(){
+  async function loadData(){
+    state.logs = {}; state.sessions = {}; state.activities = {}; state.customFoods = {};
     try{
       const profileRes = await window.storage.get('nutripanel:profile', false);
       state.profile = profileRes ? JSON.parse(profileRes.value) : null;
@@ -1434,7 +1767,10 @@
       if(themeRes){ state.theme = { ...DEFAULT_THEME, ...JSON.parse(themeRes.value) }; }
     }catch(e){ /* default theme */ }
     applyThemeVars(state.theme);
+  }
 
+  async function loadAll(){
+    await loadData();
     state.loaded = true;
     state.afterSplashScreen = state.profile ? 'today' : 'welcome';
     state.screen = 'splash';
@@ -2150,6 +2486,7 @@
             `}
           </div>
         ` : ''}
+        ${renderCloudCard()}
       </div>
     `;
   }
@@ -3166,6 +3503,7 @@
     const el = e.target.closest('[data-action]');
     if(!el) return;
     const action = el.dataset.action;
+    if(action.startsWith('cloud-')){ await handleCloudAction(action); return; }
 
     if(action === 'enter-app'){
       state.screen = state.afterSplashScreen || (state.profile ? 'today' : 'welcome');
@@ -3749,7 +4087,7 @@
     }
   });
 
-  loadAll();
+  loadAll().then(() => Cloud.init());
 })();
 </script>
 </body>
