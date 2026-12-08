@@ -13,7 +13,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <title>NutriPanel</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Press+Start+2P&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg: #F7F8F3;
@@ -1564,6 +1564,151 @@
     .screen{ padding: 12px 28px 28px; }
     .topbar{ padding-left: 28px; padding-right: 28px; }
   }
+  /* ---------- Avatar pixel art ---------- */
+  .px-sprite{ display:block; image-rendering: pixelated; flex-shrink:0; }
+  @keyframes pxFrame2{ 0%{opacity:1} 50%{opacity:0} 100%{opacity:0} }
+  @keyframes pxFrame3{ 0%{opacity:1} 33.33%{opacity:0} 100%{opacity:0} }
+  @keyframes pxFrame4{ 0%{opacity:1} 25%{opacity:0} 100%{opacity:0} }
+  @keyframes pxFrame10{ 0%{opacity:1} 10%{opacity:0} 100%{opacity:0} }
+  @keyframes pxFrame12{ 0%{opacity:1} 8.333%{opacity:0} 100%{opacity:0} }
+  .px-lvl{ font-family: 'Press Start 2P', monospace; font-size: 9px; background: var(--brand); color: var(--on-brand); padding: 6px 7px 5px; line-height:1; white-space:nowrap; }
+  .px-xpbar{ height: 6px; background: rgba(255,255,255,0.08); overflow:hidden; }
+  .px-xpbar i{ display:block; height:100%; background: linear-gradient(90deg, var(--brand), #A855F7); animation: barGrow .9s cubic-bezier(.2,.8,.2,1); }
+  .px-xpbar.big{ height: 10px; margin-top: 10px; }
+  @keyframes barGrow{ from{ width:0; } }
+  .px-q{ position:absolute; left:50%; top:26%; transform: translateX(-50%); font-family:'Press Start 2P', monospace; font-size: 15px; color: var(--rc); text-shadow: 0 0 10px var(--rc); animation: pxPulse 1.8s ease-in-out infinite; pointer-events:none; }
+  .px-q.big{ font-size: 38px; top: 30%; }
+  @keyframes pxPulse{ 0%,100%{ opacity:.55; } 50%{ opacity:1; } }
+
+  .px-hero{ display:flex; gap: 14px; align-items:center; cursor:pointer; position:relative; overflow:hidden; background: radial-gradient(70% 90% at 12% 60%, rgba(52,211,153,0.12), transparent 70%), var(--surface); }
+  .px-hero-ava{ width: 88px; display:flex; justify-content:center; align-items:flex-end; align-self:stretch; }
+  .px-hero-main{ flex:1; min-width:0; display:flex; flex-direction:column; gap: 9px; }
+  .px-hero-top{ display:flex; align-items:center; justify-content:space-between; gap:8px; }
+  .px-hero-xp{ font-size: 12px; color: var(--ink-dim); font-variant-numeric: tabular-nums; }
+  .px-next{ display:flex; gap:10px; align-items:center; }
+  .px-next-sil{ position:relative; width: 36px; height: 44px; border-radius: 10px; background: #0B0B0D; border: 1px solid color-mix(in srgb, var(--rc) 45%, transparent); display:flex; align-items:flex-end; justify-content:center; flex-shrink:0; }
+  .px-next-sil span{ position:absolute; top: 8px; font-family:'Press Start 2P', monospace; font-size: 10px; color: var(--rc); text-shadow: 0 0 8px var(--rc); animation: pxPulse 1.8s infinite; }
+  .px-next b, .px-chest b{ display:block; font-size: 13px; }
+  .px-next span, .px-chest span{ display:block; font-size: 11.5px; color: var(--ink-dim); line-height:1.3; }
+  .px-chest{ display:grid; grid-template-columns: 36px 1fr; gap: 4px 10px; align-items:center; }
+  .px-chest-ico{ width: 36px; height: 28px; position:relative; }
+  .px-chest-ico::before{ content:''; position:absolute; left:6px; right:6px; top:6px; bottom:4px; background:#A855F7; box-shadow: inset 0 -7px 0 #6D28D9, 0 0 12px rgba(168,85,247,0.55); }
+  .px-chest-ico::after{ content:''; position:absolute; left:16px; top:12px; width:4px; height:4px; background:#F5C342; }
+  .px-chest.ok .px-chest-ico{ animation: pxShake 2.2s ease-in-out infinite; }
+  @keyframes pxShake{ 0%,70%,100%{ transform:none; } 75%{ transform: rotate(-8deg); } 80%{ transform: rotate(8deg); } 85%{ transform: rotate(-5deg); } 90%{ transform: rotate(4deg); } }
+  .px-chest-bar{ grid-column: 2; height: 4px; background: rgba(255,255,255,0.08); }
+  .px-chest-bar i{ display:block; height:100%; background:#A855F7; }
+
+  .px-head{ display:flex; align-items:center; gap: 10px; }
+  .px-head .page-title{ flex:1; margin:0; }
+  .px-back{ width: 38px; height: 38px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font-size: 22px; line-height: 1; }
+  .px-stage{ position:relative; height: 280px; display:flex; align-items:flex-end; justify-content:center; background: radial-gradient(55% 50% at 50% 62%, rgba(52,211,153,0.16), transparent 72%); margin-top: 6px; }
+  .px-floor{ position:absolute; bottom: 4px; width: 190px; height: 14px; background: rgba(255,255,255,0.06); }
+  .px-name{ text-align:center; font-size: 13.5px; color: var(--ink-dim); margin-top: 10px; }
+  .px-name b{ color: var(--ink); font-size: 16px; }
+  .px-xp-meta{ display:flex; justify-content:space-between; font-size: 11.5px; color: var(--ink-faint); margin: 6px 0 14px; font-variant-numeric: tabular-nums; }
+  .px-edit-btn{ margin-bottom: 14px; }
+  .px-mrow{ display:flex; align-items:center; justify-content:space-between; padding: 6px 0; font-size: 13.5px; }
+  .px-cells{ display:flex; gap: 4px; }
+  .px-cells i{ width: 22px; height: 10px; background: rgba(255,255,255,0.08); }
+  .px-cells i.on{ background: var(--brand); box-shadow: 0 0 8px rgba(52,211,153,0.35); }
+  .px-count{ font-family:'Press Start 2P', monospace; font-size: 10px; color: var(--brand); letter-spacing:0; }
+  .px-colbar{ height: 6px; background: rgba(255,255,255,0.08); margin: 4px 0 12px; }
+  .px-colbar i{ display:block; height:100%; background: linear-gradient(90deg, var(--brand), #A855F7); }
+  .px-rar{ display:grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 12px; }
+  .px-rar span{ display:block; font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .px-rar b{ font-size: 13px; }
+  .px-rar small{ color: var(--ink-faint); font-weight: 600; }
+  .px-filters{ display:flex; gap: 6px; margin-bottom: 12px; }
+  .px-filters button{ font-size: 12px; font-weight: 600; padding: 7px 11px; border-radius: 999px; border: 1px solid var(--line-strong); background: transparent; color: var(--ink-dim); }
+  .px-filters button.on{ background: var(--ink); color: #000; border-color: var(--ink); }
+  .px-grid{ display:grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .px-tile{ position:relative; overflow:hidden; display:flex; flex-direction:column; align-items:center; gap: 4px; padding: 10px 6px 10px; border-radius: 14px; background: radial-gradient(80% 50% at 50% 30%, color-mix(in srgb, var(--rc) 16%, transparent), transparent 70%), #121215; border: 1px solid color-mix(in srgb, var(--rc) 40%, transparent); color: var(--ink); font: inherit; text-align:center; }
+  .px-tile.locked{ background: radial-gradient(80% 50% at 50% 30%, color-mix(in srgb, var(--rc) 9%, transparent), transparent 70%), #0E0E11; border-color: color-mix(in srgb, var(--rc) 22%, transparent); }
+  .px-tile.worn{ box-shadow: 0 0 0 2px var(--brand); }
+  .px-tile:active{ transform: scale(0.97); }
+  .px-dot{ position:absolute; top: 8px; left: 8px; width: 6px; height: 6px; background: var(--rc); }
+  .px-tile-spr{ position:relative; height: 78px; display:flex; align-items:flex-end; }
+  .px-tile b{ font-size: 12px; line-height: 1.2; }
+  .px-tile.locked b{ font-family:'Press Start 2P', monospace; font-size: 8px; color: var(--ink-faint); letter-spacing: 1px; padding: 3px 0; }
+  .px-tile small{ font-size: 10px; color: var(--ink-faint); line-height: 1.25; }
+  .px-tile.worn small{ color: var(--brand); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
+  .px-tbar{ width: 100%; height: 4px; background: rgba(255,255,255,0.08); margin-top: 2px; }
+  .px-tbar i{ display:block; height:100%; background: var(--rc); }
+  .px-xplist div{ display:flex; justify-content:space-between; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 13px; color: var(--ink-dim); }
+  .px-xplist div:last-child{ border-bottom: none; }
+  .px-xplist b{ color: var(--brand); white-space:nowrap; font-variant-numeric: tabular-nums; }
+
+  .px-sheet{ text-align:center; border-top: 1px solid color-mix(in srgb, var(--rc) 45%, transparent) !important; }
+  .px-sheet-tag{ display:inline-block; font-family:'Press Start 2P', monospace; font-size: 8px; color: var(--rc); border: 1px solid var(--rc); padding: 5px 8px; margin-bottom: 6px; }
+  .px-sheet-spr{ position:relative; height: 232px; display:flex; align-items:flex-end; justify-content:center; background: radial-gradient(45% 45% at 50% 58%, color-mix(in srgb, var(--rc) 22%, transparent), transparent 70%); }
+  .px-sheet-name{ font-size: 22px; font-weight: 800; letter-spacing: -0.02em; margin: 10px 0 4px; }
+  .px-sheet-spr + .px-sheet-name:has(+ .px-sheet-sub){ }
+  .px-sheet-sub{ font-size: 13.5px; color: var(--ink-dim); margin-bottom: 14px; line-height:1.4; }
+  .px-prog{ background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; margin-bottom: 14px; text-align:left; }
+  .px-prog > div:first-child{ display:flex; justify-content:space-between; font-size: 13px; margin-bottom: 8px; color: var(--ink-dim); }
+  .px-prog b{ color: var(--ink); }
+  .px-prog .px-tbar{ height: 7px; }
+
+  .px-editor .portion-sheet{ max-height: 92vh; overflow-y:auto; }
+  .px-editor.create{ background: #000; }
+  .px-editor.create .portion-sheet{ border:none; background:#000; text-align:center; }
+  .px-kicker{ font-family:'Press Start 2P', monospace; font-size: 9px; letter-spacing: 1px; }
+  .px-edit-title{ font-size: 26px; font-weight: 800; letter-spacing: -0.03em; margin: 10px 0 6px; }
+  .px-edit-lead{ font-size: 13.5px; color: var(--ink-dim); margin: 0 0 6px; line-height:1.45; }
+  .px-edit-preview{ height: 186px; display:flex; align-items:flex-end; justify-content:center; background: radial-gradient(45% 50% at 50% 60%, rgba(52,211,153,0.16), transparent 72%); margin-bottom: 6px; }
+  .px-edit-label{ display:block; text-align:left; font-size: 11.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-faint); margin: 12px 0 8px; }
+  .px-swatches{ display:flex; gap: 8px; flex-wrap:wrap; }
+  .px-swatches button{ width: 38px; height: 38px; border-radius: 10px; border: 2px solid transparent; outline: 1px solid var(--line-strong); }
+  .px-swatches button.on{ border-color: #000; outline: 2px solid var(--brand); }
+  .px-hairs{ display:grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+  .px-hairs button{ display:flex; flex-direction:column; align-items:center; gap: 2px; padding: 6px 0 6px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-dim); font-size: 10.5px; font-weight: 600; overflow:hidden; }
+  .px-hairs button.on{ border-color: var(--brand); color: var(--ink); background: var(--brand-soft); }
+
+  .px-overlay{ position: fixed; inset: 0; z-index: 90; background-color:#000; background-image: radial-gradient(70% 50% at 50% 40%, color-mix(in srgb, var(--rc, #34D399) 22%, #000), #000 72%); display:flex; align-items:center; justify-content:center; padding: 24px; animation: fadeIn .25s ease; overflow:hidden; }
+  .px-reveal{ position:relative; width:100%; max-width: 360px; text-align:center; display:flex; flex-direction:column; align-items:center; gap: 8px; }
+  .px-reveal .btn{ width: 100%; }
+  .px-rays{ position:absolute; left:50%; top: 150px; width: 0; height: 0; animation: pxRays 14s linear infinite; pointer-events:none; }
+  .px-rays::before{ content:''; position:absolute; left:-320px; top:-320px; width:640px; height:640px; background: repeating-conic-gradient(from 0deg, color-mix(in srgb, var(--rc, #34D399) 38%, transparent) 0deg 4deg, transparent 4deg 20deg); -webkit-mask: radial-gradient(circle, #000 20%, transparent 68%); mask: radial-gradient(circle, #000 20%, transparent 68%); }
+  @keyframes pxRays{ to{ transform: rotate(360deg); } }
+  .px-bigsprite{ position:relative; height: 240px; width: 220px; display:flex; align-items:flex-end; justify-content:center; margin-top: 14px; }
+  .px-unveil > div{ position:absolute; bottom:0; left:50%; transform: translateX(-50%); }
+  .px-sil{ animation: pxSilOut 1.6s ease-in-out forwards; }
+  .px-real{ opacity:0; animation: pxRealIn 1.6s ease-in-out forwards; }
+  .px-flash{ inset: -30px -20px; width:auto; transform:none !important; left: -20px !important; background: radial-gradient(circle, #fff, transparent 62%); opacity:0; animation: pxFlash 1.6s ease-out forwards; pointer-events:none; }
+  @keyframes pxSilOut{ 0%,45%{ opacity:1; transform: translateX(-50%) scale(1); } 40%{ transform: translateX(-50%) scale(1.04) rotate(-2deg); } 58%{ opacity:0; transform: translateX(-50%) scale(1.15); } 100%{ opacity:0; } }
+  @keyframes pxRealIn{ 0%,52%{ opacity:0; transform: translateX(-50%) scale(.6); } 68%{ opacity:1; transform: translateX(-50%) scale(1.1); } 80%,100%{ opacity:1; transform: translateX(-50%) scale(1); } }
+  @keyframes pxFlash{ 0%,48%{ opacity:0; } 56%{ opacity:1; } 100%{ opacity:0; } }
+  .px-reveal-txt{ opacity:0; animation: pxTxtIn 2s ease-out forwards; }
+  @keyframes pxTxtIn{ 0%,70%{ opacity:0; transform: translateY(10px); } 100%{ opacity:1; transform:none; } }
+  .px-rarity{ font-family:'Press Start 2P', monospace; font-size: 9px; margin-top: 8px; }
+  .px-reveal-name{ font-size: 32px; font-weight: 800; letter-spacing: -0.03em; margin: 8px 0 2px; }
+  .px-reveal-sub{ font-size: 14px; color: var(--ink-dim); margin-bottom: 14px; }
+  .px-levelnum{ font-family:'Press Start 2P', monospace; font-size: 28px; color: var(--brand); text-shadow: 0 0 18px rgba(52,211,153,0.6); margin: 12px 0 6px; animation: recordPop .6s cubic-bezier(.2,.9,.3,1.4); }
+  .px-levelup .px-bigsprite{ margin-top: 6px; }
+
+  .px-xp-float{ position: fixed; z-index: 96; top: calc(64px + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); font-family:'Press Start 2P', monospace; font-size: 12px; color: #000; background: #C6F432; padding: 8px 10px 7px; pointer-events:none; animation: pxXp 1.5s ease-out forwards; box-shadow: 4px 4px 0 rgba(0,0,0,0.6); }
+  @keyframes pxXp{ 0%{ opacity:0; transform: translate(-50%, 12px) scale(.7); } 15%{ opacity:1; transform: translate(-50%, 0) scale(1.08); } 25%{ transform: translate(-50%, 0) scale(1); } 80%{ opacity:1; } 100%{ opacity:0; transform: translate(-50%, -18px); } }
+  .px-toast{ border-color: rgba(52,211,153,0.45) !important; }
+  .px-toast span{ color: var(--brand) !important; }
+  .px-toast-ava{ width: 40px; display:flex; justify-content:center; }
+
+  .px-burst{ position: fixed; z-index: 81; width: 0; height: 0; pointer-events:none; }
+  .px-burst i{ position:absolute; width: 7px; height: 7px; left:-3px; top:-3px; animation: pxBurst .85s cubic-bezier(.15,.8,.3,1) forwards; }
+  @keyframes pxBurst{ 0%{ transform: translate(0,0) scale(1.3); opacity:1; } 70%{ opacity:1; } 100%{ transform: translate(var(--dx), calc(var(--dy) + 30px)) scale(.6); opacity:0; } }
+  .px-burst b{ position:absolute; left: 0; top: -14px; transform: translateX(-50%); white-space:nowrap; font-family:'Press Start 2P', monospace; font-size: 11px; color: #000; background: var(--brand); padding: 7px 8px 6px; box-shadow: 3px 3px 0 rgba(0,0,0,0.6); animation: pxKcal 1.05s ease-out forwards; }
+  @keyframes pxKcal{ 0%{ opacity:0; transform: translate(-50%, 6px) scale(.6); } 18%{ opacity:1; transform: translate(-50%, -6px) scale(1.1); } 30%{ transform: translate(-50%, -8px) scale(1); } 75%{ opacity:1; } 100%{ opacity:0; transform: translate(-50%, -40px); } }
+  .px-pop{ position: fixed; z-index: 60; left: 14px; bottom: calc(84px + env(safe-area-inset-bottom)); pointer-events:none; transform: translateY(120%); }
+  .px-pop.in{ animation: pxPopIn .45s cubic-bezier(.2,.9,.3,1.4) forwards; }
+  .px-pop.out{ animation: pxPopOut .35s ease-in forwards; }
+  @keyframes pxPopIn{ from{ transform: translateY(120%); } to{ transform: translateY(0); } }
+  @keyframes pxPopOut{ from{ transform: translateY(0); } to{ transform: translateY(130%); } }
+
+  .search-wrap{ position: relative; }
+  .search-wrap:has(.px-perch){ margin-top: 30px; }
+  .px-perch{ position:absolute; right: 62px; top: -37px; pointer-events:none; z-index: 2; }
+  .rest-pill .px-sprite{ margin: -6px -4px -12px -8px; }
+  @media (prefers-reduced-motion: reduce){ .px-rays, .px-chest.ok .px-chest-ico{ animation:none; } }
 </style>
 </head>
 <body>
@@ -2511,6 +2656,7 @@
     if(state.profile){
       await maybeAutoGenerateWeekPlan();
       await maybeShowWeeklyRecap();
+      setTimeout(gameCheck, 4000);
     }
     render();
   }
@@ -2838,6 +2984,8 @@
           ${logStreak() > 0 ? `<div class="streak">${ico('flame')}<b>${logStreak()}</b><span>jour${logStreak() > 1 ? 's' : ''}</span></div>` : ''}
         </div>
 
+        ${renderAvatarHero()}
+
         <div class="card">
           <div class="card-title">Conseil du jour</div>
           <div class="advice-headline">${advice.icon} ${advice.headline}</div>
@@ -3054,6 +3202,7 @@
         </div>
 
         <div class="search-wrap search-with-scan">
+          <div class="px-perch">${mySprite(40, [{ pose:'squat' }, { pose:'squat' }, { pose:'squat', eyes:'closed' }, { pose:'squat' }], { dur: 4 })}</div>
           <input type="text" id="food-search" placeholder="Rechercher un aliment ou une boisson…" value="${state.searchQuery.replace(/"/g,'&quot;')}" data-action="search-input">
           <button class="scan-btn" data-action="open-scan" aria-label="Scanner un code-barres">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2"/><path d="M8 8v8M11 8v8M14 8v8M17 8v8"/></svg>
@@ -3261,6 +3410,7 @@
     return `
       <div class="screen">
         <h1 class="page-title">Profil & objectifs</h1>
+        ${state.profile && state.profile.targets ? renderAvatarHero() : ''}
 
         <div class="card">
           <div class="card-title">Tes informations</div>
@@ -3928,6 +4078,7 @@
     const left = (r.end - Date.now()) / 1000;
     return `
       <div class="rest-pill ${r.done ? 'done' : ''}">
+        ${state.profile ? mySprite(46, r.done ? [{ arms:'up' }, {}] : [{}, { arms:'curl' }], { dur: r.done ? .6 : 1.4 }) : ''}
         <div class="rest-main">
           <span class="rest-label">Repos</span>
           <span class="rest-time">${r.done ? 'C’est reparti !' : fmtClock(left)}</span>
@@ -4863,6 +5014,860 @@
       };
       requestAnimationFrame(step);
     });
+  }
+
+  /* ---------------------------------------------------------------------
+     AVATAR PIXEL ART (grille 40 × 46, style arcade)
+     Corps paramétré par groupe musculaire (0 à 4) et tenues complètes.
+  --------------------------------------------------------------------- */
+  const PX = (() => {
+    const W = 40, H = 46, OUT = '#0B0B10';
+    const shade = (c, f) => {
+      c = c.replace('#', '');
+      const v = [0, 2, 4].map(i => Math.max(0, Math.min(255, Math.trunc(parseInt(c.substr(i, 2), 16) * f))));
+      return '#' + v.map(n => n.toString(16).padStart(2, '0')).join('');
+    };
+    const SKINS = { s1:'#F6D2B8', s2:'#E8B48C', s3:'#C88A5C', s4:'#94603C', s5:'#5E3A24' };
+    const HAIRS = { court:'Court', boucles:'Bouclés', long:'Longs', chignon:'Chignon', rase:'Rasé' };
+    const HAIR_COLORS = ['#2B1B12', '#5A3A22', '#A0622D', '#E0B357', '#1A1A1F', '#B9BCC4', '#C0392B'];
+    const RARITY = {
+      'Commun':     { c:'#9AA0AA', rank:0 },
+      'Rare':       { c:'#3B82F6', rank:1 },
+      'Épique':     { c:'#A855F7', rank:2 },
+      'Légendaire': { c:'#F5B544', rank:3 },
+      'Mythique':   { c:'#FF4D2E', rank:4 },
+    };
+    const O = (name, rarity, o) => Object.assign({ name, rarity }, o);
+    const OUTFITS = {
+      base:       O('Débutant','Commun',{ top:'tshirt', topC:'#34D399', botC:'#2A2A33', bot:'short', shoeC:'#F2F2F2', sole:'#9A9AA6' }),
+      running:    O('Running','Commun',{ top:'tank', topC:'#C6F432', botC:'#1C1C24', bot:'short', shoeC:'#FF6B4A', sole:'#FFFFFF', band:'#C6F432' }),
+      retro:      O('Survêt rétro','Rare',{ top:'jacket', topC:'#7C6CF2', stripe:'#FFFFFF', botC:'#7C6CF2', bot:'pants', shoeC:'#FFFFFF', sole:'#E2474B' }),
+      power:      O('Powerlifter','Rare',{ top:'singlet', topC:'#E2474B', botC:'#E2474B', bot:'singlet', shoeC:'#26262E', sole:'#111111', belt:'#3A2A1C', knee:'#26262E' }),
+      boxe:       O('Boxeur','Rare',{ top:'none', botC:'#2563EB', bot:'boxer', shoeC:'#F2F2F2', sole:'#2563EB', gloves:'#E2474B', waist:'#FFFFFF' }),
+      bucheron:   O('Bûcheron','Rare',{ top:'tshirt', topC:'#B91C1C', plaid:'#3B0A0A', botC:'#2B4C7E', bot:'pants', shoeC:'#5B3A1E', sole:'#2A1A0E', beard:true }),
+      foot:       O('Footballeur','Rare',{ top:'tshirt', topC:'#DC2626', num:'10', numC:'#FFFFFF', botC:'#FFFFFF', bot:'short', shoeC:'#111111', sole:'#F5C342', socks:'#DC2626' }),
+      basket:     O('Basketteur','Rare',{ top:'tank', topC:'#6D28D9', num:'23', numC:'#F5C342', botC:'#6D28D9', bot:'short', shoeC:'#FFFFFF', sole:'#6D28D9', band:'#FFFFFF' }),
+      kimono:     O('Judoka','Épique',{ top:'gi', topC:'#F4F4F6', botC:'#F4F4F6', bot:'pants', shoeC:null, belt:'#111111' }),
+      ninja:      O('Ninja','Épique',{ top:'hoodie', topC:'#1E1E26', botC:'#1E1E26', bot:'pants', shoeC:'#1E1E26', sole:'#111111', mask:'#1E1E26', band:'#E2474B' }),
+      viking:     O('Viking','Épique',{ top:'tank', topC:'#6B4A2B', fur:'#8A7560', botC:'#3F3326', bot:'pants', shoeC:'#4A3520', sole:'#2A1D10', hat:'horns', beard:true, beardC:'#C2410C' }),
+      samourai:   O('Samouraï','Épique',{ top:'armor', topC:'#991B1B', botC:'#1F1F27', bot:'pants', shoeC:'#1F1F27', sole:'#0A0A0A', hat:'kabuto' }),
+      pirate:     O('Pirate','Épique',{ top:'jacket', topC:'#7F1D1D', stripe:'#F5C342', botC:'#1F2937', bot:'pants', shoeC:'#111111', sole:'#3A2A1C', hat:'bandana', hatC:'#DC2626', patch_eye:true }),
+      gladiateur: O('Gladiateur','Épique',{ top:'none', strap:'#6B4A2B', botC:'#8B5A2B', bot:'skirt', shoeC:'#8B5A2B', sole:'#4A2F14', hat:'gladius', belt:'#B08D57' }),
+      pharaon:    O('Pharaon','Épique',{ top:'none', collar:true, botC:'#F4F1E6', bot:'skirt', shoeC:'#D4A017', sole:'#8A6A0A', hat:'nemes' }),
+      magicien:   O('Magicien','Épique',{ top:'robe', topC:'#4338CA', stars:'#FDE68A', botC:'#4338CA', bot:'robe', shoeC:'#312E81', sole:'#1E1B4B', hat:'wizard', beard:true, beardC:'#E5E7EB' }),
+      chef:       O('Chef cuisinier','Épique',{ top:'chef', topC:'#FAFAFA', botC:'#1F1F27', bot:'pants', shoeC:'#111111', sole:'#333333', hat:'toque' }),
+      pompier:    O('Pompier','Épique',{ top:'jacket', topC:'#B45309', stripe:'#FDE047', reflect:'#FDE047', botC:'#B45309', bot:'pants', shoeC:'#111111', sole:'#333333', hat:'fire' }),
+      cowboy:     O('Cowboy','Épique',{ top:'tshirt', topC:'#2563EB', plaid:'#1E3A8A', vest:'#7C4A21', botC:'#1E3A5F', bot:'pants', shoeC:'#7C4A21', sole:'#3B2410', hat:'cowboy' }),
+      catcheur:   O('Catcheur masqué','Épique',{ top:'none', botC:'#16A34A', bot:'pants', shoeC:'#16A34A', sole:'#F5C342', hat:'luchador', hatC:'#16A34A', belt:'#F5C342' }),
+      cyber:      O('Cyberpunk','Épique',{ top:'jacket', topC:'#111118', stripe:'#22D3EE', botC:'#111118', bot:'pants', shoeC:'#22D3EE', sole:'#0E7490', hat:'visor', hatC:'#22D3EE' }),
+      astronaute: O('Astronaute','Légendaire',{ top:'suit', topC:'#E9ECF2', botC:'#E9ECF2', bot:'pants', shoeC:'#B9C0CC', sole:'#7C8696', patch:'#2563EB', helmet:true }),
+      chevalier:  O('Chevalier','Légendaire',{ top:'armor', topC:'#AEB6C2', botC:'#7E8794', bot:'pants', shoeC:'#7E8794', sole:'#4B525C', cape:'#B91C1C' }),
+      robot:      O('Robot','Légendaire',{ top:'armor', topC:'#C9CED6', botC:'#9AA0AA', bot:'pants', shoeC:'#6B7280', sole:'#374151', hat:'robot', hatC:'#EF4444' }),
+      champion:   O('Champion','Légendaire',{ top:'tank', topC:'#F5C342', botC:'#111111', bot:'short', shoeC:'#F5C342', sole:'#111111', crown:true, belt:'#F5C342' }),
+      phenix:     O('Phénix','Mythique',{ top:'armor', topC:'#F59E0B', botC:'#B45309', bot:'pants', shoeC:'#B45309', sole:'#78350F', cape:'#EA580C', flames:true, crown:true }),
+    };
+
+    function Grid(){ this.g = Array.from({ length: H }, () => new Array(W).fill(null)); }
+    Grid.prototype.set = function(x, y, c){ if(x >= 0 && x < W && y >= 0 && y < H && c) this.g[y][x] = c; };
+    Grid.prototype.rect = function(x0, y0, x1, y1, c){ for(let y = y0; y <= y1; y++) for(let x = x0; x <= x1; x++) this.set(x, y, c); };
+    Grid.prototype.get = function(x, y){ return (x >= 0 && x < W && y >= 0 && y < H) ? this.g[y][x] : null; };
+    const fd = (a, b) => Math.floor(a / b);
+    const pyRound = v => { const f = Math.floor(v), d = v - f; return d > 0.5 ? f + 1 : d < 0.5 ? f : (f % 2 === 0 ? f : f + 1); };
+
+    function build(opt){
+      const skin = opt.skin || 's2', hair = opt.hair || 'court', hairC = opt.hairC || '#2B1B12';
+      const o = OUTFITS[opt.outfit] || OUTFITS.base;
+      const m = Object.assign({ pecs:0, epaules:0, bras:0, abdos:0, jambes:0 }, opt.m || {});
+      const pose = opt.pose || 'stand', arms = opt.arms || 'down', eyes = opt.eyes || 'open';
+      const S = SKINS[skin] || skin, Sd = shade(S, .8), Sl = shade(S, 1.08);
+      const g = new Grid();
+      const dy = pose === 'squat' ? 4 : 0;
+      const cx = 20;
+      const isSkin = c => c === S || c === Sd || c === Sl;
+      const rowSpan = (y, test) => { let a = -1, b = -1; for(let x = 0; x < W; x++) if(test(g.get(x, y))){ if(a < 0) a = x; b = x; } return a < 0 ? null : [a, b]; };
+      // cape derrière
+      if(o.cape){
+        g.rect(cx - 7 - m.epaules, 17 + dy, cx + 6 + m.epaules, 36 + dy, o.cape);
+        g.rect(cx - 8 - m.epaules, 33 + dy, cx + 7 + m.epaules, 36 + dy, shade(o.cape, .8));
+      }
+      // jambes
+      const lw = 4 + fd(m.jambes * 2, 3);
+      let legTop = 32 + dy; const legBot = 41;
+      for(const side of [-1, 1]){
+        let x0 = cx + (side > 0 ? 1 : -1 - lw);
+        if(pose === 'squat'){
+          x0 += side * 4;
+          legTop = 36;
+          const [xa, xb] = side < 0 ? [x0, cx - 1] : [cx, x0 + lw - 1];
+          const thighC = (o.bot === 'pants' || o.bot === 'singlet') ? o.botC : S;
+          g.rect(xa, 33, xb, 36, thighC); g.rect(xa, 36, xb, 36, shade(thighC, .82));
+        }
+        g.rect(x0, legTop, x0 + lw - 1, legBot, S);
+        g.rect(x0 + lw - 1, legTop, x0 + lw - 1, legBot, Sd);
+        if(m.jambes >= 3) g.set(x0 + (side < 0 ? lw - 2 : 1), legTop + 2, Sl);
+        if(o.bot === 'pants' || o.bot === 'singlet'){
+          const cut = o.bot === 'singlet' ? 4 : 0;
+          g.rect(x0, legTop, x0 + lw - 1, legBot - cut, o.botC);
+          g.rect(x0 + lw - 1, legTop, x0 + lw - 1, legBot - cut, shade(o.botC, .82));
+          if(o.stripe){ const sx = x0 + (side < 0 ? 0 : lw - 1); g.rect(sx, legTop, sx, legBot, o.stripe); }
+        }
+        if(o.knee) g.rect(x0, legTop + 4, x0 + lw - 1, legTop + 6, o.knee);
+        if(o.socks) g.rect(x0, legBot - 3, x0 + lw - 1, legBot, o.socks);
+        if(o.shoeC){
+          const a = x0 - (side < 0 ? 1 : 0), b = x0 + lw - 1 + (side > 0 ? 1 : 0);
+          g.rect(a, 42, b, 43, o.shoeC); g.rect(a, 44, b, 44, o.sole || '#999');
+        } else g.rect(x0, 42, x0 + lw - 1, 44, S);
+      }
+      // bas du corps
+      const hip = 5 + fd(m.jambes, 2);
+      if(o.bot === 'skirt'){
+        for(let i = 0; i < 9; i++){
+          const y = 28 + dy + i;
+          g.rect(cx - hip - 1 - fd(i, 3), y, cx + hip + fd(i, 3), y, o.botC);
+          if(i >= 4 && i % 2 === 0) g.rect(cx - hip - 1 - fd(i, 3), y, cx + hip + fd(i, 3), y, shade(o.botC, .85));
+        }
+      } else if(o.bot === 'robe'){
+        for(let y = 28 + dy, i = 0; y < 43; y++, i++){
+          g.rect(cx - hip - 1 - fd(i, 4), y, cx + hip + fd(i, 4), y, o.botC);
+          g.set(cx + hip + fd(i, 4), y, shade(o.botC, .8));
+        }
+      } else if(o.bot === 'short' || o.bot === 'boxer'){
+        g.rect(cx - hip - 1, 28 + dy, cx + hip, 34 + dy + (o.bot === 'boxer' ? 1 : 0), o.botC);
+        g.rect(cx + hip, 28 + dy, cx + hip, 34 + dy, shade(o.botC, .82));
+        if(o.waist) g.rect(cx - hip - 1, 28 + dy, cx + hip, 29 + dy, o.waist);
+      } else {
+        g.rect(cx - hip - 1, 28 + dy, cx + hip, 33 + dy, o.botC);
+        g.rect(cx + hip, 28 + dy, cx + hip, 33 + dy, shade(o.botC, .82));
+      }
+      // torse
+      const sh = 6 + m.epaules + fd(m.pecs, 2);
+      const waist = 4 + Math.max(0, m.abdos - 3);
+      const top = 16 + dy;
+      for(let y = top; y < 29 + dy; y++){
+        const t = (y - top) / 12;
+        const half = pyRound(sh + (waist - sh) * Math.min(1, t * 1.15));
+        g.rect(cx - half, y, cx + half - 1, y, S);
+        g.set(cx + half - 1, y, Sd);
+      }
+      if(m.pecs >= 1){
+        const pr = 20 + dy + (m.pecs >= 3 ? 1 : 0);
+        g.rect(cx - sh + 2, pr, cx - 1, pr, Sd); g.rect(cx, pr, cx + sh - 3, pr, Sd);
+        if(m.pecs >= 2){ g.rect(cx - sh + 3, pr + 1, cx - 2, pr + 1, Sd); g.rect(cx + 1, pr + 1, cx + sh - 4, pr + 1, Sd); }
+      }
+      if(m.pecs >= 3){ g.rect(cx - sh + 2, 18 + dy, cx - 2, 18 + dy, Sl); g.rect(cx + 1, 18 + dy, cx + sh - 3, 18 + dy, Sl); }
+      for(let k = 0; k < Math.min(m.abdos, 4); k++){
+        const y = 22 + dy + k * 2;
+        g.set(cx - 2, y, Sd); g.set(cx + 1, y, Sd); g.set(cx - 1, y, Sd); g.set(cx, y, Sd);
+        g.set(cx - 2, y - 1, Sl); g.set(cx + 1, y - 1, Sl);
+      }
+      // haut de la tenue
+      const tc = o.topC, tcd = tc ? shade(tc, .8) : null;
+      const torsoFill = (c, cd) => {
+        for(let y = top; y <= 28 + dy; y++){
+          const r = rowSpan(y, isSkin); if(!r) continue;
+          g.rect(r[0], y, r[1], y, c); g.set(r[1], y, cd);
+        }
+      };
+      if(['tshirt','jacket','hoodie','suit','gi','armor','robe','chef'].includes(o.top)){
+        torsoFill(tc, tcd);
+        if(o.top === 'tshirt'){ g.rect(cx - 2, top, cx + 1, top, S); g.rect(cx - 1, top + 1, cx, top + 1, S); }
+        if(o.top === 'chef'){
+          for(let k = 0; k < 3; k++){ g.set(cx - 3, top + 3 + k * 3, '#9CA3AF'); g.set(cx + 2, top + 3 + k * 3, '#9CA3AF'); }
+          g.rect(cx - 3, top, cx + 2, top, '#E5E7EB');
+        }
+        if(o.top === 'robe' && o.stars) [[-4,3],[2,6],[-2,9],[3,11],[-5,12]].forEach(([x, y]) => g.set(cx + x, top + y, o.stars));
+        if(o.top === 'jacket'){ g.rect(cx - 1, top, cx - 1, 28 + dy, o.stripe || '#fff'); g.rect(cx - 3, top, cx + 2, top, shade(tc, .7)); }
+        if(o.top === 'gi'){
+          for(let k = 0; k < 6; k++){ g.set(cx - 3 + fd(k, 2), top + k, k < 4 ? Sd : tcd); g.set(cx + 2 - fd(k, 2), top + k, k < 4 ? Sd : tcd); }
+          g.rect(cx - 2, top, cx + 1, top + 2, S);
+          g.rect(cx - waist - 1, 27 + dy, cx + waist, 28 + dy, o.belt); g.rect(cx + 1, 29 + dy, cx + 2, 31 + dy, o.belt);
+        }
+        if(o.top === 'suit'){ g.rect(cx + 2, 20 + dy, cx + 4, 21 + dy, o.patch); g.rect(cx - 4, 24 + dy, cx + 3, 24 + dy, shade(tc, .85)); }
+        if(o.top === 'armor'){
+          for(let y = top + 2; y < 28 + dy; y += 3) g.rect(cx - waist, y, cx + waist - 1, y, shade(tc, .75));
+          g.rect(cx - 1, top + 2, cx, 26 + dy, shade(tc, 1.12));
+        }
+      } else if(o.top === 'tank' || o.top === 'singlet'){
+        for(let y = top + 2; y <= 28 + dy; y++){
+          const r = rowSpan(y, isSkin); if(!r) continue;
+          const inset = y < top + 6 ? 2 : 0;
+          g.rect(r[0] + inset, y, r[1] - inset, y, tc); g.set(r[1] - inset, y, tcd);
+        }
+        g.rect(cx - 3, top + 2, cx + 2, top + 3, S);
+        g.rect(cx - 2, top + 4, cx + 1, top + 4, S);
+      }
+      const onTop = (x, y) => { const c = g.get(x, y); return c != null && (c === tc || c === tcd); };
+      if(o.plaid){
+        for(let y = top; y < 29 + dy; y++) for(let x = 0; x < W; x++)
+          if(onTop(x, y) && ((fd(x, 2) + fd(y, 2)) % 2 === 0) && (x % 2 === 0 || y % 3 === 0)) g.set(x, y, o.plaid);
+      }
+      if(o.vest){
+        for(let y = top + 1; y < 28 + dy; y++){
+          const r = rowSpan(y, c => c != null && (c === tc || c === tcd || c === o.plaid));
+          if(r){ g.rect(r[0], y, r[0] + 2, y, o.vest); g.rect(r[1] - 2, y, r[1], y, o.vest); }
+        }
+      }
+      if(o.reflect) [top + 7, top + 9].forEach(yy => { for(let x = 0; x < W; x++) if(onTop(x, yy)) g.set(x, yy, o.reflect); });
+      if(o.fur){ g.rect(cx - sh - 1, top - 1, cx + sh, top + 2, o.fur); g.rect(cx - sh, top + 3, cx + sh - 1, top + 3, shade(o.fur, .8)); }
+      if(o.strap) for(let k = 0; k < 12; k++) g.rect(cx - 5 + k, top + 1 + k, cx - 4 + k, top + 1 + k, o.strap);
+      if(o.collar){ g.rect(cx - 6, top, cx + 5, top + 2, '#D4A017'); g.rect(cx - 5, top + 1, cx + 4, top + 1, '#2563EB'); g.rect(cx - 4, top + 3, cx + 3, top + 3, '#D4A017'); }
+      if(o.num){
+        const DIG = { '0':['111','101','101','101','111'], '1':['010','110','010','010','111'], '2':['111','001','111','100','111'], '3':['111','001','011','001','111'] };
+        let x = cx - 4;
+        for(const ch of o.num){ DIG[ch].forEach((line, r) => [...line].forEach((bit, c2) => { if(bit === '1') g.set(x + c2, top + 5 + r, o.numC); })); x += 4; }
+      }
+      if(o.belt && o.top !== 'gi'){ g.rect(cx - waist - 1, 27 + dy, cx + waist, 28 + dy, o.belt); g.rect(cx - 1, 27 + dy, cx, 28 + dy, shade(o.belt, 1.4)); }
+      // bras
+      const aw = 3 + fd(m.bras * 3, 4);
+      const sleeve = { tshirt:3, jacket:99, hoodie:99, suit:99, gi:7, armor:99 }[o.top] || 0;
+      for(const side of [-1, 1]){
+        const x0 = side < 0 ? cx - sh - aw : cx + sh;
+        const hc = o.gloves || S;
+        if(arms === 'down' || (arms === 'curl' && side < 0) || (arms === 'wave' && side < 0)){
+          const y0 = top, y1 = 29 + dy;
+          for(let y = y0; y <= y1; y++){
+            const c = (y - y0) < sleeve ? tc : S;
+            const bulge = m.bras >= 2 && y - y0 >= 3 && y - y0 <= 6;
+            const xa = x0 - (side < 0 && bulge ? 1 : 0), xb = x0 + aw - 1 + (side > 0 && bulge ? 1 : 0);
+            g.rect(xa, y, xb, y, c); g.set(xb, y, shade(c, .8));
+          }
+          g.rect(x0, y1 + 1, x0 + aw - 1, y1 + 2 + (o.gloves ? 1 : 0), hc);
+          if(o.gloves) g.rect(x0 - 1, y1, x0 + aw, y1 + 3, hc);
+        } else if(arms === 'up' || (arms === 'wave' && side > 0)){
+          for(let y = top - 11; y < top + 3; y++){
+            const c = (top + 3 - y) <= sleeve ? tc : S;
+            const off = side * fd(top + 3 - y, 3);
+            g.rect(x0 + off, y, x0 + aw - 1 + off, y, c); g.set(x0 + aw - 1 + off, y, shade(c, .8));
+          }
+          const off = side * fd(14, 3);
+          g.rect(x0 + off, top - 13, x0 + aw - 1 + off, top - 12, hc);
+        } else if(arms === 'curl' && side > 0){
+          const y0 = top;
+          for(let y = y0; y < y0 + 8; y++){
+            const c = (y - y0) < sleeve ? tc : S;
+            g.rect(x0, y, x0 + aw - 1 + (m.bras >= 2 && y - y0 >= 2 && y - y0 <= 5 ? 1 : 0), y, c);
+          }
+          for(let y = y0 - 1; y < y0 + 8; y++) g.rect(x0 + aw, y, x0 + aw + 2, y, S);
+          g.set(x0 + aw + 2, y0 + 3, Sd);
+          if(m.bras >= 1) g.rect(x0 + 1, y0 + 2, x0 + aw - 1, y0 + 5, sleeve < 3 ? Sl : tc);
+          g.rect(x0 + aw - 1, y0 - 3, x0 + aw + 3, y0 - 1, hc);
+          g.rect(x0 + aw - 3, y0 - 2, x0 + aw + 5, y0 - 2, '#55555F');
+          g.rect(x0 + aw - 4, y0 - 4, x0 + aw - 3, y0, '#9AA0AA'); g.rect(x0 + aw + 5, y0 - 4, x0 + aw + 6, y0, '#9AA0AA');
+          g.rect(x0 + aw - 4, y0 - 4, x0 + aw - 4, y0, '#C9CED6'); g.rect(x0 + aw + 5, y0 - 4, x0 + aw + 5, y0, '#C9CED6');
+        }
+      }
+      if(o.top === 'armor'){
+        for(const side of [-1, 1]){
+          const x0 = side < 0 ? cx - sh - aw - 1 : cx + sh - 1;
+          g.rect(x0, top - 1, x0 + aw + 1, top + 2, shade(tc, 1.1)); g.rect(x0, top + 2, x0 + aw + 1, top + 2, shade(tc, .7));
+        }
+      }
+      // cou
+      const nk = 2 + (m.epaules >= 3 ? 1 : 0);
+      g.rect(cx - nk, 13 + dy, cx + nk - 1, 15 + dy, (o.top === 'hoodie' || o.top === 'suit') ? tc : Sd);
+      // tête
+      const hy = 2 + dy;
+      for(let y = hy; y < hy + 12; y++){
+        const inset = (y === hy || y === hy + 11) ? 1 : 0;
+        g.rect(cx - 6 + inset, y, cx + 5 - inset, y, S);
+        g.set(cx + 5 - inset, y, Sd);
+      }
+      g.set(cx - 7, hy + 6, S); g.set(cx - 7, hy + 7, Sd); g.set(cx + 6, hy + 6, S); g.set(cx + 6, hy + 7, Sd);
+      if(eyes === 'closed'){
+        g.rect(cx - 4, hy + 7, cx - 2, hy + 7, '#1B1B22'); g.rect(cx + 1, hy + 7, cx + 3, hy + 7, '#1B1B22');
+      } else {
+        g.rect(cx - 4, hy + 6, cx - 3, hy + 7, '#1B1B22'); g.rect(cx + 2, hy + 6, cx + 3, hy + 7, '#1B1B22');
+        g.set(cx - 4, hy + 6, '#FFFFFF'); g.set(cx + 2, hy + 6, '#FFFFFF');
+      }
+      g.rect(cx - 5, hy + 4, cx - 2, hy + 4, shade(hairC, .9)); g.rect(cx + 1, hy + 4, cx + 4, hy + 4, shade(hairC, .9));
+      g.set(cx - 5, hy + 9, '#F08A8A'); g.set(cx + 4, hy + 9, '#F08A8A');
+      if(arms === 'up') g.rect(cx - 1, hy + 9, cx, hy + 10, '#6B2F2F');
+      else { g.rect(cx - 2, hy + 9, cx + 1, hy + 9, '#6B2F2F'); g.set(cx - 2, hy + 8, '#6B2F2F'); g.set(cx + 1, hy + 8, '#6B2F2F'); }
+      // cheveux
+      const hc = hairC, hcd = shade(hairC, .75);
+      if(hair === 'court'){
+        g.rect(cx - 6, hy - 1, cx + 5, hy + 2, hc); g.rect(cx - 7, hy + 1, cx - 6, hy + 5, hc); g.rect(cx + 5, hy + 1, cx + 6, hy + 4, hc);
+        g.rect(cx - 3, hy - 2, cx + 3, hy - 2, hc); g.rect(cx - 2, hy, cx + 2, hy, hcd);
+      } else if(hair === 'boucles'){
+        [[-6,-1],[-4,-2],[-2,-3],[0,-3],[2,-2],[4,-1],[-7,1],[5,1],[-7,3],[6,3]].forEach(([x, y]) => g.rect(cx + x, hy + y, cx + x + 2, hy + y + 2, hc));
+        g.rect(cx - 6, hy, cx + 5, hy + 2, hc); g.set(cx - 2, hy - 1, hcd); g.set(cx + 2, hy, hcd);
+      } else if(hair === 'long'){
+        g.rect(cx - 7, hy - 1, cx + 6, hy + 2, hc); g.rect(cx - 8, hy + 1, cx - 6, hy + 16, hc); g.rect(cx + 5, hy + 1, cx + 7, hy + 16, hc);
+        g.rect(cx - 8, hy + 14, cx - 6, hy + 16, hcd); g.rect(cx - 3, hy - 2, cx + 3, hy - 2, hc);
+      } else if(hair === 'chignon'){
+        g.rect(cx - 6, hy - 1, cx + 5, hy + 2, hc); g.rect(cx - 2, hy - 5, cx + 1, hy - 2, hc); g.rect(cx - 1, hy - 5, cx, hy - 5, hcd);
+        g.rect(cx - 7, hy + 1, cx - 6, hy + 4, hc);
+      } else if(hair === 'rase'){
+        g.rect(cx - 6, hy - 1, cx + 5, hy, shade(hc, 1.0)); g.rect(cx - 5, hy + 1, cx + 4, hy + 1, shade(hc, .9));
+      }
+      // accessoires
+      if(o.band){ g.rect(cx - 6, hy + 2, cx + 5, hy + 3, o.band); g.rect(cx + 6, hy + 3, cx + 8, hy + 4, o.band); }
+      if(o.mask){
+        g.rect(cx - 6, hy + 8, cx + 5, hy + 11, o.mask); g.rect(cx - 6, hy - 1, cx + 5, hy + 4, o.mask); g.rect(cx - 7, hy + 1, cx + 6, hy + 4, o.mask);
+        if(o.band) g.rect(cx - 6, hy + 3, cx + 5, hy + 4, o.band);
+      }
+      if(o.crown){
+        g.rect(cx - 4, hy - 4, cx + 3, hy - 2, '#F5C342');
+        [-4, -1, 2].forEach(x => g.rect(cx + x, hy - 6, cx + x + 1, hy - 5, '#F5C342'));
+        g.set(cx - 1, hy - 3, '#E2474B'); g.set(cx, hy - 3, '#E2474B');
+      }
+      if(o.helmet){
+        for(let y = hy - 3; y < hy + 14; y++) for(let x = cx - 9; x < cx + 9; x++){
+          const d = Math.pow((x + .5 - cx) / 9, 2) + Math.pow((y + .5 - (hy + 6)) / 9.2, 2);
+          if(d >= .86 && d <= 1.0) g.set(x, y, '#E9ECF2');
+        }
+        g.rect(cx - 6, hy - 2, cx - 5, hy - 1, '#FFFFFF');
+        g.rect(cx - 8, hy + 13, cx + 7, hy + 14, '#B9C0CC');
+      }
+      const hat = o.hat, hcol = o.hatC;
+      if(o.beard){
+        const bc = o.beardC || hairC;
+        g.rect(cx - 6, hy + 8, cx + 5, hy + 12, bc); g.rect(cx - 4, hy + 13, cx + 3, hy + 14, bc);
+        g.rect(cx - 2, hy + 9, cx + 1, hy + 9, '#6B2F2F'); g.rect(cx - 5, hy + 8, cx - 3, hy + 8, S); g.rect(cx + 2, hy + 8, cx + 4, hy + 8, S);
+      }
+      if(o.patch_eye){ g.rect(cx + 1, hy + 5, cx + 4, hy + 8, '#111111'); g.rect(cx - 6, hy + 4, cx + 5, hy + 4, '#111111'); }
+      if(hat === 'horns'){
+        g.rect(cx - 7, hy - 2, cx + 6, hy + 3, '#8A8F98'); g.rect(cx - 7, hy + 3, cx + 6, hy + 3, '#5B6068'); g.rect(cx - 1, hy - 2, cx, hy + 3, '#B5BAC2');
+        for(const side of [-1, 1]){
+          const bx = side < 0 ? cx - 8 : cx + 7;
+          g.rect(bx, hy - 1, bx, hy + 1, '#F2E8D5'); g.rect(bx + side, hy - 3, bx + side, hy - 1, '#F2E8D5'); g.rect(bx + 2 * side, hy - 5, bx + 2 * side, hy - 3, '#E8D8B8');
+        }
+      } else if(hat === 'kabuto'){
+        g.rect(cx - 8, hy - 2, cx + 7, hy + 3, '#7F1D1D'); g.rect(cx - 9, hy + 3, cx + 8, hy + 4, '#450A0A');
+        g.rect(cx - 5, hy - 5, cx - 4, hy - 2, '#F5C342'); g.rect(cx + 3, hy - 5, cx + 4, hy - 2, '#F5C342'); g.rect(cx - 3, hy - 3, cx + 2, hy - 2, '#F5C342');
+      } else if(hat === 'bandana'){
+        g.rect(cx - 7, hy - 2, cx + 6, hy + 3, hcol); g.rect(cx + 6, hy + 3, cx + 8, hy + 6, hcol);
+        for(let x = cx - 6; x < cx + 6; x += 3) g.set(x, hy, '#FFFFFF');
+      } else if(hat === 'gladius'){
+        g.rect(cx - 7, hy - 2, cx + 6, hy + 5, '#B08D57'); g.rect(cx - 5, hy + 5, cx - 4, hy + 11, '#B08D57'); g.rect(cx + 3, hy + 5, cx + 4, hy + 11, '#B08D57');
+        g.rect(cx - 2, hy - 6, cx + 1, hy - 2, '#DC2626'); g.rect(cx - 4, hy - 5, cx + 3, hy - 4, '#DC2626');
+      } else if(hat === 'nemes'){
+        for(let y = hy - 2; y < hy + 17; y++) for(let x = cx - 8; x < cx + 8; x++){
+          const inside = (cx - 6 <= x && x <= cx + 5 && hy + 4 <= y && y <= hy + 11) || (cx - 6 <= x && x <= cx + 5 && y > hy + 11 && Math.abs(x - cx + .5) < 4);
+          if(!inside && (y <= hy + 4 || x <= cx - 6 || x >= cx + 5)) g.set(x, y, (fd(y, 2) % 2) ? '#2563EB' : '#D4A017');
+        }
+        g.rect(cx - 1, hy - 3, cx, hy - 2, '#D4A017');
+      } else if(hat === 'wizard'){
+        for(let k = 0; k < 9; k++) g.rect(cx - 7 + fd(k * 7, 9), hy + 1 - k, cx + 6 - fd(k * 7, 9), hy + 1 - k, '#4338CA');
+        g.rect(cx - 9, hy + 1, cx + 8, hy + 2, '#312E81'); g.set(cx - 2, hy - 3, '#FDE68A'); g.set(cx + 1, hy - 1, '#FDE68A'); g.set(cx, hy - 6, '#FDE68A');
+      } else if(hat === 'toque'){
+        g.rect(cx - 6, hy - 1, cx + 5, hy + 2, '#FFFFFF'); g.rect(cx - 7, hy - 7, cx + 6, hy - 2, '#FFFFFF'); g.rect(cx - 5, hy - 8, cx + 4, hy - 8, '#FFFFFF');
+        g.rect(cx - 6, hy + 1, cx + 5, hy + 1, '#E5E7EB'); g.set(cx - 3, hy - 5, '#E5E7EB'); g.set(cx + 2, hy - 4, '#E5E7EB');
+      } else if(hat === 'fire'){
+        g.rect(cx - 7, hy - 3, cx + 6, hy + 2, '#DC2626'); g.rect(cx - 10, hy + 2, cx + 9, hy + 3, '#B91C1C'); g.rect(cx - 2, hy - 2, cx + 1, hy + 1, '#F5C342');
+      } else if(hat === 'cowboy'){
+        g.rect(cx - 6, hy - 4, cx + 5, hy + 1, '#7C4A21'); g.rect(cx - 10, hy + 1, cx + 9, hy + 2, '#5B3416'); g.rect(cx - 6, hy, cx + 5, hy, '#3B2410');
+        g.set(cx - 10, hy, '#5B3416'); g.set(cx + 9, hy, '#5B3416');
+      } else if(hat === 'luchador'){
+        g.rect(cx - 6, hy - 1, cx + 5, hy + 8, hcol); g.rect(cx - 7, hy + 1, cx + 6, hy + 7, hcol);
+        g.rect(cx - 5, hy + 5, cx - 2, hy + 8, '#F5C342'); g.rect(cx + 1, hy + 5, cx + 4, hy + 8, '#F5C342');
+        g.rect(cx - 4, hy + 6, cx - 3, hy + 7, '#1B1B22'); g.rect(cx + 2, hy + 6, cx + 3, hy + 7, '#1B1B22');
+        g.rect(cx - 1, hy - 1, cx, hy + 5, '#F5C342');
+      } else if(hat === 'visor'){
+        g.rect(cx - 7, hy + 5, cx + 6, hy + 7, hcol); g.rect(cx - 6, hy + 5, cx + 5, hy + 5, shade(hcol, 1.25));
+      } else if(hat === 'robot'){
+        g.rect(cx - 7, hy - 2, cx + 6, hy + 12, '#C9CED6'); g.rect(cx - 6, hy + 5, cx + 5, hy + 7, '#111111'); g.rect(cx - 5, hy + 6, cx + 4, hy + 6, hcol);
+        g.rect(cx - 3, hy + 10, cx + 2, hy + 10, '#6B7280'); g.rect(cx - 1, hy - 5, cx, hy - 3, '#6B7280'); g.rect(cx - 2, hy - 6, cx + 1, hy - 6, hcol);
+      }
+      if(o.flames){
+        let seed = 7;
+        const rnd = n => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed % n; };
+        const xs = [cx - 14, cx - 13, cx - 12, cx - 11, cx - 10, cx + 9, cx + 10, cx + 11, cx + 12, cx + 13];
+        const cols = ['#F59E0B', '#EA580C', '#FDE047', '#DC2626'];
+        for(let i = 0; i < 26; i++){
+          const x = xs[rnd(xs.length)], y = 18 + dy + rnd(40 - 18 - dy + 1), c = cols[rnd(4)];
+          if(g.get(x, y) == null) g.set(x, y, c);
+        }
+      }
+      // contour arcade
+      const filled = g.g.map(r => r.map(c => c != null));
+      for(let y = 0; y < H; y++) for(let x = 0; x < W; x++){
+        if(filled[y][x]) continue;
+        if((x + 1 < W && filled[y][x + 1]) || (x > 0 && filled[y][x - 1]) || (y + 1 < H && filled[y + 1][x]) || (y > 0 && filled[y - 1][x])) g.g[y][x] = OUT;
+      }
+      return g;
+    }
+
+    function silhouette(g, edge){
+      const s = new Grid();
+      for(let y = 0; y < H; y++) for(let x = 0; x < W; x++){
+        if(g.g[y][x] == null) continue;
+        const border = [[1,0],[-1,0],[0,1],[0,-1]].some(([dx, dy]) => g.get(x + dx, y + dy) == null);
+        s.g[y][x] = border ? edge : '#1C1C22';
+      }
+      return s;
+    }
+
+    function svgRects(g){
+      let out = '';
+      for(let y = 0; y < H; y++){
+        let x = 0;
+        while(x < W){
+          const c = g.g[y][x];
+          if(c == null){ x++; continue; }
+          let x2 = x;
+          while(x2 + 1 < W && g.g[y][x2 + 1] === c) x2++;
+          out += `<rect x="${x}" y="${y}" width="${x2 - x + 1}" height="1" fill="${c}"/>`;
+          x = x2 + 1;
+        }
+      }
+      return out;
+    }
+
+    // Cache : un sprite n'est calculé qu'une fois pour une combinaison donnée
+    const cache = new Map();
+    function frame(opt, sil){
+      const key = JSON.stringify([opt.skin, opt.hair, opt.hairC, opt.outfit, opt.m, opt.pose, opt.arms, opt.eyes, sil || '']);
+      if(cache.has(key)) return cache.get(key);
+      let g = build(opt);
+      if(sil) g = silhouette(g, sil);
+      const r = svgRects(g);
+      if(cache.size > 400) cache.clear();
+      cache.set(key, r);
+      return r;
+    }
+    // frames : liste d'options (une par image), h : hauteur en px, dur : durée d'un cycle
+    function sprite(frames, h, opts){
+      opts = opts || {};
+      const n = frames.length, dur = opts.dur || 1.2;
+      const vb = opts.viewBox || [0, 0, W, H];
+      const w = Math.round(h * vb[2] / vb[3]);
+      const gs = frames.map((f, i) => n > 1
+        ? `<g class="pxf" style="animation: pxFrame${n} ${dur}s steps(1) infinite; animation-delay: ${(-dur * (n - i) / n).toFixed(3)}s">${frame(f, opts.silhouette)}</g>`
+        : `<g>${frame(f, opts.silhouette)}</g>`).join('');
+      return `<svg class="px-sprite ${opts.cls || ''}" width="${w}" height="${h}" viewBox="${vb.join(' ')}" shape-rendering="crispEdges" aria-hidden="true">${gs}</svg>`;
+    }
+
+    return { W, H, SKINS, HAIRS, HAIR_COLORS, OUTFITS, RARITY, build, sprite, shade };
+  })();
+
+  /* ---------------------------------------------------------------------
+     PROGRESSION : XP, NIVEAUX, PHYSIQUE ET TENUES
+     Tout est recalculé depuis l'historique (journal, séances, pesées),
+     donc identique sur tous les appareils synchronisés.
+  --------------------------------------------------------------------- */
+  const MUSCLE_MAP = {
+    'Pectoraux': { pecs: 1 },
+    'Dos': { epaules: 0.7, bras: 0.3 },
+    'Épaules': { epaules: 1 },
+    'Biceps': { bras: 1 },
+    'Triceps': { bras: 1 },
+    'Jambes': { jambes: 1 },
+    'Fessiers': { jambes: 0.8 },
+    'Abdos': { abdos: 1 },
+    'Full body / Cardio': { pecs: 0.2, epaules: 0.2, bras: 0.2, abdos: 0.3, jambes: 0.3 },
+  };
+  const MUSCLE_LABELS = { pecs:'Pectoraux', epaules:'Épaules et dos', bras:'Bras', abdos:'Abdos', jambes:'Jambes' };
+  const MUSCLE_STEPS = [8, 24, 48, 80];      // séries cumulées sur 4 semaines pour passer chaque palier
+
+  // [tenue, statistique, objectif, condition affichée, indice (tenues épiques)]
+  const OUTFIT_RULES = [
+    ['base',       'one',          1,   'Au départ'],
+    ['running',    'level',        5,   'Niveau 5'],
+    ['retro',      'bestStreak',   7,   'Série de 7 jours'],
+    ['bucheron',   'weighs',       5,   '5 pesées'],
+    ['boxe',       'bestWeekSess', 3,   '3 séances dans la même semaine'],
+    ['foot',       'cardio',       10,  '10 activités ou séances cardio'],
+    ['power',      'records',      10,  '10 records battus'],
+    ['basket',     'level',        15,  'Niveau 15'],
+    ['ninja',      'chests',       1,   '1er coffre de la semaine',            'Indice : ouvre ton premier coffre'],
+    ['pompier',    'bestStreak',   14,  'Série de 14 jours',                   'Indice : ne laisse pas la flamme s’éteindre'],
+    ['viking',     'dlRecord',     1,   'Record au soulevé de terre',          'Indice : un gros record de tirage'],
+    ['cowboy',     'squatRecord',  1,   'Record au squat',                     'Indice : descends bas, très bas'],
+    ['magicien',   'perfectBest',  7,   '7 journées parfaites d’affilée',      'Indice : 7 jours sans fausse note'],
+    ['catcheur',   'recWeekMax',   3,   '3 records dans la même semaine',      'Indice : une semaine de records'],
+    ['pirate',     'chests',       2,   '2 coffres de la semaine',             'Indice : ouvre les coffres'],
+    ['samourai',   'bestStreak',   30,  'Série de 30 jours',                   'Indice : la discipline paie'],
+    ['pharaon',    'protBest',     30,  'Protéines atteintes 30 jours d’affilée', 'Indice : protéines, protéines'],
+    ['kimono',     'sessions',     50,  '50 séances',                          'Indice : la régularité en salle'],
+    ['cyber',      'level',        30,  'Niveau 30',                           'Indice : niveau élevé requis'],
+    ['gladiateur', 'sessions',     100, '100 séances',                         'Indice : l’arène compte tes séances'],
+    ['chef',       'entries',      500, '500 aliments enregistrés',            'Indice : tout se joue en cuisine'],
+    ['astronaute', 'level',        40,  'Niveau 40'],
+    ['robot',      'level',        45,  'Niveau 45'],
+    ['chevalier',  'bestStreak',   100, 'Série de 100 jours'],
+    ['champion',   'level',        50,  'Niveau 50'],
+    ['phenix',     'bestStreak',   365, 'Série de 365 jours'],
+  ];
+  const PX_ORDER = OUTFIT_RULES.map(r => r[0]);
+
+  function avatarCfg(){
+    const a = (state.profile && state.profile.avatar) || {};
+    return { skin: a.skin || 's2', hair: a.hair || 'court', hairC: a.hairC || '#2B1B12', outfit: a.outfit || 'base' };
+  }
+
+  function levelFromXp(xp){
+    let level = 1, need = 100, acc = 0;
+    while(xp >= acc + need && level < 99){ acc += need; level++; need = 100 + 25 * (level - 1); }
+    return { level, into: xp - acc, need };
+  }
+
+  let gameMemo = { sig: null, val: null };
+  function gameSig(){
+    let a = 0, b = 0;
+    for(const k in state.logs){ const l = state.logs[k] || []; a += l.length * 7 + 1; l.forEach(e => { b += Math.round(e.kcal || 0) + Math.round(e.protein || 0); }); }
+    let c = 0;
+    for(const id in state.sessions){
+      const s = state.sessions[id];
+      c += (s.status === 'terminee' ? 1 : 0) + (s.exercises || []).reduce((x, e) => x + 3 + (+e.weight || 0) + (+e.reps || 0) + (+e.sets || 0), 0);
+    }
+    const t = state.profile && state.profile.targets;
+    return [Object.keys(state.logs).length, a, b, c, Object.keys(state.weights).length, Object.keys(state.activities).length, todayKey(), t && t.calories, t && t.protein].join('|');
+  }
+
+  function gameStats(){
+    const sig = gameSig();
+    if(gameMemo.sig === sig) return gameMemo.val;
+    const t = state.profile.targets;
+    const DAY = 86400000, toT = dk => new Date(dk + 'T00:00:00').getTime();
+    const today = todayKey();
+    const days = Object.keys(state.logs).filter(dk => (state.logs[dk] || []).length).sort();
+    let entries = 0, entryXp = 0, onTarget = 0, protDays = 0;
+    let bestStreak = 0, run = 0, protRun = 0, protBest = 0, perfRun = 0, perfBest = 0, prev = null;
+    days.forEach(dk => {
+      const n = state.logs[dk].length;
+      entries += n; entryXp += Math.min(n, 10) * 2;
+      const consecutive = prev && Math.round((toT(dk) - toT(prev)) / DAY) === 1;
+      run = consecutive ? run + 1 : 1; bestStreak = Math.max(bestStreak, run);
+      prev = dk;
+      if(dk >= today) return;                       // une journée n'est jugée qu'une fois terminée
+      const tot = dayTotals(dk);
+      const ok = Math.abs(tot.kcal - t.calories) <= Math.max(150, t.calories * 0.1);
+      const pOk = tot.protein >= t.protein - toleranceFor('protein', t.protein);
+      if(ok) onTarget++;
+      if(pOk) protDays++;
+      protRun = pOk ? (consecutive ? protRun + 1 : 1) : 0; protBest = Math.max(protBest, protRun);
+      perfRun = ok && pOk ? (consecutive ? perfRun + 1 : 1) : 0; perfBest = Math.max(perfBest, perfRun);
+    });
+    const sess = Object.values(state.sessions).filter(s => (s.exercises || []).length).sort((x, y) => x.date < y.date ? -1 : x.date > y.date ? 1 : 0);
+    const done = sess.filter(s => s.status === 'terminee');
+    const firstSeen = {}, recs = [];
+    let recXp = 0;
+    sess.forEach(s => {
+      let inSession = 0;
+      s.exercises.forEach(e => {
+        const v = e1rm(e.weight, e.reps);
+        if(!v) return;
+        if(firstSeen[e.exercise] != null && v > firstSeen[e.exercise]){ recs.push({ date: s.date, ex: e.exercise }); inSession++; }
+        firstSeen[e.exercise] = Math.max(firstSeen[e.exercise] || 0, v);
+      });
+      recXp += Math.min(inSession, 3) * 40;        // 3 records max comptés par séance
+    });
+    const weekOf = dk => { const d = new Date(dk + 'T00:00:00'); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return dateKeyOf(d); };
+    const count = (arr, f) => arr.reduce((o, x) => { const k = f(x); o[k] = (o[k] || 0) + 1; return o; }, {});
+    const recWeek = count(recs, r => weekOf(r.date)), sessWeek = count(done, s => weekOf(s.date)), daysWeek = count(days, weekOf);
+    const chests = Object.keys(daysWeek).filter(w => daysWeek[w] >= 5 && (sessWeek[w] || 0) >= 2).length;
+    const nAct = Object.keys(state.activities).length;
+    const weighs = Object.keys(state.weights).length;
+    const xp = days.length * 20 + entryXp + onTarget * 30 + protDays * 10 + done.length * 60 + recXp + weighs * 10 + chests * 150 + nAct * 20;
+    const lv = levelFromXp(xp);
+    // physique : séries des 4 dernières semaines par groupe musculaire
+    const since = Date.now() - 28 * DAY, vol = { pecs:0, epaules:0, bras:0, abdos:0, jambes:0 };
+    sess.forEach(s => {
+      if(toT(s.date) < since) return;
+      s.exercises.forEach(e => { const map = MUSCLE_MAP[e.group]; if(!map) return; const n = parseInt(e.sets, 10) || 1; for(const k in map) vol[k] += n * map[k]; });
+    });
+    const m = {};
+    for(const k in vol) m[k] = MUSCLE_STEPS.filter(x => vol[k] >= x).length;
+    const wk = weekOf(today);
+    const val = {
+      xp, level: lv.level, into: lv.into, need: lv.need, m, vol,
+      one: 1, bestStreak, protBest, perfBest, entries, weighs, records: recs.length,
+      sessions: done.length, chests, cardio: nAct + done.filter(s => s.exercises.some(e => /cardio/i.test(e.group || ''))).length,
+      dlRecord: recs.some(r => /soulev[ée] de terre/i.test(r.ex)) ? 1 : 0,
+      squatRecord: recs.some(r => /squat/i.test(r.ex)) ? 1 : 0,
+      recWeekMax: Math.max(0, ...Object.values(recWeek)), bestWeekSess: Math.max(0, ...Object.values(sessWeek)),
+      weekDays: daysWeek[wk] || 0, weekSess: sessWeek[wk] || 0,
+    };
+    gameMemo = { sig, val };
+    return val;
+  }
+
+  function outfitInfo(id, s){
+    s = s || gameStats();
+    const r = OUTFIT_RULES.find(x => x[0] === id);
+    const o = PX.OUTFITS[id];
+    const val = s[r[1]] || 0, goal = r[2];
+    const rank = PX.RARITY[o.rarity].rank;
+    return { id, o, val, goal, owned: val >= goal, label: r[3], hint: rank >= 3 ? 'Secret' : rank === 2 ? (r[4] || 'Indice : continue comme ça') : r[3], color: PX.RARITY[o.rarity].c, rank };
+  }
+
+  function nextOutfit(s){
+    s = s || gameStats();
+    const cands = PX_ORDER.map(id => outfitInfo(id, s)).filter(x => !x.owned && x.rank <= 2);
+    cands.sort((a, b) => (b.val / b.goal) - (a.val / a.goal) || a.rank - b.rank);
+    return cands[0] || null;
+  }
+
+  // Petit sprite de l'utilisateur, avec ses muscles et sa tenue
+  function mySprite(h, frames, opts){
+    const s = gameStats(), a = avatarCfg();
+    return PX.sprite((frames || [{}]).map(f => Object.assign({ skin: a.skin, hair: a.hair, hairC: a.hairC, outfit: a.outfit, m: s.m }, f)), h, opts);
+  }
+  const IDLE_FRAMES = [{}, {}, {}, { eyes:'closed' }, {}, {}, { arms:'curl' }, {}, { arms:'curl' }, {}];
+
+  /* ----- vérification après chaque action : XP, niveau, tenues, muscles ----- */
+  const pxQueue = [];
+  let pxShowing = false;
+  function gameCheck(){
+    if(!state.profile || !state.profile.targets) return;
+    const s = gameStats();
+    let prev = null;
+    try{ prev = JSON.parse(localStorage.getItem('np_game') || 'null'); }catch(e){}
+    const owned = PX_ORDER.filter(id => outfitInfo(id, s).owned);
+    try{ localStorage.setItem('np_game', JSON.stringify({ xp: s.xp, level: s.level, owned, m: s.m })); }catch(e){}
+    if(!prev) return;
+    if(s.xp - prev.xp > 1500) return;              // gros rattrapage (synchro d'un autre appareil) : pas d'avalanche d'animations
+    if(s.xp > prev.xp) floatXp(s.xp - prev.xp);
+    if(s.level > prev.level) pxQueue.push({ kind: 'level', level: s.level });
+    owned.filter(id => !(prev.owned || []).includes(id)).forEach(id => pxQueue.push({ kind: 'outfit', id }));
+    const grown = Object.keys(s.m).filter(k => s.m[k] > ((prev.m || {})[k] || 0));
+    if(grown.length) pxQueue.push({ kind: 'muscle', k: grown[0] });
+    pxShowNext();
+  }
+
+  function floatXp(n){
+    const b = document.createElement('div');
+    b.className = 'px-xp-float';
+    b.textContent = '+' + n + ' XP';
+    document.body.appendChild(b);
+    setTimeout(() => b.remove(), 1500);
+  }
+
+  function pxShowNext(){
+    if(pxShowing || !pxQueue.length) return;
+    const it = pxQueue.shift();
+    if(it.kind === 'muscle'){
+      const host = document.createElement('div');
+      host.className = 'badge-toast px-toast';
+      host.innerHTML = `<div class="px-toast-ava">${mySprite(40, [{ arms:'curl' }, {}], { dur: .9 })}</div><div><span>Physique</span><b>${MUSCLE_LABELS[it.k]} : ça pousse !</b></div>`;
+      document.body.appendChild(host);
+      haptic('success');
+      setTimeout(() => { host.remove(); pxShowNext(); }, 3600);
+      return;
+    }
+    pxShowing = true;
+    const host = document.createElement('div');
+    host.className = 'px-overlay';
+    if(it.kind === 'level'){
+      const s = gameStats();
+      const nx = nextOutfit(s);
+      host.innerHTML = `
+        <div class="px-reveal px-levelup">
+          <div class="px-rays"></div>
+          <div class="px-kicker">NIVEAU SUPÉRIEUR</div>
+          <div class="px-bigsprite">${mySprite(210, [{ arms:'up' }, {}], { dur: .7 })}</div>
+          <div class="px-levelnum">NIV ${it.level}</div>
+          <div class="px-reveal-sub">${nx ? 'Prochaine tenue ' + nx.o.rarity.toLowerCase() + ' : ' + escHtml((nx.rank >= 2 ? nx.hint.replace(/^Indice : /, '') : nx.label).toLowerCase()) : 'Continue comme ça !'}</div>
+          <button class="btn" data-action="px-close-overlay">Continuer</button>
+        </div>`;
+    } else {
+      const info = outfitInfo(it.id);
+      const a = avatarCfg(), s = gameStats();
+      const base = { skin: a.skin, hair: a.hair, hairC: a.hairC, outfit: it.id, m: s.m };
+      host.innerHTML = `
+        <div class="px-reveal" style="--rc:${info.color}">
+          <div class="px-rays"></div>
+          <div class="px-kicker" style="color:${info.color}">NOUVELLE TENUE</div>
+          <div class="px-bigsprite px-unveil">
+            <div class="px-sil">${PX.sprite([base], 230, { silhouette: info.color })}</div>
+            <div class="px-real">${PX.sprite([Object.assign({}, base, { arms:'up' }), base], 230, { dur: .8 })}</div>
+            <div class="px-flash"></div>
+          </div>
+          <div class="px-reveal-txt">
+            <div class="px-rarity" style="color:${info.color}">${info.o.rarity.toUpperCase()}</div>
+            <div class="px-reveal-name">${info.o.name}</div>
+            <div class="px-reveal-sub">Débloquée : ${info.label.charAt(0).toLowerCase() + info.label.slice(1)}</div>
+          </div>
+          <button class="btn" data-action="px-equip" data-id="${it.id}">L’enfiler maintenant</button>
+          <button class="btn ghost" data-action="px-close-overlay">Plus tard</button>
+        </div>`;
+      setTimeout(() => haptic('success'), 900);
+      setTimeout(confetti, 950);
+    }
+    document.body.appendChild(host);
+    haptic('light');
+  }
+  function pxCloseOverlay(){
+    document.querySelectorAll('.px-overlay').forEach(o => o.remove());
+    pxShowing = false;
+    setTimeout(pxShowNext, 250);
+  }
+
+  // Animation d'ajout : éclats de pixels aux couleurs des macros + l'avatar qui saute
+  function pxAddBurst(entry, x, y){
+    x = x || window.innerWidth / 2; y = y || window.innerHeight * 0.6;
+    const wrap = document.createElement('div');
+    wrap.className = 'px-burst';
+    wrap.style.left = x + 'px'; wrap.style.top = y + 'px';
+    const p = entry.protein * 4, c = entry.carbs * 4, f = entry.fat * 9, tot = p + c + f || 1;
+    const cols = [];
+    for(let i = 0; i < 18; i++){ const r = i / 18; cols.push(r < p / tot ? 'var(--protein)' : r < (p + c) / tot ? 'var(--carbs)' : 'var(--fat)'); }
+    wrap.innerHTML = cols.map((col, i) => {
+      const ang = (i / cols.length) * Math.PI * 2 + Math.random() * 0.3, d = 40 + Math.random() * 46;
+      return `<i style="background:${col}; --dx:${Math.cos(ang) * d}px; --dy:${Math.sin(ang) * d - 20}px; animation-delay:${Math.random() * 0.06}s"></i>`;
+    }).join('') + `<b>+${Math.round(entry.kcal)} kcal</b>`;
+    document.body.appendChild(wrap);
+    setTimeout(() => wrap.remove(), 1100);
+    pxPop();
+  }
+  let popTimer = null;
+  function pxPop(){
+    if(!state.profile) return;
+    let el = document.querySelector('.px-pop');
+    if(!el){ el = document.createElement('div'); el.className = 'px-pop'; document.body.appendChild(el); }
+    el.innerHTML = mySprite(64, [{ arms:'up' }, {}], { dur: .5 });
+    el.classList.remove('out'); void el.offsetWidth; el.classList.add('in');
+    clearTimeout(popTimer);
+    popTimer = setTimeout(() => { el.classList.add('out'); setTimeout(() => el.remove(), 400); }, 1500);
+  }
+
+  /* ----- carte de l'accueil ----- */
+  function renderAvatarHero(){
+    const s = gameStats();
+    const nx = nextOutfit(s);
+    const pct = Math.min(100, s.into / s.need * 100);
+    const chestPct = Math.min(100, (Math.min(s.weekDays, 5) + Math.min(s.weekSess, 2)) / 7 * 100);
+    const chestOk = s.weekDays >= 5 && s.weekSess >= 2;
+    return `
+      <div class="card px-hero" data-action="nav" data-screen="avatar">
+        <div class="px-hero-ava">${mySprite(96, IDLE_FRAMES, { dur: 6 })}</div>
+        <div class="px-hero-main">
+          <div class="px-hero-top"><span class="px-lvl">NIV ${s.level}</span><span class="px-hero-xp">${s.into} / ${s.need} XP</span></div>
+          <div class="px-xpbar"><i style="width:${pct}%"></i></div>
+          ${nx ? `
+            <div class="px-next" style="--rc:${nx.color}">
+              <div class="px-next-sil">${PX.sprite([{ outfit: nx.id, skin: avatarCfg().skin, m: s.m }], 34, { silhouette: nx.color })}<span>?</span></div>
+              <div><b>Tenue ${nx.o.rarity.toLowerCase()} à gagner</b><span>${escHtml(nx.hint)}${nx.goal > 1 ? ` · ${Math.min(nx.val, nx.goal)}/${nx.goal}` : ''}</span></div>
+            </div>` : ''}
+          <div class="px-chest ${chestOk ? 'ok' : ''}">
+            <div class="px-chest-ico"></div>
+            <div><b>Coffre de la semaine</b><span>${chestOk ? 'Gagné cette semaine !' : `${Math.min(s.weekDays, 5)}/5 jours suivis · ${Math.min(s.weekSess, 2)}/2 séances`}</span></div>
+            <div class="px-chest-bar"><i style="width:${chestPct}%"></i></div>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  /* ----- écran Mon personnage ----- */
+  function renderAvatarScreen(){
+    const s = gameStats(), a = avatarCfg();
+    const info = PX_ORDER.map(id => outfitInfo(id, s));
+    const owned = info.filter(x => x.owned);
+    const filter = state.pxFilter || 'tous';
+    let list = filter === 'obtenues' ? owned : filter === 'bloquees' ? info.filter(x => !x.owned) : info.slice();
+    list.sort((x, y) => (y.owned - x.owned) || (x.rank - y.rank) || ((y.val / y.goal) - (x.val / x.goal)));
+    const rarities = Object.keys(PX.RARITY).map(r => {
+      const all = info.filter(x => x.o.rarity === r);
+      return `<div><span style="color:${PX.RARITY[r].c}">${r}</span><b>${all.filter(x => x.owned).length}<small>/${all.length}</small></b></div>`;
+    }).join('');
+    const strongest = Object.keys(s.vol).sort((x, y) => s.vol[y] - s.vol[x])[0];
+    const prenom = state.profile.prenom ? escHtml(state.profile.prenom) : 'Toi';
+    return `
+      <div class="screen px-screen">
+        <div class="px-head">
+          <button class="px-back" data-action="nav" data-screen="profile" aria-label="Retour">‹</button>
+          <h1 class="page-title">Mon personnage</h1>
+          <span class="px-lvl">NIV ${s.level}</span>
+        </div>
+        <div class="px-stage">
+          <div class="px-floor"></div>
+          ${mySprite(250, IDLE_FRAMES.concat([{ pose:'squat' }, {}]), { dur: 7 })}
+        </div>
+        <div class="px-name"><b>${prenom}</b> · tenue ${PX.OUTFITS[a.outfit] ? PX.OUTFITS[a.outfit].name : 'Débutant'}</div>
+        <div class="px-xpbar big"><i style="width:${Math.min(100, s.into / s.need * 100)}%"></i></div>
+        <div class="px-xp-meta"><span>${s.into} / ${s.need} XP</span><span>${s.xp} XP au total</span></div>
+        <button class="btn secondary px-edit-btn" data-action="px-edit">Personnaliser l’apparence</button>
+
+        <div class="card">
+          <div class="card-title">Ton physique</div>
+          ${Object.keys(MUSCLE_LABELS).map(k => `
+            <div class="px-mrow"><span>${MUSCLE_LABELS[k]}</span><div class="px-cells">${[1,2,3,4].map(n => `<i class="${s.m[k] >= n ? 'on' : ''}"></i>`).join('')}</div></div>`).join('')}
+          <div class="chart-note">${s.vol[strongest] > 0 ? `Calculé avec tes séries des 4 dernières semaines. Le groupe le plus travaillé : ${MUSCLE_LABELS[strongest].toLowerCase()}.` : 'Enregistre des séances : chaque groupe musculaire travaillé fait grossir la partie du corps correspondante.'} Si tu arrêtes, il redescend doucement.</div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span>Collection</span><span class="px-count">${owned.length}/${info.length}</span></div>
+          <div class="px-colbar"><i style="width:${owned.length / info.length * 100}%"></i></div>
+          <div class="px-rar">${rarities}</div>
+          <div class="px-filters">
+            ${[['tous','Toutes'],['obtenues','Obtenues'],['bloquees','À débloquer']].map(([k, l]) => `<button class="${filter === k ? 'on' : ''}" data-action="px-filter" data-f="${k}">${l}</button>`).join('')}
+          </div>
+          <div class="px-grid">
+            ${list.map(x => {
+              const worn = x.owned && a.outfit === x.id;
+              const spr = x.owned
+                ? PX.sprite([{ skin: a.skin, hair: a.hair, hairC: a.hairC, outfit: x.id, m: s.m }], 76)
+                : PX.sprite([{ outfit: x.id, skin: a.skin, m: s.m }], 76, { silhouette: x.color + '99' });
+              const showBar = !x.owned && x.rank <= 2 && x.goal > 1 && x.val > 0;
+              return `
+                <button class="px-tile ${x.owned ? 'owned' : 'locked'} ${worn ? 'worn' : ''}" style="--rc:${x.color}" data-action="px-tile" data-id="${x.id}">
+                  <i class="px-dot"></i>
+                  <div class="px-tile-spr">${spr}${x.owned ? '' : '<span class="px-q">?</span>'}</div>
+                  <b>${x.owned ? x.o.name : '? ? ?'}</b>
+                  <small>${worn ? 'Portée' : x.owned ? x.o.rarity : escHtml(x.hint)}</small>
+                  ${showBar ? `<div class="px-tbar"><i style="width:${Math.min(100, x.val / x.goal * 100)}%"></i></div>` : ''}
+                </button>`;
+            }).join('')}
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Gagner de l’XP</div>
+          <div class="px-xplist">
+            <div><span>Journée suivie</span><b>+20</b></div>
+            <div><span>Aliment ajouté (jusqu’à 10 par jour)</span><b>+2</b></div>
+            <div><span>Journée dans tes calories</span><b>+30</b></div>
+            <div><span>Protéines atteintes</span><b>+10</b></div>
+            <div><span>Séance terminée</span><b>+60</b></div>
+            <div><span>Record battu (3 par séance au plus)</span><b>+40</b></div>
+            <div><span>Activité ou pesée</span><b>+20 / +10</b></div>
+            <div><span>Coffre de la semaine (5 jours suivis et 2 séances)</span><b>+150</b></div>
+          </div>
+        </div>
+        ${state.pxSheet ? renderPxSheet() : ''}
+        ${state.pxEdit ? renderPxEditor() : ''}
+      </div>`;
+  }
+
+  function renderPxSheet(){
+    const x = outfitInfo(state.pxSheet), s = gameStats(), a = avatarCfg();
+    const worn = a.outfit === x.id;
+    const spr = x.owned
+      ? PX.sprite([{ skin: a.skin, hair: a.hair, hairC: a.hairC, outfit: x.id, m: s.m }, { skin: a.skin, hair: a.hair, hairC: a.hairC, outfit: x.id, m: s.m, arms:'curl' }], 220, { dur: 1.6 })
+      : PX.sprite([{ outfit: x.id, skin: a.skin, m: s.m }], 220, { silhouette: x.color });
+    return `
+      <div class="portion-panel" data-action="px-sheet-close">
+        <div class="portion-sheet px-sheet" data-action="px-noop" style="--rc:${x.color}">
+          <div class="px-sheet-tag">TENUE ${x.o.rarity.toUpperCase()}</div>
+          <div class="px-sheet-spr">${spr}${x.owned ? '' : '<span class="px-q big">?</span>'}</div>
+          <div class="px-sheet-name">${x.owned ? x.o.name : '? ? ? ? ?'}</div>
+          <div class="px-sheet-sub">${x.owned ? 'Débloquée : ' + x.label.charAt(0).toLowerCase() + x.label.slice(1) : escHtml(x.hint) + (x.rank >= 2 ? '. Le nom et la tenue se révèlent quand tu la gagnes.' : '')}</div>
+          ${!x.owned && x.rank <= 2 && x.goal > 1 ? `
+            <div class="px-prog"><div><span>Progression</span><b>${Math.min(x.val, x.goal)} / ${x.goal}</b></div><div class="px-tbar"><i style="width:${Math.min(100, x.val / x.goal * 100)}%"></i></div></div>` : ''}
+          ${x.owned ? (worn ? '<button class="btn secondary" data-action="px-sheet-close">Déjà portée</button>' : `<button class="btn" data-action="px-equip" data-id="${x.id}">L’enfiler</button>`) : '<button class="btn secondary" data-action="px-sheet-close">Fermer</button>'}
+        </div>
+      </div>`;
+  }
+
+  function renderPxEditor(){
+    const a = avatarCfg(), s = gameStats();
+    const create = state.pxEdit === 'create';
+    const head = (o) => PX.sprite([Object.assign({ skin: a.skin, hair: a.hair, hairC: a.hairC, outfit: 'base', m: s.m }, o)], 44, { viewBox: [9, 0, 22, 22] });
+    return `
+      <div class="portion-panel px-editor ${create ? 'create' : ''}">
+        <div class="portion-sheet">
+          ${create ? `<div class="px-kicker" style="color:var(--brand)">DERNIÈRE ÉTAPE</div><h2 class="px-edit-title">Crée ton personnage</h2><p class="px-edit-lead">Il évoluera avec tes séances : plus tu entraînes un muscle, plus il grossit. Et tu gagneras des tenues en route.</p>` : '<div class="sheet-header"><h3>Apparence</h3><button class="sheet-close-btn" data-action="px-edit-close" aria-label="Fermer">✕</button></div>'}
+          <div class="px-edit-preview">${PX.sprite([{ skin: a.skin, hair: a.hair, hairC: a.hairC, outfit: a.outfit, m: s.m }, { skin: a.skin, hair: a.hair, hairC: a.hairC, outfit: a.outfit, m: s.m, arms:'wave' }], 170, { dur: 1.4 })}</div>
+          <label class="px-edit-label">Peau</label>
+          <div class="px-swatches">${Object.keys(PX.SKINS).map(k => `<button class="${a.skin === k ? 'on' : ''}" style="background:${PX.SKINS[k]}" data-action="px-set" data-k="skin" data-v="${k}" aria-label="Teinte ${k.slice(1)}"></button>`).join('')}</div>
+          <label class="px-edit-label">Coiffure</label>
+          <div class="px-hairs">${Object.keys(PX.HAIRS).map(k => `<button class="${a.hair === k ? 'on' : ''}" data-action="px-set" data-k="hair" data-v="${k}">${head({ hair: k })}<span>${PX.HAIRS[k]}</span></button>`).join('')}</div>
+          <label class="px-edit-label">Couleur des cheveux</label>
+          <div class="px-swatches">${PX.HAIR_COLORS.map(c => `<button class="${a.hairC === c ? 'on' : ''}" style="background:${c}" data-action="px-set" data-k="hairC" data-v="${c}" aria-label="Couleur"></button>`).join('')}</div>
+          <button class="btn" data-action="px-edit-close" style="margin-top:16px">${create ? 'C’est parti' : 'Valider'}</button>
+        </div>
+      </div>`;
   }
 
   /* ---------------------------------------------------------------------
@@ -6085,6 +7090,8 @@
       body = renderTraining();
     } else if(state.screen === 'history'){
       body = renderHistory();
+    } else if(state.screen === 'avatar'){
+      body = renderAvatarScreen();
     }
 
     const showNav = !!state.profile;
@@ -6106,7 +7113,7 @@
           <button class="nav-btn ${state.screen==='add'?'active':''}" data-action="nav" data-screen="add">${iconAdd()}<span>Ajouter</span></button>
           <button class="nav-btn ${state.screen==='training'?'active':''}" data-action="nav" data-screen="training">${iconTraining()}<span>Sport</span></button>
           <button class="nav-btn ${state.screen==='history'?'active':''}" data-action="nav" data-screen="history">${iconHistory()}<span>Historique</span></button>
-          <button class="nav-btn ${state.screen==='profile'?'active':''}" data-action="nav" data-screen="profile">${iconProfile()}<span>Profil</span></button>
+          <button class="nav-btn ${state.screen==='profile'||state.screen==='avatar'?'active':''}" data-action="nav" data-screen="profile">${iconProfile()}<span>Profil</span></button>
         </div>
       ` : ''}
       ${state.weeklyRecapOpen ? renderWeeklyRecapSheet() : ''}
@@ -6164,7 +7171,7 @@
   let badgeTimer = null;
   document.addEventListener('click', async (e) => {
     unlockAudio();
-    if(state.profile){ clearTimeout(badgeTimer); badgeTimer = setTimeout(checkNewBadges, 900); }
+    if(state.profile){ clearTimeout(badgeTimer); badgeTimer = setTimeout(() => { checkNewBadges(); gameCheck(); }, 900); }
     if(e.target.classList && e.target.classList.contains('tech-panel')){
       closeTechOverlay();
       return;
@@ -6259,9 +7266,62 @@
 
     else if(action === 'ob-finish'){
       state.ob = null;
-      state.screen = 'today';
+      state.screen = 'avatar';
+      state.pxEdit = 'create';
       render();
-      confetti();
+    }
+
+    else if(action === 'px-noop'){ /* clic dans une fiche : ne ferme pas */ }
+
+    else if(action === 'px-filter'){
+      state.pxFilter = el.dataset.f;
+      render();
+    }
+
+    else if(action === 'px-tile'){
+      state.pxSheet = el.dataset.id;
+      haptic('light');
+      render();
+    }
+
+    else if(action === 'px-sheet-close'){
+      state.pxSheet = null;
+      render();
+    }
+
+    else if(action === 'px-equip'){
+      const id = el.dataset.id;
+      if(!outfitInfo(id).owned) return;
+      state.profile.avatar = Object.assign(avatarCfg(), state.profile.avatar || {}, { outfit: id });
+      await saveProfile(state.profile);
+      state.pxSheet = null;
+      if(document.querySelector('.px-overlay')) pxCloseOverlay();
+      haptic('success');
+      showToast('Tenue ' + PX.OUTFITS[id].name + ' enfilée');
+    }
+
+    else if(action === 'px-close-overlay'){
+      pxCloseOverlay();
+    }
+
+    else if(action === 'px-edit'){
+      state.pxEdit = true;
+      render();
+    }
+
+    else if(action === 'px-set'){
+      state.profile.avatar = Object.assign(avatarCfg(), state.profile.avatar || {}, { [el.dataset.k]: el.dataset.v });
+      haptic('light');
+      render();
+    }
+
+    else if(action === 'px-edit-close'){
+      const create = state.pxEdit === 'create';
+      state.profile.avatar = Object.assign(avatarCfg(), state.profile.avatar || {}, { created: true });
+      await saveProfile(state.profile);
+      state.pxEdit = null;
+      if(create){ state.screen = 'today'; render(); confetti(); }
+      else render();
     }
 
     else if(action === 'close-record'){
@@ -6299,6 +7359,7 @@
       }
       const photo = (state.profile && state.profile.photo) || state.profilePhotoDraft || null;
       const profile = { age, sexe, poids, taille, objectif, metier, pas, seances, dureeSeance, typeSport, masseGrasse, rythme, prenom, nom, photo };
+      if(state.profile && state.profile.avatar) profile.avatar = state.profile.avatar;
       profile.targets = computeTargets(profile);
       await saveProfile(profile);
       state.profilePhotoDraft = null;
@@ -6399,7 +7460,7 @@
       state.portionFood = null;
       state.searchQuery = '';
       haptic('light');
-      floatBadge('+' + Math.round(entry.kcal) + ' kcal');
+      pxAddBurst(entry);
       showToast(f.name + ' ajouté ✓');
     }
 
@@ -6412,7 +7473,7 @@
       const entry = await addFoodToLog(f, qty, manual);
       haptic('light');
       const r = el.getBoundingClientRect();
-      floatBadge('+' + Math.round(entry.kcal) + ' kcal', r.left + r.width / 2, r.top);
+      pxAddBurst(entry, r.left + r.width / 2, r.top);
       el.classList.add('pop');
       showToast(f.name + ' ajouté ✓');
     }
@@ -6423,13 +7484,15 @@
       const dk = todayKey();
       if(!state.logs[dk]) state.logs[dk] = [];
       let kcal = 0;
+      const sum = { kcal:0, protein:0, carbs:0, fat:0 };
       src.forEach(e => {
         state.logs[dk].push({ ...e, id: 'e' + Date.now() + Math.random().toString(36).slice(2,7) });
         kcal += e.kcal;
+        ['kcal','protein','carbs','fat'].forEach(k => sum[k] += e[k] || 0);
       });
       await saveDayLog(dk);
       haptic('success');
-      floatBadge('+' + Math.round(kcal) + ' kcal');
+      pxAddBurst(sum);
       showToast(src.length + ' aliment' + (src.length > 1 ? 's' : '') + ' ajouté' + (src.length > 1 ? 's' : '') + ' ✓');
     }
 
