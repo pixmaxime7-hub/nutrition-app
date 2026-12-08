@@ -1889,6 +1889,52 @@
   .bdg-step.cur i{ opacity: .8; }
   .bdg-step b{ font-weight: 600; }
   .bdg-step em{ font-style:normal; text-align:right; font-weight: 700; color: var(--brand); }
+  select.fsel-native{ position:absolute !important; width:1px !important; height:1px !important; opacity:0 !important; pointer-events:none !important; overflow:hidden; margin:0 !important; padding:0 !important; border:0 !important; }
+  .fsel-btn{ width:100%; min-height: 50px; display:flex; align-items:center; gap: 10px; padding: 0 14px; border-radius: 14px; border: 1px solid var(--line-strong); background: linear-gradient(180deg, #1C1C21, #151518); color: var(--ink); font: inherit; font-size: 15px; font-weight: 600; text-align:left; box-shadow: inset 0 1px 0 rgba(255,255,255,0.04); transition: border-color .15s, transform .1s; }
+  .fsel-btn:active{ transform: scale(0.985); border-color: var(--brand); }
+  .fsel-btn.placeholder .fsel-txt{ color: var(--ink-faint); font-weight: 500; }
+  .fsel-btn.px{ margin-bottom: 12px; }
+  .fsel-txt{ flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .fsel-ico{ width: 30px; height: 30px; border-radius: 9px; display:flex; align-items:center; justify-content:center; background: var(--brand-soft); color: var(--brand); flex-shrink:0; }
+  .fsel-ico .ico{ width: 17px; height: 17px; }
+  .fsel-chev{ width: 20px; height: 20px; color: var(--ink-faint); flex-shrink:0; }
+  html.fsel-lock, html.fsel-lock body{ overflow:hidden; }
+  .fsel-overlay{ position: fixed; inset: 0; z-index: 120; background: rgba(0,0,0,0); display:flex; align-items:flex-end; justify-content:center; transition: background .22s; }
+  .fsel-overlay.in{ background: rgba(0,0,0,0.66); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  .fsel-sheet{ width: 100%; max-width: 560px; max-height: 78vh; display:flex; flex-direction:column; background: #0E0E11; border: 1px solid var(--line); border-bottom:none; border-radius: 24px 24px 0 0; padding: 8px 14px calc(14px + env(safe-area-inset-bottom)); transform: translateY(100%); transition: transform .26s cubic-bezier(.2,.9,.3,1); }
+  .fsel-overlay.in .fsel-sheet{ transform: none; }
+  .fsel-overlay.out .fsel-sheet{ transform: translateY(100%); transition-duration: .2s; }
+  .fsel-grab{ width: 40px; height: 4px; border-radius: 4px; background: rgba(255,255,255,0.2); margin: 2px auto 10px; }
+  .fsel-head{ display:flex; align-items:center; justify-content:space-between; padding: 0 4px 10px; }
+  .fsel-head h3{ margin:0; font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
+  .fsel-x{ width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--ink-dim); font-size: 13px; }
+  .fsel-search{ display:flex; align-items:center; gap: 8px; height: 44px; padding: 0 12px; margin-bottom: 8px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); color: var(--ink-faint); }
+  .fsel-search .ico{ width: 18px; height: 18px; }
+  .fsel-search input{ flex:1; min-width:0; background:none; border:none; outline:none; color: var(--ink); font: inherit; font-size: 16px; }
+  .fsel-list{ overflow-y:auto; -webkit-overflow-scrolling: touch; padding: 0 2px 6px; }
+  .fsel-group{ font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-faint); padding: 12px 6px 6px; }
+  .fsel-opt{ width:100%; display:flex; align-items:center; gap: 10px; min-height: 52px; padding: 8px 12px; margin-bottom: 4px; border-radius: 14px; border: 1px solid transparent; background: var(--surface); color: var(--ink); font: inherit; text-align:left; animation: fselIn .3s ease both; }
+  .fsel-opt:active{ transform: scale(0.985); }
+  .fsel-opt.on{ border-color: var(--brand); background: linear-gradient(90deg, var(--brand-soft), var(--surface) 80%); }
+  .fsel-opt-main{ flex:1; min-width:0; }
+  .fsel-opt-main b{ display:block; font-size: 15px; font-weight: 600; }
+  .fsel-opt-main small{ display:block; font-size: 12px; color: var(--ink-faint); margin-top: 2px; }
+  .fsel-check{ width: 26px; height: 26px; border-radius: 50%; display:flex; align-items:center; justify-content:center; font-style:normal; font-weight: 800; font-size: 13px; flex-shrink:0; }
+  .fsel-opt.on .fsel-check{ background: var(--brand); color: var(--on-brand); }
+  .fsel-opt.custom{ border: 1px dashed var(--line-strong); background: transparent; margin-top: 8px; }
+  .fsel-opt.custom b{ color: var(--brand); }
+  .fsel-opt.custom .fsel-check{ background: var(--brand-soft); color: var(--brand); }
+  .fsel-grid{ display:grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .fsel-card{ display:flex; flex-direction:column; align-items:center; justify-content:center; gap: 8px; min-height: 92px; padding: 10px 6px; border-radius: 16px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; animation: fselIn .3s ease both; }
+  .fsel-card b{ font-size: 13px; font-weight: 700; text-align:center; line-height:1.2; }
+  .fsel-card-ico{ width: 40px; height: 40px; border-radius: 12px; display:flex; align-items:center; justify-content:center; background: var(--surface-soft); color: var(--ink-dim); }
+  .fsel-card-ico .ico{ width: 22px; height: 22px; }
+  .fsel-card.on{ border-color: var(--brand); background: radial-gradient(80% 70% at 50% 30%, var(--brand-soft), var(--surface) 80%); }
+  .fsel-card.on .fsel-card-ico{ background: var(--brand); color: var(--on-brand); }
+  .fsel-card:active{ transform: scale(0.96); }
+  .fsel-empty{ text-align:center; color: var(--ink-faint); font-size: 14px; padding: 20px 0; }
+  @keyframes fselIn{ from{ opacity:0; transform: translateY(8px); } }
+  .fsel-list > :nth-child(2){ animation-delay: .02s; } .fsel-list > :nth-child(3){ animation-delay: .04s; } .fsel-list > :nth-child(4){ animation-delay: .06s; } .fsel-list > :nth-child(5){ animation-delay: .08s; } .fsel-list > :nth-child(n+6){ animation-delay: .1s; }
 </style>
 </head>
 <body>
@@ -8303,6 +8349,7 @@
     `);
 
     attachInputFocus(focusInfo);
+    enhanceSelects();
     if(root.classList.contains('screen-enter')) animateCounters();
   }
 
@@ -8354,6 +8401,131 @@
   /* ---------------------------------------------------------------------
      ACTIONS
   --------------------------------------------------------------------- */
+
+  /* ---------------------------------------------------------------------
+     MENUS DÉROULANTS : bouton stylé + feuille de choix (le <select> reste caché)
+  --------------------------------------------------------------------- */
+  const GROUP_ICONS = { 'Pectoraux':'dumbbell', 'Dos':'arrow', 'Épaules':'up', 'Biceps':'dumbbell', 'Triceps':'dumbbell', 'Jambes':'run', 'Fessiers':'run', 'Abdos':'target', 'Full body / Cardio':'flame' };
+  let fselSeq = 0;
+  function fselLabel(sel){
+    const f = sel.closest('.field');
+    const l = f && f.querySelector('label');
+    if(!l) return sel.dataset.title || 'Choisir';
+    const c = l.cloneNode(true); c.querySelectorAll('button').forEach(b => b.remove());
+    return c.textContent.trim();
+  }
+  function fselSync(sel){
+    const btn = sel.nextElementSibling;
+    if(!btn || !btn.classList.contains('fsel-btn')) return;
+    const o = sel.options[sel.selectedIndex];
+    const txt = o ? o.textContent.trim() : '';
+    const empty = !o || o.value === '' ;
+    const span = btn.querySelector('.fsel-txt');
+    if(span.textContent !== txt) span.textContent = txt;
+    btn.classList.toggle('placeholder', empty);
+    const ic = btn.querySelector('.fsel-ico');
+    if(ic){ const name = sel.id.endsWith('-group') ? GROUP_ICONS[sel.value] : null; ic.style.display = name ? '' : 'none'; if(name) ic.innerHTML = ico(name); }
+  }
+  function enhanceSelects(){
+    document.querySelectorAll('#root select:not([data-native])').forEach(sel => {
+      if(!sel.id) sel.id = 'fsel-' + (++fselSeq);
+      if(!sel.classList.contains('fsel-native')){
+        sel.classList.add('fsel-native');
+        sel.tabIndex = -1;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'fsel-btn' + (sel.classList.contains('px-select') ? ' px' : '');
+        btn.dataset.action = 'fsel-open';
+        btn.dataset.for = sel.id;
+        btn.innerHTML = '<span class="fsel-ico"></span><span class="fsel-txt"></span><svg class="fsel-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
+        sel.after(btn);
+      }
+      fselSync(sel);
+    });
+  }
+  function syncAllSelects(){ document.querySelectorAll('select.fsel-native').forEach(fselSync); }
+
+  function openFsel(sel){
+    closeFsel(true);
+    const title = fselLabel(sel);
+    const isGroup = sel.id.endsWith('-group');
+    const isExo = sel.id.endsWith('-exercise-select');
+    const groups = [];
+    let cur = { label: null, items: [] };
+    [...sel.children].forEach(ch => {
+      if(ch.tagName === 'OPTGROUP'){
+        if(cur.items.length) groups.push(cur);
+        groups.push({ label: ch.label, items: [...ch.children].map(o => ({ v: o.value, t: o.textContent.trim() })) });
+        cur = { label: null, items: [] };
+      } else cur.items.push({ v: ch.value, t: ch.textContent.trim() });
+    });
+    if(cur.items.length) groups.push(cur);
+    const all = groups.reduce((n, g) => n + g.items.length, 0);
+    const row = it => {
+      if(it.v === '' && isExo) return '';
+      const on = it.v === sel.value;
+      const custom = it.v === '__custom__';
+      let sub = '';
+      if(isExo && !custom){ const lp = lastPerformance(it.v); if(lp && lp.ex) sub = `Dernière fois : ${lp.ex.sets}×${lp.ex.reps}${lp.ex.weight ? ' · ' + String(lp.ex.weight).replace('.', ',') + ' kg' : ''}`; }
+      if(isGroup) return `<button class="fsel-card ${on ? 'on' : ''}" data-v="${escHtml(it.v)}"><span class="fsel-card-ico">${ico(GROUP_ICONS[it.v] || 'dumbbell')}</span><b>${escHtml(it.t)}</b></button>`;
+      return `<button class="fsel-opt ${on ? 'on' : ''} ${custom ? 'custom' : ''}" data-v="${escHtml(it.v)}" data-s="${escHtml(normTxt(it.t))}">
+        <span class="fsel-opt-main"><b>${escHtml(custom ? 'Autre exercice (personnalisé)' : it.t)}</b>${sub ? `<small>${sub}</small>` : ''}</span>
+        <i class="fsel-check">${on ? '✓' : custom ? '+' : ''}</i></button>`;
+    };
+    const host = document.createElement('div');
+    host.className = 'fsel-overlay';
+    host.innerHTML = `
+      <div class="fsel-sheet ${isGroup ? 'grid' : ''}">
+        <div class="fsel-grab"></div>
+        <div class="fsel-head"><h3>${escHtml(title)}</h3><button class="fsel-x" aria-label="Fermer">✕</button></div>
+        ${all > 9 && !isGroup ? `<div class="fsel-search">${ico('search')}<input type="text" placeholder="Rechercher…" autocomplete="off"></div>` : ''}
+        <div class="fsel-list">
+          ${groups.map(g => {
+            const rows = g.items.map(row).join('');
+            if(!rows) return '';
+            return (g.label ? `<div class="fsel-group">${escHtml(g.label)}</div>` : '') + (isGroup ? `<div class="fsel-grid">${rows}</div>` : rows);
+          }).join('')}
+          <div class="fsel-empty" style="display:none">Aucun résultat</div>
+        </div>
+      </div>`;
+    document.body.appendChild(host);
+    document.documentElement.classList.add('fsel-lock');
+    requestAnimationFrame(() => host.classList.add('in'));
+    const on = host.querySelector('.on');
+    if(on) on.scrollIntoView({ block: 'center' });
+    host.addEventListener('click', ev => {
+      if(ev.target === host || ev.target.closest('.fsel-x')){ closeFsel(); return; }
+      const b = ev.target.closest('[data-v]');
+      if(!b) return;
+      ev.stopPropagation();
+      sel.value = b.dataset.v;
+      sel.dispatchEvent(new Event('change', { bubbles: true }));
+      haptic('light');
+      fselSync(sel);
+      closeFsel();
+      setTimeout(syncAllSelects, 30);
+    });
+    const inp = host.querySelector('.fsel-search input');
+    if(inp) inp.addEventListener('input', () => {
+      const q = normTxt(inp.value).trim();
+      let n = 0;
+      host.querySelectorAll('.fsel-opt').forEach(o => { const ok = !q || o.dataset.s.includes(q) || o.classList.contains('custom'); o.style.display = ok ? '' : 'none'; if(ok && !o.classList.contains('custom')) n++; });
+      host.querySelectorAll('.fsel-group').forEach(gEl => { let x = gEl.nextElementSibling, any = false; while(x && !x.classList.contains('fsel-group')){ if(x.style.display !== 'none' && x.classList.contains('fsel-opt')) any = true; x = x.nextElementSibling; } gEl.style.display = any ? '' : 'none'; });
+      host.querySelector('.fsel-empty').style.display = n ? 'none' : '';
+    });
+  }
+  function closeFsel(instant){
+    document.querySelectorAll('.fsel-overlay').forEach(o => {
+      if(instant){ o.remove(); return; }
+      o.classList.remove('in'); o.classList.add('out');
+      setTimeout(() => o.remove(), 240);
+    });
+    document.documentElement.classList.remove('fsel-lock');
+  }
+
+  document.addEventListener('change', () => setTimeout(syncAllSelects, 0));
+  document.addEventListener('click', () => setTimeout(syncAllSelects, 60));
+
   let badgeTimer = null;
   document.addEventListener('click', async (e) => {
     unlockAudio();
@@ -8406,6 +8578,12 @@
     if(!el) return;
     const action = el.dataset.action;
     if(action.startsWith('cloud-')){ await handleCloudAction(action); return; }
+
+    if(action === 'fsel-open'){
+      const sel = document.getElementById(el.dataset.for);
+      if(sel){ haptic('light'); openFsel(sel); }
+      return;
+    }
 
     if(action === 'enter-app'){
       leaveIntro();
