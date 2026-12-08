@@ -3,8 +3,8 @@
      version), et la copie en cache si pas de connexion.
    - Polices et librairies : cache d'abord, mises à jour en arrière-plan.
    - Supabase et Open Food Facts : toujours le réseau, jamais de cache. */
-const CACHE = 'nutripanel-v5';
-const CORE = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
+const CACHE = 'nutripanel-v6';
+const CORE = ['./', './index.html', './manifest.webmanifest', './icon-180-v2.png', './icon-192-v2.png', './icon-512-v2.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));

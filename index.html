@@ -8,8 +8,8 @@
 <meta name="theme-color" content="#000000">
 <meta name="apple-mobile-web-app-title" content="NutriPanel">
 <meta name="mobile-web-app-capable" content="yes">
-<link rel="apple-touch-icon" href="icon-180.png">
-<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180-v2.png">
+<link rel="icon" type="image/png" href="icon-192-v2.png">
 <link rel="manifest" href="manifest.webmanifest">
 <title>NutriPanel</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -2763,12 +2763,60 @@
      ÉCRAN: AJOUTER UN REPAS / BOISSON
   --------------------------------------------------------------------- */
   // Recherche tolérante : sans accents, mots dans n'importe quel ordre
-  function normTxt(s){ return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+  function normTxt(s){ return String(s || '').toLowerCase().replace(/œ/g, 'oe').replace(/æ/g, 'ae').normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+  // Distance d'édition (avec inversion de deux lettres) : « pouelt » ≈ « poulet »
+  function editDistance(a, b, max){
+    if(Math.abs(a.length - b.length) > max) return max + 1;
+    const d = [];
+    for(let i = 0; i <= a.length; i++){ d[i] = [i]; }
+    for(let j = 1; j <= b.length; j++) d[0][j] = j;
+    for(let i = 1; i <= a.length; i++){
+      let rowMin = Infinity;
+      for(let j = 1; j <= b.length; j++){
+        const cost = a[i-1] === b[j-1] ? 0 : 1;
+        d[i][j] = Math.min(d[i-1][j] + 1, d[i][j-1] + 1, d[i-1][j-1] + cost);
+        if(i > 1 && j > 1 && a[i-1] === b[j-2] && a[i-2] === b[j-1]) d[i][j] = Math.min(d[i][j], d[i-2][j-2] + 1);
+        rowMin = Math.min(rowMin, d[i][j]);
+      }
+      if(rowMin > max) return max + 1;
+    }
+    return d[a.length][b.length];
+  }
+
+  // Score d'un aliment pour la recherche (plus petit = meilleur, null = exclu)
+  function searchScore(name, words){
+    const n = normTxt(name);
+    const nWords = n.split(/[^a-z0-9]+/).filter(Boolean);
+    let total = 0;
+    for(const w of words){
+      if(n.includes(w)){ total += nWords.some(x => x.startsWith(w)) ? 0 : 0.3; continue; }
+      const allowed = w.length <= 3 ? 0 : w.length <= 6 ? 1 : 2;
+      if(!allowed) return null;
+      let best = Infinity;
+      for(const x of nWords){
+        best = Math.min(best,
+          editDistance(w, x, allowed),
+          editDistance(w, x.slice(0, w.length), allowed),
+          editDistance(w, x.slice(0, w.length + 1), allowed));
+        if(best === 0) break;
+      }
+      if(best > allowed) return null;
+      total += 1 + best;
+    }
+    return total + (n.startsWith(words[0]) ? 0 : 0.5) + n.length / 200;
+  }
+
   function foodListHtml(){
-    const words = normTxt(state.searchQuery.trim()).split(/\s+/).filter(Boolean);
+    const words = normTxt(state.searchQuery.trim()).split(/[^a-z0-9]+/).filter(Boolean);
     let filtered = FOODS.concat(Object.values(state.customFoods));
     if(state.foodCategory !== 'tous') filtered = filtered.filter(f => f.category === state.foodCategory);
-    if(words.length) filtered = filtered.filter(f => { const n = normTxt(f.name); return words.every(w => n.includes(w)); });
+    if(words.length){
+      filtered = filtered
+        .map(f => ({ f, s: searchScore(f.name, words) }))
+        .filter(x => x.s !== null)
+        .sort((a, b) => a.s - b.s)
+        .map(x => x.f);
+    }
     if(filtered.length === 0) return `<div class="empty-state">Aucun résultat.${state.searchQuery.trim() ? '<br>Essaie le scanner, ou ajoute-le en aliment personnalisé.' : ''}</div>`;
     return filtered.map(f => `
             <button class="food-item" data-action="pick-food" data-food="${escHtml(f.id)}">
@@ -5436,12 +5484,6 @@
         return;
       }
     }
-    const searchInput = document.getElementById('food-search');
-    if(searchInput){
-      const pos = searchInput.value.length;
-      searchInput.focus();
-      searchInput.setSelectionRange(pos, pos);
-    }
   }
 
   /* ---------------------------------------------------------------------
@@ -5580,6 +5622,7 @@
     }
 
     else if(action === 'pick-food'){
+      if(document.activeElement && document.activeElement.blur) document.activeElement.blur();
       const food = FOODS.find(f => f.id === el.dataset.food) || state.customFoods[el.dataset.food];
       state.portionFood = food;
       state.portionGrams = food.unitType === 'piece' ? 1 : 100;
