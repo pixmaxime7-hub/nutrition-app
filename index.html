@@ -1687,7 +1687,7 @@
   .px-levelnum{ font-family:'Press Start 2P', monospace; font-size: 28px; color: var(--brand); text-shadow: 0 0 18px rgba(52,211,153,0.6); margin: 12px 0 6px; animation: recordPop .6s cubic-bezier(.2,.9,.3,1.4); }
   .px-levelup .px-bigsprite{ margin-top: 6px; }
 
-  .px-xp-float{ position: fixed; z-index: 96; top: calc(64px + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); font-family:'Press Start 2P', monospace; font-size: 12px; color: #000; background: #C6F432; padding: 8px 10px 7px; pointer-events:none; animation: pxXp 1.5s ease-out forwards; box-shadow: 4px 4px 0 rgba(0,0,0,0.6); }
+  .px-xp-float{ position: fixed; z-index: 96; top: calc(112px + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); font-family:'Press Start 2P', monospace; font-size: 12px; color: #000; background: #C6F432; padding: 8px 10px 7px; pointer-events:none; animation: pxXp 1.5s ease-out forwards; box-shadow: 4px 4px 0 rgba(0,0,0,0.6); }
   @keyframes pxXp{ 0%{ opacity:0; transform: translate(-50%, 12px) scale(.7); } 15%{ opacity:1; transform: translate(-50%, 0) scale(1.08); } 25%{ transform: translate(-50%, 0) scale(1); } 80%{ opacity:1; } 100%{ opacity:0; transform: translate(-50%, -18px); } }
   .px-toast{ border-color: rgba(52,211,153,0.45) !important; }
   .px-toast span{ color: var(--brand) !important; }
@@ -1734,6 +1734,78 @@
   .px-bubble{ position:absolute; bottom: 70px; left: 50%; transform: translateX(-30%); white-space:nowrap; background: #F7F7F8; color: #0B0B0D; font-size: 12px; font-weight: 700; padding: 7px 10px; border-radius: 10px; box-shadow: 0 8px 20px rgba(0,0,0,0.5); animation: pxBubble .35s cubic-bezier(.2,.9,.3,1.4); }
   .px-bubble::after{ content:''; position:absolute; left: 22%; bottom: -5px; width: 10px; height: 10px; background:#F7F7F8; transform: rotate(45deg); }
   @keyframes pxBubble{ from{ opacity:0; transform: translate(-30%, 8px) scale(.8); } }
+
+  .px-stage.has-decor{ background:none; border-radius: 18px; overflow:hidden; border: 1px solid var(--line); }
+  .px-stage .px-decor{ position:absolute; inset:0; width:100%; height:100%; }
+  .px-stage.has-decor .px-sprite{ position:relative; margin-bottom: 18px; }
+  .px-decor{ display:block; image-rendering: pixelated; }
+  .px-auras{ display:grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .px-aura{ display:flex; flex-direction:column; align-items:center; gap: 2px; padding: 8px 2px; border-radius: 12px; background: #0E0E11; border: 1px solid var(--line); text-align:center; }
+  .px-aura.on{ border-color: color-mix(in srgb, var(--rc) 55%, transparent); background: radial-gradient(70% 50% at 50% 40%, color-mix(in srgb, var(--rc) 16%, transparent), transparent 70%), #121215; }
+  .px-aura-spr{ height: 72px; display:flex; align-items:flex-end; }
+  .px-aura b{ font-size: 10.5px; line-height:1.2; }
+  .px-aura small{ font-size: 10px; color: var(--ink-faint); }
+  .px-aura:not(.on) b{ color: var(--ink-faint); }
+  .px-decors{ display:grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .px-decor-tile{ display:flex; flex-direction:column; gap: 4px; padding: 6px; border-radius: 12px; background: #121215; border: 1px solid var(--line); color: var(--ink); font: inherit; text-align:left; }
+  .px-decor-tile.on{ box-shadow: 0 0 0 2px var(--brand); }
+  .px-decor-thumb{ position:relative; height: 56px; border-radius: 8px; overflow:hidden; background: radial-gradient(60% 60% at 50% 60%, rgba(52,211,153,0.18), #0B0B0D 80%); }
+  .px-decor-thumb .px-decor{ width:100%; height:100%; }
+  .px-decor-tile.locked .px-decor-thumb .px-decor{ filter: grayscale(1) brightness(.3); }
+  .px-decor-thumb span{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-family:'Press Start 2P', monospace; font-size: 14px; color: var(--ink-dim); }
+  .px-decor-tile b{ font-size: 11.5px; }
+  .px-decor-tile small{ font-size: 10px; color: var(--ink-faint); line-height:1.25; min-height: 12px; }
+  .px-decor-tile.locked b{ font-family:'Press Start 2P', monospace; font-size: 8px; color: var(--ink-faint); }
+  .px-toast-decor{ width: 40px; height: 40px; border-radius: 8px; overflow:hidden; }
+  .px-toast-decor .px-decor{ width:100%; height:100%; }
+  .px-toast-check{ width: 36px; height: 36px; display:flex; align-items:center; justify-content:center; background:#A855F7; color:#fff; font-size: 18px; }
+  .px-rar{ grid-template-columns: repeat(3, 1fr) !important; row-gap: 8px !important; }
+
+  .px-ch-row{ display:flex; gap: 10px; align-items:center; padding: 7px 0; }
+  .px-ch-check{ width: 22px; height: 22px; flex-shrink:0; border: 2px solid var(--line-strong); display:flex; align-items:center; justify-content:center; font-style:normal; font-size: 12px; font-weight: 800; color: #000; }
+  .px-ch-row.done .px-ch-check{ background: var(--brand); border-color: var(--brand); }
+  .px-ch-main{ flex:1; min-width:0; }
+  .px-ch-top{ display:flex; justify-content:space-between; gap: 8px; font-size: 13.5px; margin-bottom: 5px; }
+  .px-ch-top b{ font-variant-numeric: tabular-nums; color: var(--ink-dim); font-size: 12.5px; white-space:nowrap; }
+  .px-ch-row.done .px-ch-top span{ color: var(--ink-dim); text-decoration: line-through; text-decoration-color: rgba(255,255,255,0.25); }
+
+  .px-boss{ display:flex; gap: 12px; align-items:center; background: radial-gradient(60% 90% at 15% 55%, rgba(239,68,68,0.14), transparent 70%), var(--surface); border-color: rgba(239,68,68,0.3); }
+  .px-boss-spr{ flex-shrink:0; }
+  .px-boss .px-boss-spr .px-sprite{ animation: bossBob 1.4s steps(2) infinite; }
+  @keyframes bossBob{ 0%{ transform: translateY(0); } 100%{ transform: translateY(-4px); } }
+  .boss-b{ opacity:0; }
+  .px-boss-main{ flex:1; min-width:0; }
+  .px-boss-name{ font-size: 17px; font-weight: 800; letter-spacing: -0.02em; margin: 6px 0 8px; }
+  .px-hp{ position:relative; height: 14px; background: #2A0F12; border: 2px solid #000; box-shadow: 0 0 0 1px rgba(239,68,68,0.4); }
+  .px-hp i{ display:block; height:100%; background: linear-gradient(180deg, #F87171, #DC2626); transition: width .9s cubic-bezier(.2,.8,.2,1); }
+  .px-hp span{ position:absolute; right: 4px; top: 50%; transform: translateY(-50%); font-family:'Press Start 2P', monospace; font-size: 7px; color:#fff; text-shadow: 1px 1px 0 #000; }
+  .px-boss-sub{ font-size: 11.5px; color: var(--ink-dim); margin-top: 7px; line-height:1.35; }
+  .px-boss.dead .px-boss-spr .px-sprite{ animation:none; filter: grayscale(1) brightness(.6); transform: rotate(-90deg) translateX(-10px); }
+  .px-boss-hit{ position: fixed; z-index: 95; top: calc(14px + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); width: min(380px, calc(100% - 24px)); display:flex; gap: 12px; align-items:center; background: #18181C; border: 1px solid rgba(239,68,68,0.5); border-radius: 18px; padding: 10px 14px 10px 10px; box-shadow: 0 16px 40px rgba(0,0,0,0.6); animation: badgeDrop 3.6s ease forwards; }
+  .px-boss-hit b{ display:block; font-size: 14px; margin-bottom: 6px; }
+  .px-boss-hit span{ display:block; font-size: 11.5px; color: var(--ink-dim); margin-top: 5px; }
+  .px-boss-hit .hit{ animation: bossShake .5s steps(4) 2; }
+  .px-boss-hit .hit .boss-b{ animation: bossFlash .16s steps(1) 6; }
+  .px-boss-hit em{ position:absolute; right: 16px; top: -6px; font-style:normal; font-family:'Press Start 2P', monospace; font-size: 11px; color: #FDE047; text-shadow: 2px 2px 0 #7F1D1D; animation: pxKcal 1.4s ease-out forwards; }
+  @keyframes bossShake{ 0%{ transform: translateX(0); } 25%{ transform: translateX(-4px); } 50%{ transform: translateX(4px); } 75%{ transform: translateX(-2px); } }
+  @keyframes bossFlash{ 0%{ opacity:1; } 50%{ opacity:0; } }
+  .px-bossko .px-sprite{ animation: bossKo 1.2s ease-in forwards; }
+  @keyframes bossKo{ 0%{ transform:none; } 20%{ transform: translateX(-8px); } 40%{ transform: translateX(8px); } 100%{ transform: rotate(-90deg) translateX(-30px); filter: grayscale(1) brightness(.6); } }
+
+  .px-select{ width:100%; height: 44px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-soft); color: var(--ink); padding: 0 12px; font: inherit; font-size: 14px; margin-bottom: 12px; }
+  .px-str-head{ display:grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 8px; }
+  .px-str-head b{ display:block; font-size: 18px; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .px-str-head span{ font-size: 11px; color: var(--ink-faint); }
+  .px-str-head .up, .px-str-row .up{ color: var(--brand); }
+  .px-str-head .down, .px-str-row .down{ color: var(--danger); }
+  .px-str-chart{ width:100%; height: 190px; display:block; }
+  .px-str-row{ width:100%; display:flex; justify-content:space-between; gap: 10px; padding: 10px 0; border: none; border-bottom: 1px solid var(--line); background:none; color: var(--ink); font: inherit; font-size: 13.5px; text-align:left; }
+  .px-str-row:last-child{ border-bottom:none; }
+  .px-str-row.on span{ color: var(--brand); font-weight: 700; }
+
+  .px-meal-chip{ border-color: rgba(168,85,247,0.35) !important; }
+  .px-meal-actions{ display:flex; justify-content:space-between; gap: 8px; margin: -2px 0 10px; }
+  .px-meal-actions button{ background:none; border:none; color: var(--brand); font: inherit; font-size: 12.5px; font-weight: 600; padding: 4px 0; }
 </style>
 </head>
 <body>
@@ -2585,6 +2657,10 @@
     }catch(e){ /* aucun exercice perso */ }
     state.favorites = []; state.weights = {};
     try{
+      const ml = await window.storage.get('nutripanel:meals', false);
+      state.savedMeals = ml ? (JSON.parse(ml.value) || []) : [];
+    }catch(e){ state.savedMeals = []; }
+    try{
       const fav = await window.storage.get('nutripanel:favorites', false);
       if(fav) state.favorites = JSON.parse(fav.value) || [];
     }catch(e){ /* ignore */ }
@@ -3098,6 +3174,7 @@
           `).join('')}
         </div>
 
+        ${renderChallengesCard()}
         ${renderAvatarHero()}
       </div>
       ${state.portionFood ? renderPortionSheet() : ''}
@@ -4001,13 +4078,14 @@
           <span>${last.entries.length} aliment${last.entries.length > 1 ? 's' : ''} · ${kcal} kcal</span></span>
         </button>`;
     }
+    html += renderSavedMealsRow();
     if(favs.length){
       html += `<div class="quick-title">Favoris</div><div class="quick-row">${favs.map(f => chip(f, null, true)).join('')}</div>`;
     }
     if(recents.length){
       html += `<div class="quick-title">Récents</div><div class="quick-row">${recents.map(r => chip(r.food, r.entry, false)).join('')}</div>`;
     }
-    return html ? `<div class="quick-add">${html}<div class="quick-hint">Un appui = ajouté au ${meal.label.toLowerCase()} avec la dernière quantité.</div></div>` : '';
+    return html ? `<div class="quick-add">${html}${state.saveMealOpen ? renderSaveMealSheet() : ''}<div class="quick-hint">Un appui = ajouté au ${meal.label.toLowerCase()} avec la dernière quantité.</div></div>` : '';
   }
 
   /* ---------------------------------------------------------------------
@@ -5065,7 +5143,9 @@
       'Épique':     { c:'#A855F7', rank:2 },
       'Légendaire': { c:'#F5B544', rank:3 },
       'Mythique':   { c:'#FF4D2E', rank:4 },
+      'Saison':     { c:'#F472B6', rank:1 },
     };
+    const ACCESSORIES = { lunettes:'Lunettes de soleil', casquette:'Casquette', casque:'Casque audio', chaine:'Chaîne en or', montre:'Montre', serviette:'Serviette' };
     const O = (name, rarity, o) => Object.assign({ name, rarity }, o);
     const OUTFITS = {
       base:       O('Débutant','Commun',{ top:'tshirt', topC:'#34D399', botC:'#2A2A33', bot:'short', shoeC:'#F2F2F2', sole:'#9A9AA6' }),
@@ -5093,6 +5173,9 @@
       chevalier:  O('Chevalier','Légendaire',{ top:'armor', topC:'#AEB6C2', botC:'#7E8794', bot:'pants', shoeC:'#7E8794', sole:'#4B525C', cape:'#B91C1C' }),
       robot:      O('Robot','Légendaire',{ top:'armor', topC:'#C9CED6', botC:'#9AA0AA', bot:'pants', shoeC:'#6B7280', sole:'#374151', hat:'robot', hatC:'#EF4444' }),
       champion:   O('Champion','Légendaire',{ top:'tank', topC:'#F5C342', botC:'#111111', bot:'short', shoeC:'#F5C342', sole:'#111111', crown:true, belt:'#F5C342' }),
+      noel:       O('Pull de Noël','Saison',{ top:'tshirt', topC:'#B91C1C', knit:'#F4F4F6', botC:'#14532D', bot:'pants', shoeC:'#5B3A1E', sole:'#2A1A0E', hat:'bonnet', hatC:'#B91C1C' }),
+      ete:        O('Chemise hawaïenne','Saison',{ top:'tshirt', topC:'#0EA5E9', flowers:true, botC:'#F5C342', bot:'short', shoeC:'#7C4A21', sole:'#3B2410', shades:true }),
+      halloween:  O('Squelette','Saison',{ top:'tshirt', topC:'#141418', ribs:'#E5E7EB', botC:'#141418', bot:'pants', bones:'#E5E7EB', shoeC:'#141418', sole:'#3A3A44' }),
       phenix:     O('Phénix','Mythique',{ top:'armor', topC:'#F59E0B', botC:'#B45309', bot:'pants', shoeC:'#B45309', sole:'#78350F', cape:'#EA580C', flames:true, crown:true }),
     };
 
@@ -5142,6 +5225,7 @@
         }
         if(o.knee) g.rect(x0, legTop + 4, x0 + lw - 1, legTop + 6, o.knee);
         if(o.socks) g.rect(x0, legBot - 3, x0 + lw - 1, legBot, o.socks);
+        if(o.bones){ const bx = x0 + fd(lw, 2); g.rect(bx, legTop + 1, bx, legBot - 1, o.bones); g.rect(bx - 1, legTop + 5, bx + 1, legTop + 5, o.bones); }
         if(o.shoeC){
           const a = x0 - (side < 0 ? 1 : 0), b = x0 + lw - 1 + (side > 0 ? 1 : 0);
           g.rect(a, 42, b, 43, o.shoeC); g.rect(a, 44, b, 44, o.sole || '#999');
@@ -5244,6 +5328,25 @@
         const DIG = { '0':['111','101','101','101','111'], '1':['010','110','010','010','111'], '2':['111','001','111','100','111'], '3':['111','001','011','001','111'] };
         let x = cx - 4;
         for(const ch of o.num){ DIG[ch].forEach((line, r) => [...line].forEach((bit, c2) => { if(bit === '1') g.set(x + c2, top + 5 + r, o.numC); })); x += 4; }
+      }
+      if(o.knit){
+        for(let x = 0; x < W; x++){
+          if(onTop(x, top + 3) && x % 2 === 0) g.set(x, top + 3, o.knit);
+          if(onTop(x, top + 4) && x % 2 === 1) g.set(x, top + 4, o.knit);
+          if(onTop(x, top + 9)) g.set(x, top + 9, o.knit);
+          if(onTop(x, top + 6) && x % 4 === 1){ g.set(x, top + 6, o.knit); }
+        }
+      }
+      if(o.flowers){
+        for(let y = top; y < 29 + dy; y++) for(let x = 0; x < W; x++){
+          if(!onTop(x, y)) continue;
+          if((x * 7 + y * 13) % 11 === 0) g.set(x, y, '#F472B6');
+          else if((x * 5 + y * 3) % 13 === 0) g.set(x, y, '#FDE047');
+        }
+      }
+      if(o.ribs){
+        for(let y = top + 3; y <= top + 10; y += 2){ g.rect(cx - 5, y, cx - 2, y, o.ribs); g.rect(cx + 1, y, cx + 4, y, o.ribs); }
+        g.rect(cx - 1, top + 2, cx, top + 11, o.ribs);
       }
       if(o.belt && o.top !== 'gi'){ g.rect(cx - waist - 1, 27 + dy, cx + waist, 28 + dy, o.belt); g.rect(cx - 1, 27 + dy, cx, 28 + dy, shade(o.belt, 1.4)); }
       // bras
@@ -5443,6 +5546,40 @@
         g.rect(cx - 7, hy - 2, cx + 6, hy + 12, '#C9CED6'); g.rect(cx - 6, hy + 5, cx + 5, hy + 7, '#111111'); g.rect(cx - 5, hy + 6, cx + 4, hy + 6, hcol);
         g.rect(cx - 3, hy + 10, cx + 2, hy + 10, '#6B7280'); g.rect(cx - 1, hy - 5, cx, hy - 3, '#6B7280'); g.rect(cx - 2, hy - 6, cx + 1, hy - 6, hcol);
       }
+      if(hat === 'bonnet'){
+        g.rect(cx - 6, hy - 3, cx + 5, hy + 1, hcol); g.rect(cx + 3, hy - 5, cx + 6, hy - 3, hcol); g.rect(cx + 6, hy - 4, cx + 8, hy - 1, hcol);
+        g.rect(cx - 7, hy + 1, cx + 6, hy + 2, '#F4F4F6'); g.rect(cx + 8, hy - 1, cx + 9, hy + 1, '#F4F4F6');
+      }
+      // accessoires
+      const acc = (opt.acc || []).slice();
+      if(o.shades && !acc.includes('lunettes')) acc.push('lunettes');
+      const headBusy = !!(o.hat || o.helmet || o.mask || o.crown);
+      const faceBusy = !!(o.helmet || o.mask || ['robot', 'luchador', 'visor', 'nemes'].includes(o.hat) || o.patch_eye);
+      if(acc.includes('serviette')){
+        g.rect(cx + sh - 4, top - 1, cx + sh + 1, top + 1, '#F4F4F6'); g.rect(cx + sh - 1, top + 2, cx + sh + 1, top + 9, '#F4F4F6');
+        g.rect(cx + sh - 1, top + 7, cx + sh + 1, top + 7, '#60A5FA'); g.rect(cx + sh + 1, top, cx + sh + 1, top + 9, '#D4D4D8');
+      }
+      if(acc.includes('chaine') && !o.collar && o.top !== 'hoodie' && o.top !== 'suit'){
+        [[-3, 0], [-2, 1], [-1, 2], [0, 2], [1, 1], [2, 0]].forEach(([x, y]) => g.set(cx + x, top + y, '#F5C342'));
+        g.rect(cx - 1, top + 3, cx, top + 4, '#F5C342'); g.set(cx - 1, top + 3, '#FFF3B0');
+      }
+      if(acc.includes('montre') && arms !== 'up'){
+        const wx = cx - sh - aw;
+        g.rect(wx, 28 + dy, wx + aw - 1, 29 + dy, '#26262E'); g.set(wx + 1, 28 + dy, '#C9CED6');
+      }
+      if(acc.includes('lunettes') && !faceBusy){
+        g.rect(cx - 5, hy + 5, cx - 2, hy + 7, '#111114'); g.rect(cx + 1, hy + 5, cx + 4, hy + 7, '#111114'); g.rect(cx - 1, hy + 5, cx, hy + 5, '#111114');
+        g.set(cx - 6, hy + 5, '#111114'); g.set(cx + 5, hy + 5, '#111114');
+        g.set(cx - 4, hy + 5, '#60A5FA'); g.set(cx + 2, hy + 5, '#60A5FA');
+      }
+      if(acc.includes('casquette') && !headBusy){
+        g.rect(cx - 6, hy - 3, cx + 5, hy + 2, '#1F2937'); g.rect(cx - 4, hy - 4, cx + 3, hy - 4, '#1F2937');
+        g.rect(cx - 7, hy + 2, cx + 9, hy + 3, '#111114'); g.rect(cx - 1, hy - 1, cx, hy, '#34D399');
+      } else if(acc.includes('casque') && !headBusy){
+        g.rect(cx - 6, hy - 3, cx + 5, hy - 2, '#26262E'); g.rect(cx - 8, hy - 1, cx - 7, hy + 3, '#26262E'); g.rect(cx + 6, hy - 1, cx + 7, hy + 3, '#26262E');
+        g.rect(cx - 9, hy + 4, cx - 6, hy + 9, '#E2474B'); g.rect(cx + 5, hy + 4, cx + 8, hy + 9, '#E2474B');
+        g.set(cx - 8, hy + 5, '#F87171'); g.set(cx + 6, hy + 5, '#F87171');
+      }
       if(o.flames){
         let seed = 7;
         const rnd = n => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed % n; };
@@ -5499,7 +5636,7 @@
     // Cache : un sprite n'est calculé qu'une fois pour une combinaison donnée
     const cache = new Map();
     function frame(opt, sil){
-      const key = JSON.stringify([opt.skin, opt.hair, opt.hairC, opt.outfit, opt.m, opt.pose, opt.arms, opt.eyes, opt.eyeC, opt.beard, opt.colors, opt.step, sil || '']);
+      const key = JSON.stringify([opt.skin, opt.hair, opt.hairC, opt.outfit, opt.m, opt.pose, opt.arms, opt.eyes, opt.eyeC, opt.beard, opt.colors, opt.step, opt.acc, sil || '']);
       if(cache.has(key)) return cache.get(key);
       let g = build(opt);
       if(sil) g = silhouette(g, sil);
@@ -5514,13 +5651,185 @@
       const n = frames.length, dur = opts.dur || 1.2;
       const vb = opts.viewBox || [0, 0, W, H];
       const w = Math.round(h * vb[2] / vb[3]);
-      const gs = frames.map((f, i) => n > 1
+      let aura = '';
+      if(opts.aura && !opts.silhouette && AURA[opts.aura]){
+        const L = auraLayers(frames[0], opts.aura);
+        aura = L.map((svg, i) => `<g style="animation: pxFrame3 ${opts.aura === 1 ? 1.5 : .45}s steps(1) infinite; animation-delay: ${(-(opts.aura === 1 ? 1.5 : .45) * (3 - i) / 3).toFixed(3)}s">${svg}</g>`).join('');
+      }
+      const gs = aura + frames.map((f, i) => n > 1
         ? `<g class="pxf" style="animation: pxFrame${n} ${dur}s steps(1) infinite; animation-delay: ${(-dur * (n - i) / n).toFixed(3)}s">${frame(f, opts.silhouette)}</g>`
         : `<g>${frame(f, opts.silhouette)}</g>`).join('');
       return `<svg class="px-sprite ${opts.cls || ''}" width="${w}" height="${h}" viewBox="${vb.join(' ')}" shape-rendering="crispEdges" aria-hidden="true">${gs}</svg>`;
     }
 
-    return { W, H, SKINS, HAIRS, BEARDS, EYE_COLORS, CLOTH_COLORS, HAIR_COLORS, OUTFITS, RARITY, build, sprite, shade };
+
+    /* --- aura de série : flammes ou étincelles autour du corps (3 images) --- */
+    const AURA = {
+      1: { kind:'spark', cols:['#C6F432', '#FFFFFF', '#34D399'] },
+      2: { kind:'flame', cols:['#FDE047', '#F59E0B', '#EA580C'] },
+      3: { kind:'flame', cols:['#E0F2FE', '#38BDF8', '#2563EB'] },
+      4: { kind:'flame', cols:['#FFF7AE', '#F5C342', '#A855F7'] },
+    };
+    const auraCache = new Map();
+    function auraLayers(opt, tier){
+      const key = JSON.stringify([opt.outfit, opt.m, opt.hair, tier]);
+      if(auraCache.has(key)) return auraCache.get(key);
+      const g = build(Object.assign({}, opt, { arms:'down', pose:'stand', step:0 }));
+      const dist = Array.from({ length: H }, (_, y) => g.g[y].map(c => c != null ? 0 : 99));
+      for(let pass = 0; pass < 5; pass++) for(let y = 0; y < H; y++) for(let x = 0; x < W; x++){
+        if(dist[y][x] === 0) continue;
+        const n = Math.min(x > 0 ? dist[y][x - 1] : 99, x < W - 1 ? dist[y][x + 1] : 99, y > 0 ? dist[y - 1][x] : 99, y < H - 1 ? dist[y + 1][x] : 99) + 1;
+        if(n < dist[y][x]) dist[y][x] = n;
+      }
+      const a = AURA[tier];
+      const out = [0, 1, 2].map(fi => {
+        let seed = 97 + fi * 131 + tier * 7;
+        const rnd = () => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
+        const ag = new Grid();
+        for(let y = 0; y < H; y++) for(let x = 0; x < W; x++){
+          const d = dist[y][x];
+          if(a.kind === 'spark'){
+            if(d >= 2 && d <= 5 && rnd() < 0.03) ag.g[y][x] = a.cols[Math.floor(rnd() * 3)];
+          } else if(d >= 1 && d <= 3){
+            const p = (d === 1 ? 0.8 : d === 2 ? 0.5 : 0.22) * (0.4 + 0.6 * y / H);
+            if(rnd() < p) ag.g[y][x] = a.cols[d - 1];
+          }
+        }
+        return svgRects(ag);
+      });
+      if(auraCache.size > 60) auraCache.clear();
+      auraCache.set(key, out);
+      return out;
+    }
+
+    /* --- décors de l'écran du personnage (grille 60 × 40) --- */
+    const DECORS = {
+      neutre: 'Neutre', salle: 'Salle de muscu', plage: 'Plage', dojo: 'Dojo', ville: 'Ville la nuit', arene: 'Arène', espace: 'Espace',
+    };
+    function decorSvg(id){
+      if(!id || id === 'neutre') return '';
+      const DW = 60, DH = 40, r = [];
+      const R = (x0, y0, x1, y1, c) => r.push(`<rect x="${x0}" y="${y0}" width="${x1 - x0 + 1}" height="${y1 - y0 + 1}" fill="${c}"/>`);
+      let seed = 11;
+      const rnd = () => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
+      if(id === 'salle'){
+        R(0, 0, 59, 29, '#17171D'); R(0, 0, 59, 1, '#24242C');
+        for(let x = 6; x < 60; x += 16){ R(x, 1, x + 5, 1, '#F7F7F8'); R(x + 1, 2, x + 4, 2, '#6B6B75'); }
+        R(2, 6, 15, 22, '#2A2A33'); R(3, 7, 14, 21, '#3B4252');                 // miroir
+        R(4, 9, 5, 19, '#4C566A');
+        R(44, 12, 57, 13, '#3A3A44'); R(44, 13, 45, 29, '#3A3A44'); R(56, 13, 57, 29, '#3A3A44');   // rack
+        [[46, 16], [50, 16], [46, 21], [50, 21], [46, 26], [50, 26]].forEach(([x, y]) => { R(x, y, x + 1, y + 2, '#E2474B'); R(x + 2, y + 1, x + 3, y + 1, '#9AA0AA'); R(x + 4, y, x + 5, y + 2, '#E2474B'); });
+        R(0, 30, 59, 39, '#25252D');
+        for(let x = 0; x < 60; x += 6) R(x, 30, x, 39, '#1E1E25');
+        R(0, 30, 59, 30, '#34343E');
+        R(18, 28, 25, 29, '#111114'); R(17, 26, 18, 29, '#9AA0AA'); R(25, 26, 26, 29, '#9AA0AA');   // haltère au sol
+      } else if(id === 'plage'){
+        const sky = ['#FDBA74', '#FDA4AF', '#F9A8D4', '#C4B5FD', '#93C5FD'];
+        for(let y = 0; y < 22; y++) R(0, y, 59, y, sky[Math.min(4, Math.floor((21 - y) / 4.5))]);
+        for(let y = 0; y < 9; y++) for(let x = 0; x < 9; x++) if((x - 4) ** 2 + (y - 4) ** 2 <= 16) R(40 + x, 6 + y, 40 + x, 6 + y, '#FEF08A');
+        for(let y = 22; y < 29; y++) R(0, y, 59, y, y < 25 ? '#0EA5E9' : '#0284C7');
+        for(let i = 0; i < 14; i++){ const x = Math.floor(rnd() * 57), y = 22 + Math.floor(rnd() * 6); R(x, y, x + 2, y, '#BAE6FD'); }
+        R(0, 29, 59, 39, '#FCD34D'); R(0, 29, 59, 29, '#FDE68A');
+        for(let i = 0; i < 20; i++){ const x = Math.floor(rnd() * 60), y = 31 + Math.floor(rnd() * 8); R(x, y, x, y, '#F59E0B'); }
+        R(52, 10, 53, 30, '#92400E'); R(51, 14, 52, 30, '#92400E');
+        [[44, 8, 52, 9], [53, 8, 59, 9], [46, 10, 49, 11], [55, 10, 58, 11], [50, 6, 55, 7]].forEach(([a, b, c, d]) => R(a, b, c, d, '#16A34A'));
+      } else if(id === 'dojo'){
+        R(0, 0, 59, 29, '#E8D9B5');
+        for(let x = 0; x < 60; x += 12) R(x, 0, x + 1, 29, '#5B3A1E');
+        R(0, 0, 59, 2, '#5B3A1E'); R(0, 14, 59, 14, '#C9B58A');
+        R(26, 4, 33, 20, '#F4F1E6'); R(26, 4, 33, 4, '#3B2410'); R(26, 20, 33, 20, '#3B2410'); R(29, 8, 30, 15, '#B91C1C');
+        R(0, 30, 59, 39, '#B5A26B');
+        for(let x = 0; x < 60; x += 15) R(x, 30, x, 39, '#8A7A4A');
+        R(0, 34, 59, 34, '#8A7A4A'); R(0, 30, 59, 30, '#7A6A3A');
+      } else if(id === 'ville'){
+        R(0, 0, 59, 39, '#0B1026');
+        for(let i = 0; i < 26; i++){ const x = Math.floor(rnd() * 60), y = Math.floor(rnd() * 16); R(x, y, x, y, rnd() < .3 ? '#FDE68A' : '#94A3B8'); }
+        for(let y = 0; y < 6; y++) for(let x = 0; x < 6; x++) if((x - 2.5) ** 2 + (y - 2.5) ** 2 <= 7) R(8 + x, 3 + y, 8 + x, 3 + y, '#F1F5F9');
+        let x = 0;
+        while(x < 60){
+          const w = 5 + Math.floor(rnd() * 7), h = 10 + Math.floor(rnd() * 16);
+          R(x, 30 - h, x + w - 1, 29, rnd() < .5 ? '#1E293B' : '#172033');
+          for(let wy = 32 - h; wy < 28; wy += 3) for(let wx = x + 1; wx < x + w - 1; wx += 2) if(rnd() < .4) R(wx, wy, wx, wy, '#FACC15');
+          x += w + 1;
+        }
+        R(0, 30, 59, 39, '#1F2937'); R(0, 30, 59, 30, '#374151');
+        for(let x2 = 2; x2 < 60; x2 += 10) R(x2, 35, x2 + 4, 35, '#E5E7EB');
+      } else if(id === 'arene'){
+        R(0, 0, 59, 29, '#7C2D12'); R(0, 0, 59, 8, '#431407');
+        for(let x = 3; x < 60; x += 14){ R(x, 6, x + 4, 29, '#A8A29E'); R(x - 1, 6, x + 5, 7, '#D6D3D1'); R(x + 1, 3, x + 2, 5, '#F59E0B'); R(x + 1, 2, x + 2, 2, '#FDE047'); }
+        for(let x = 0; x < 60; x += 2) R(x, 9 + (x % 4 === 0 ? 0 : 1), x, 10, '#57534E');
+        R(0, 30, 59, 39, '#D6B98C');
+        for(let i = 0; i < 22; i++){ const xx = Math.floor(rnd() * 60), yy = 31 + Math.floor(rnd() * 8); R(xx, yy, xx, yy, '#B4936A'); }
+        R(0, 30, 59, 30, '#B4936A');
+      } else if(id === 'espace'){
+        R(0, 0, 59, 39, '#05040F');
+        for(let i = 0; i < 40; i++){ const xx = Math.floor(rnd() * 60), yy = Math.floor(rnd() * 30); R(xx, yy, xx, yy, rnd() < .25 ? '#C4B5FD' : '#E5E7EB'); }
+        for(let y = 0; y < 14; y++) for(let x = 0; x < 14; x++){ const d = (x - 6.5) ** 2 + (y - 6.5) ** 2; if(d <= 42) R(40 + x, 4 + y, 40 + x, 4 + y, d < 20 ? '#A855F7' : '#7C3AED'); }
+        R(36, 11, 57, 11, '#F5C342'); R(38, 12, 55, 12, '#B45309');
+        R(0, 30, 59, 39, '#6B7280'); R(0, 30, 59, 30, '#9CA3AF');
+        [[8, 34, 4], [30, 36, 3], [50, 33, 5]].forEach(([cx2, cy, rr]) => { R(cx2 - rr, cy, cx2 + rr, cy + 1, '#4B5563'); R(cx2 - rr + 1, cy - 1, cx2 + rr - 1, cy - 1, '#9CA3AF'); });
+      }
+      return `<svg class="px-decor" viewBox="0 0 ${DW} ${DH}" preserveAspectRatio="xMidYMax slice" shape-rendering="crispEdges" aria-hidden="true">${r.join('')}</svg>`;
+    }
+
+    /* --- boss du mois (grille 32 × 32) --- */
+    const BOSS_PAL = [
+      { a:'#BAE6FD', b:'#38BDF8', c:'#0369A1', e:'#F0F9FF' },  // janvier
+      { a:'#FBCFE8', b:'#F472B6', c:'#BE185D', e:'#FFFFFF' },
+      { a:'#A5B4FC', b:'#6366F1', c:'#3730A3', e:'#FDE047' },
+      { a:'#D6D3D1', b:'#A8A29E', c:'#57534E', e:'#F59E0B' },
+      { a:'#BEF264', b:'#84CC16', c:'#3F6212', e:'#FFFFFF' },
+      { a:'#FDE68A', b:'#F59E0B', c:'#B45309', e:'#FFFFFF' },
+      { a:'#FDBA74', b:'#EA580C', c:'#7C2D12', e:'#FDE047' },
+      { a:'#67E8F9', b:'#0891B2', c:'#164E63', e:'#FFFFFF' },
+      { a:'#FCA5A5', b:'#DC2626', c:'#7F1D1D', e:'#FDE047' },
+      { a:'#FDBA74', b:'#F97316', c:'#9A3412', e:'#22C55E' },
+      { a:'#CBD5E1', b:'#64748B', c:'#334155', e:'#A3E635' },
+      { a:'#FECACA', b:'#E2474B', c:'#14532D', e:'#FFFFFF' },  // décembre
+    ];
+    const BOSS_NAMES = ['Golem de glace', 'Slime sucré', 'Spectre de la flemme', 'Golem de pierre', 'Slime acide', 'Spectre solaire', 'Golem de lave', 'Slime des abysses', 'Spectre d’automne', 'Golem citrouille', 'Slime de la grisaille', 'Spectre des fêtes'];
+    function bossGrid(month, hurt){
+      const BW = 32, p = BOSS_PAL[month], kind = ['golem', 'slime', 'spectre'][month % 3];
+      const g = Array.from({ length: BW }, () => new Array(BW).fill(null));
+      const R = (x0, y0, x1, y1, c) => { for(let y = y0; y <= y1; y++) for(let x = x0; x <= x1; x++) if(x >= 0 && x < BW && y >= 0 && y < BW) g[y][x] = c; };
+      if(kind === 'golem'){
+        R(9, 13, 22, 25, p.b); R(9, 13, 22, 14, p.a); R(21, 15, 22, 25, p.c);
+        R(11, 4, 20, 12, p.b); R(11, 4, 20, 5, p.a); R(19, 6, 20, 12, p.c);
+        R(13, 7, 14, 8, p.e); R(17, 7, 18, 8, p.e); R(13, 10, 18, 10, p.c);
+        R(4, 14, 8, 24, p.b); R(4, 14, 8, 15, p.a); R(3, 24, 8, 28, p.c);
+        R(23, 14, 27, 24, p.b); R(23, 14, 27, 15, p.a); R(23, 24, 28, 28, p.c);
+        R(10, 26, 14, 30, p.c); R(17, 26, 21, 30, p.c);
+        [[12, 17], [13, 18], [14, 19], [18, 20], [17, 21], [19, 16]].forEach(([x, y]) => R(x, y, x, y, p.c));
+        if(month === 9){ R(15, 2, 16, 3, '#16A34A'); }
+      } else if(kind === 'slime'){
+        for(let y = 8; y <= 29; y++){ const t = (y - 8) / 21, half = Math.round(6 + 9.5 * Math.sqrt(Math.min(1, t * 1.25))); R(16 - half, y, 15 + half, y, p.b); R(15 + half - 1, y, 15 + half, y, p.c); }
+        R(4, 29, 27, 29, p.c);
+        R(9, 12, 11, 14, p.a); R(10, 11, 12, 11, p.a);
+        R(11, 16, 13, 19, '#FFFFFF'); R(18, 16, 20, 19, '#FFFFFF'); R(12, 17, 13, 19, '#111114'); R(19, 17, 20, 19, '#111114');
+        R(13, 23, 18, 24, p.c); R(14, 24, 15, 25, '#E2474B');
+        R(21, 6, 22, 8, p.b); R(20, 5, 21, 5, p.a);
+      } else {
+        for(let y = 4; y <= 26; y++){ const half = y < 12 ? Math.round(Math.sqrt(Math.max(0, 64 - (12 - y) ** 2))) + 1 : 9; R(16 - half, y, 15 + half, y, p.a); R(15 + half - 1, y, 15 + half, y, p.b); }
+        for(let x = 7; x <= 24; x++) if(Math.floor(x / 3) % 2 === 0) R(x, 27, x, 29, p.a); else R(x, 27, x, 27, p.a);
+        R(4, 15, 7, 17, p.a); R(3, 17, 5, 19, p.a); R(24, 14, 27, 16, p.a); R(26, 12, 28, 14, p.a);
+        R(11, 11, 13, 15, p.c); R(18, 11, 20, 15, p.c); R(12, 12, 12, 13, p.e); R(19, 12, 19, 13, p.e);
+        R(13, 19, 18, 21, p.c);
+        if(month === 11){ R(10, 2, 21, 4, '#E2474B'); R(9, 4, 22, 5, '#FFFFFF'); R(20, 0, 22, 2, '#E2474B'); R(23, 0, 24, 1, '#FFFFFF'); }
+      }
+      if(hurt) for(let y = 0; y < BW; y++) for(let x = 0; x < BW; x++) if(g[y][x] && (x + y) % 2 === 0) g[y][x] = '#FFFFFF';
+      const filled = g.map(row => row.map(c => c != null));
+      for(let y = 0; y < BW; y++) for(let x = 0; x < BW; x++){
+        if(filled[y][x]) continue;
+        if((x + 1 < BW && filled[y][x + 1]) || (x > 0 && filled[y][x - 1]) || (y + 1 < BW && filled[y + 1][x]) || (y > 0 && filled[y - 1][x])) g[y][x] = OUT;
+      }
+      return g;
+    }
+    function bossSprite(month, h, cls){
+      const rect = gg => { let o = ''; gg.forEach((row, y) => { let x = 0; while(x < row.length){ const c = row[x]; if(c == null){ x++; continue; } let x2 = x; while(x2 + 1 < row.length && row[x2 + 1] === c) x2++; o += `<rect x="${x}" y="${y}" width="${x2 - x + 1}" height="1" fill="${c}"/>`; x = x2 + 1; } }); return o; };
+      return `<svg class="px-sprite ${cls || ''}" width="${h}" height="${h}" viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true"><g class="boss-a">${rect(bossGrid(month, false))}</g><g class="boss-b">${rect(bossGrid(month, true))}</g></svg>`;
+    }
+
+    return { W, H, SKINS, HAIRS, BEARDS, EYE_COLORS, CLOTH_COLORS, HAIR_COLORS, OUTFITS, RARITY, ACCESSORIES, DECORS, BOSS_NAMES, build, sprite, shade, decorSvg, bossSprite };
   })();
 
   /* ---------------------------------------------------------------------
@@ -5548,7 +5857,10 @@
     ['running',    'level',        5,   'Niveau 5'],
     ['retro',      'bestStreak',   7,   'Série de 7 jours'],
     ['bucheron',   'weighs',       5,   '5 pesées'],
-    ['boxe',       'bestWeekSess', 3,   '3 séances dans la même semaine'],
+    ['boxe',       'challengeWeeks', 1, 'Réussir les 3 défis d’une semaine'],
+    ['noel',       'decDays',      5,   '5 jours suivis en décembre'],
+    ['ete',        'summerDays',   10,  '10 jours suivis en juillet ou août'],
+    ['halloween',  'octSess',      3,   '3 séances en octobre'],
     ['foot',       'cardio',       10,  '10 activités ou séances cardio'],
     ['power',      'records',      10,  '10 records battus'],
     ['basket',     'level',        15,  'Niveau 15'],
@@ -5575,13 +5887,15 @@
 
   function avatarCfg(){
     const a = (state.profile && state.profile.avatar) || {};
-    return { skin: a.skin || 's2', hair: a.hair || 'court', hairC: a.hairC || '#2B1B12', outfit: a.outfit || 'base', eyeC: a.eyeC || '#1B1B22', beard: a.beard || 'none' };
+    return { skin: a.skin || 's2', hair: a.hair || 'court', hairC: a.hairC || '#2B1B12', outfit: a.outfit || 'base', eyeC: a.eyeC || '#1B1B22', beard: a.beard || 'none', acc: a.acc || [], decor: a.decor || 'neutre' };
   }
   // Options complètes du personnage avec une tenue donnée (couleurs perso comprises)
   function look(id, extra){
     const a = avatarCfg();
     const cols = (((state.profile && state.profile.avatar) || {}).colors || {})[id];
-    return Object.assign({ skin: a.skin, hair: a.hair, hairC: a.hairC, eyeC: a.eyeC, beard: a.beard, outfit: id, m: gameStats().m, colors: cols && Object.keys(cols).length ? cols : undefined }, extra || {});
+    const s = gameStats();
+    const acc = a.acc.filter(k => ACC_RULES.some(r => r[0] === k) && ruleInfo(ACC_RULES, k, s).owned);
+    return Object.assign({ skin: a.skin, hair: a.hair, hairC: a.hairC, eyeC: a.eyeC, beard: a.beard, outfit: id, m: s.m, acc: acc.length ? acc : undefined, colors: cols && Object.keys(cols).length ? cols : undefined }, extra || {});
   }
 
   function levelFromXp(xp){
@@ -5603,34 +5917,83 @@
     return [Object.keys(state.logs).length, a, b, c, Object.keys(state.weights).length, Object.keys(state.activities).length, todayKey(), t && t.calories, t && t.protein].join('|');
   }
 
+  // Défis de la semaine : 3 tirés chaque lundi (toujours les mêmes pour une semaine donnée)
+  const CHALLENGES = [
+    { id:'days',   label:'Suivre ton journal 6 jours',            goal:6,  f: w => w.days },
+    { id:'prot',   label:'Atteindre tes protéines 4 jours',        goal:4,  f: w => w.protDays },
+    { id:'kcal',   label:'4 journées dans tes calories',           goal:4,  f: w => w.kcalDays },
+    { id:'fib',    label:'Atteindre tes fibres 3 jours',           goal:3,  f: w => w.fibDays },
+    { id:'sess',   label:'Terminer 3 séances',                     goal:3,  f: w => w.sess },
+    { id:'legs',   label:'2 séances avec des jambes',              goal:2,  f: w => w.legSess },
+    { id:'vol',    label:'Soulever 15 tonnes',                     goal:15, f: w => Math.floor(w.vol / 1000), unit:' t' },
+    { id:'weigh',  label:'Te peser 2 fois',                        goal:2,  f: w => w.weighs },
+    { id:'cardio', label:'2 activités ou séances cardio',          goal:2,  f: w => w.cardio },
+    { id:'meals',  label:'Noter 4 petits-déjeuners',               goal:4,  f: w => w.breakfasts },
+  ];
+  function weekChallenges(wk){
+    let h = 0;
+    for(const ch of wk) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+    const pool = CHALLENGES.slice(), out = [];
+    while(out.length < 3){ h = (h * 1103515245 + 12345) >>> 0; out.push(pool.splice(h % pool.length, 1)[0]); }
+    return out;
+  }
+  const SEASONS = { noel: [12], ete: [7, 8], halloween: [10] };
+  const MONTHS_FR = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+
+  function sessVolume(s){
+    const bw = (state.profile && state.profile.poids) || 70;
+    return (s.exercises || []).reduce((t, e) => {
+      if(/cardio/i.test(e.group || '')) return t;
+      const w = parseFloat(e.weight) || bw * 0.5;
+      return t + (parseInt(e.sets, 10) || 1) * (parseInt(e.reps, 10) || 0) * w;
+    }, 0);
+  }
+
   function gameStats(){
     const sig = gameSig();
     if(gameMemo.sig === sig) return gameMemo.val;
     const t = state.profile.targets;
     const DAY = 86400000, toT = dk => new Date(dk + 'T00:00:00').getTime();
     const today = todayKey();
+    const weekOf = dk => { const d = new Date(dk + 'T00:00:00'); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return dateKeyOf(d); };
+    const W = {};
+    const wk = k => W[k] || (W[k] = { days:0, protDays:0, kcalDays:0, fibDays:0, sess:0, legSess:0, vol:0, weighs:0, cardio:0, breakfasts:0 });
     const days = Object.keys(state.logs).filter(dk => (state.logs[dk] || []).length).sort();
     let entries = 0, entryXp = 0, onTarget = 0, protDays = 0;
     let bestStreak = 0, run = 0, protRun = 0, protBest = 0, perfRun = 0, perfBest = 0, prev = null;
+    const monthDays = {};
     days.forEach(dk => {
       const n = state.logs[dk].length;
       entries += n; entryXp += Math.min(n, 10) * 2;
       const consecutive = prev && Math.round((toT(dk) - toT(prev)) / DAY) === 1;
       run = consecutive ? run + 1 : 1; bestStreak = Math.max(bestStreak, run);
       prev = dk;
-      if(dk >= today) return;                       // une journée n'est jugée qu'une fois terminée
+      const w = wk(weekOf(dk));
+      w.days++;
+      if(state.logs[dk].some(e => e.mealType === 'petit-dej')) w.breakfasts++;
+      monthDays[dk.slice(0, 7)] = (monthDays[dk.slice(0, 7)] || 0) + 1;
       const tot = dayTotals(dk);
-      const ok = Math.abs(tot.kcal - t.calories) <= Math.max(150, t.calories * 0.1);
       const pOk = tot.protein >= t.protein - toleranceFor('protein', t.protein);
-      if(ok) onTarget++;
-      if(pOk) protDays++;
+      const fOk = t.fiber && tot.fiber >= t.fiber - toleranceFor('fiber', t.fiber);
+      if(dk >= today){                               // aujourd'hui : seuls les objectifs déjà atteints comptent
+        if(pOk) w.protDays++;
+        if(fOk) w.fibDays++;
+        return;
+      }
+      const ok = Math.abs(tot.kcal - t.calories) <= Math.max(150, t.calories * 0.1);
+      if(ok){ onTarget++; w.kcalDays++; }
+      if(pOk){ protDays++; w.protDays++; }
+      if(fOk) w.fibDays++;
       protRun = pOk ? (consecutive ? protRun + 1 : 1) : 0; protBest = Math.max(protBest, protRun);
       perfRun = ok && pOk ? (consecutive ? perfRun + 1 : 1) : 0; perfBest = Math.max(perfBest, perfRun);
     });
+    Object.keys(state.weights).forEach(dk => wk(weekOf(dk)).weighs++);
+    Object.values(state.activities).forEach(a => { if(a.date) wk(weekOf(a.date)).cardio++; });
     const sess = Object.values(state.sessions).filter(s => (s.exercises || []).length).sort((x, y) => x.date < y.date ? -1 : x.date > y.date ? 1 : 0);
     const done = sess.filter(s => s.status === 'terminee');
     const firstSeen = {}, recs = [];
     let recXp = 0;
+    const monthVol = {}, monthSess = {};
     sess.forEach(s => {
       let inSession = 0;
       s.exercises.forEach(e => {
@@ -5639,17 +6002,54 @@
         if(firstSeen[e.exercise] != null && v > firstSeen[e.exercise]){ recs.push({ date: s.date, ex: e.exercise }); inSession++; }
         firstSeen[e.exercise] = Math.max(firstSeen[e.exercise] || 0, v);
       });
-      recXp += Math.min(inSession, 3) * 40;        // 3 records max comptés par séance
+      recXp += Math.min(inSession, 3) * 40;
+      const vol = sessVolume(s), ym = s.date.slice(0, 7);
+      monthVol[ym] = (monthVol[ym] || 0) + vol;
+      const w = wk(weekOf(s.date));
+      w.vol += vol;
+      if(s.status === 'terminee'){
+        w.sess++;
+        monthSess[ym] = (monthSess[ym] || 0) + 1;
+        if(s.exercises.some(e => e.group === 'Jambes' || e.group === 'Fessiers')) w.legSess++;
+        if(s.exercises.some(e => /cardio/i.test(e.group || ''))) w.cardio++;
+      }
     });
-    const weekOf = dk => { const d = new Date(dk + 'T00:00:00'); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return dateKeyOf(d); };
+    // défis de la semaine
+    let chXp = 0, challengeWeeks = 0, challengesDone = 0;
+    Object.keys(W).forEach(k => {
+      const list = weekChallenges(k), okN = list.filter(c => c.f(W[k]) >= c.goal).length;
+      chXp += okN * 100; challengesDone += okN;
+      if(okN === 3){ chXp += 150; challengeWeeks++; }
+    });
+    const curWeek = weekOf(today), cw = wk(curWeek);
+    const challenges = weekChallenges(curWeek).map(c => ({ id: c.id, label: c.label, goal: c.goal, unit: c.unit || '', val: c.f(cw), done: c.f(cw) >= c.goal }));
+    // boss du mois : PV = volume moyen des 2 mois précédents + 10 % (20 t au départ)
+    const ymOf = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+    const bossHp = ym => {
+      const [y, m] = ym.split('-').map(Number);
+      const prevs = [1, 2].map(k => monthVol[ymOf(new Date(y, m - 1 - k, 1))] || 0).filter(v => v > 0);
+      const avg = prevs.length ? prevs.reduce((a, b) => a + b, 0) / prevs.length : 0;
+      return avg > 0 ? Math.max(8000, Math.round(avg * 1.1 / 500) * 500) : 20000;
+    };
+    let bossWins = 0;
+    Object.keys(monthVol).forEach(ym => { if(monthVol[ym] >= bossHp(ym)) bossWins++; });
+    const nowD = new Date(), curYm = ymOf(nowD);
+    const boss = { month: nowD.getMonth(), name: PX.BOSS_NAMES[nowD.getMonth()], hp: bossHp(curYm), dmg: Math.round(monthVol[curYm] || 0) };
+    boss.left = Math.max(0, boss.hp - boss.dmg); boss.dead = boss.dmg >= boss.hp;
+    boss.daysLeft = new Date(nowD.getFullYear(), nowD.getMonth() + 1, 0).getDate() - nowD.getDate();
+    // saisons : meilleur total sur une année
+    const seasonMax = (months, src) => {
+      const byYear = {};
+      Object.keys(src).forEach(ym => { if(months.includes(+ym.slice(5, 7))) byYear[ym.slice(0, 4)] = (byYear[ym.slice(0, 4)] || 0) + src[ym]; });
+      return Math.max(0, ...Object.values(byYear));
+    };
     const count = (arr, f) => arr.reduce((o, x) => { const k = f(x); o[k] = (o[k] || 0) + 1; return o; }, {});
     const recWeek = count(recs, r => weekOf(r.date)), sessWeek = count(done, s => weekOf(s.date)), daysWeek = count(days, weekOf);
     const chests = Object.keys(daysWeek).filter(w => daysWeek[w] >= 5 && (sessWeek[w] || 0) >= 2).length;
     const nAct = Object.keys(state.activities).length;
     const weighs = Object.keys(state.weights).length;
-    const xp = days.length * 20 + entryXp + onTarget * 30 + protDays * 10 + done.length * 60 + recXp + weighs * 10 + chests * 150 + nAct * 20;
+    const xp = days.length * 20 + entryXp + onTarget * 30 + protDays * 10 + done.length * 60 + recXp + weighs * 10 + chests * 150 + nAct * 20 + chXp + bossWins * 300;
     const lv = levelFromXp(xp);
-    // physique : séries des 4 dernières semaines par groupe musculaire
     const since = Date.now() - 28 * DAY, vol = { pecs:0, epaules:0, bras:0, abdos:0, jambes:0 };
     sess.forEach(s => {
       if(toT(s.date) < since) return;
@@ -5657,7 +6057,6 @@
     });
     const m = {};
     for(const k in vol) m[k] = MUSCLE_STEPS.filter(x => vol[k] >= x).length;
-    const wk = weekOf(today);
     const val = {
       xp, level: lv.level, into: lv.into, need: lv.need, m, vol,
       one: 1, bestStreak, protBest, perfBest, entries, weighs, records: recs.length,
@@ -5665,7 +6064,9 @@
       dlRecord: recs.some(r => /soulev[ée] de terre/i.test(r.ex)) ? 1 : 0,
       squatRecord: recs.some(r => /squat/i.test(r.ex)) ? 1 : 0,
       recWeekMax: Math.max(0, ...Object.values(recWeek)), bestWeekSess: Math.max(0, ...Object.values(sessWeek)),
-      weekDays: daysWeek[wk] || 0, weekSess: sessWeek[wk] || 0,
+      weekDays: daysWeek[curWeek] || 0, weekSess: sessWeek[curWeek] || 0,
+      challenges, challengeWeeks, challengesDone, boss, bossWins,
+      decDays: seasonMax([12], monthDays), summerDays: seasonMax([7, 8], monthDays), octSess: seasonMax([10], monthSess),
     };
     gameMemo = { sig, val };
     return val;
@@ -5677,20 +6078,28 @@
     const o = PX.OUTFITS[id];
     const val = s[r[1]] || 0, goal = r[2];
     const rank = PX.RARITY[o.rarity].rank;
-    return { id, o, val, goal, owned: val >= goal, label: r[3], hint: rank >= 3 ? 'Secret' : rank === 2 ? (r[4] || 'Indice : continue comme ça') : r[3], color: PX.RARITY[o.rarity].c, rank };
+    let hint = rank >= 3 ? 'Secret' : rank === 2 ? (r[4] || 'Indice : continue comme ça') : r[3];
+    let inSeason = false;
+    if(SEASONS[id]){
+      const mo = new Date().getMonth() + 1;
+      inSeason = SEASONS[id].includes(mo);
+      const end = SEASONS[id][SEASONS[id].length - 1];
+      hint = inSeason ? `${r[3]} · édition limitée jusqu’au ${new Date(new Date().getFullYear(), end, 0).getDate()} ${MONTHS_FR[end - 1]}` : `Édition limitée · revient en ${MONTHS_FR[SEASONS[id][0] - 1]}`;
+    }
+    return { id, o, val, goal, owned: val >= goal, label: r[3], hint, color: PX.RARITY[o.rarity].c, rank, season: !!SEASONS[id], inSeason };
   }
 
   function nextOutfit(s){
     s = s || gameStats();
-    const cands = PX_ORDER.map(id => outfitInfo(id, s)).filter(x => !x.owned && x.rank <= 2);
-    cands.sort((a, b) => (b.val / b.goal) - (a.val / a.goal) || a.rank - b.rank);
+    const cands = PX_ORDER.map(id => outfitInfo(id, s)).filter(x => !x.owned && x.rank <= 2 && (!x.season || x.inSeason));
+    cands.sort((a, b) => (b.inSeason - a.inSeason) || (b.val / b.goal) - (a.val / a.goal) || a.rank - b.rank);
     return cands[0] || null;
   }
 
   // Petit sprite de l'utilisateur, avec ses muscles et sa tenue
   function mySprite(h, frames, opts){
     const s = gameStats(), a = avatarCfg();
-    return PX.sprite((frames || [{}]).map(f => look(a.outfit, f)), h, opts);
+    return PX.sprite((frames || [{}]).map(f => look(a.outfit, f)), h, Object.assign({ aura: auraTier() }, opts || {}));
   }
   const IDLE_FRAMES = [{}, {}, {}, { eyes:'closed' }, {}, {}, { arms:'curl' }, {}, { arms:'curl' }, {}];
 
@@ -5703,10 +6112,20 @@
     let prev = null;
     try{ prev = JSON.parse(localStorage.getItem('np_game') || 'null'); }catch(e){}
     const owned = PX_ORDER.filter(id => outfitInfo(id, s).owned);
-    try{ localStorage.setItem('np_game', JSON.stringify({ xp: s.xp, level: s.level, owned, m: s.m })); }catch(e){}
+    const accs = ACC_RULES.map(r => r[0]).filter(id => ruleInfo(ACC_RULES, id, s).owned);
+    const decs = DECOR_RULES.map(r => r[0]).filter(id => ruleInfo(DECOR_RULES, id, s).owned);
+    const ym = todayKey().slice(0, 7), wkKey = todayKey();
+    const chDone = s.challenges.filter(c => c.done).map(c => c.id);
+    const tier = auraTier();
+    try{ localStorage.setItem('np_game', JSON.stringify({ xp: s.xp, level: s.level, owned, m: s.m, accs, decs, ch: chDone, chLabels: s.challenges.map(c => c.id).join(), boss: { ym, dmg: s.boss.dmg, dead: s.boss.dead }, tier })); }catch(e){}
     if(!prev) return;
     if(s.xp - prev.xp > 1500) return;              // gros rattrapage (synchro d'un autre appareil) : pas d'avalanche d'animations
     if(s.xp > prev.xp) floatXp(s.xp - prev.xp);
+    if(prev.chLabels === s.challenges.map(c => c.id).join()) chDone.filter(id => !(prev.ch || []).includes(id)).forEach(id => pxQueue.push({ kind: 'challenge', c: s.challenges.find(c => c.id === id), all: chDone.length === 3 }));
+    if(prev.boss && prev.boss.ym === ym && s.boss.dmg > prev.boss.dmg && !prev.boss.dead) pxQueue.push(s.boss.dead ? { kind: 'bossdown' } : { kind: 'bosshit', dmg: s.boss.dmg - prev.boss.dmg });
+    if(prev.accs) accs.filter(id => !prev.accs.includes(id)).forEach(id => pxQueue.push({ kind: 'acc', id }));
+    if(prev.decs) decs.filter(id => !prev.decs.includes(id)).forEach(id => pxQueue.push({ kind: 'decor', id }));
+    if(prev.tier != null && tier > prev.tier) pxQueue.push({ kind: 'aura', tier });
     if(s.level > prev.level) pxQueue.push({ kind: 'level', level: s.level });
     owned.filter(id => !(prev.owned || []).includes(id)).forEach(id => pxQueue.push({ kind: 'outfit', id }));
     const grown = Object.keys(s.m).filter(k => s.m[k] > ((prev.m || {})[k] || 0));
@@ -5725,6 +6144,11 @@
   function pxShowNext(){
     if(pxShowing || !pxQueue.length) return;
     const it = pxQueue.shift();
+    if(it.kind === 'challenge'){ pxToast('<b class="px-toast-check">✓</b>', it.all ? 'Les 3 défis réussis · coffre bonus' : 'Défi réussi · +100 XP', it.c.label, '#A855F7'); return; }
+    if(it.kind === 'bosshit'){ showBossHit(it.dmg, gameStats().boss); return; }
+    if(it.kind === 'acc'){ pxToast(PX.sprite([look(avatarCfg().outfit, { acc: [it.id] })], 40, { viewBox: [4, 0, 32, 32] }), 'Nouvel accessoire', PX.ACCESSORIES[it.id]); return; }
+    if(it.kind === 'decor'){ pxToast('<div class="px-toast-decor">' + PX.decorSvg(it.id) + '</div>', 'Nouveau décor', PX.DECORS[it.id]); return; }
+    if(it.kind === 'aura'){ pxToast(mySprite(40, [{}], { aura: it.tier }), 'Aura de série', AURA_INFO[it.tier - 1][1] + ' débloquées !', AURA_INFO[it.tier - 1][2]); return; }
     if(it.kind === 'muscle'){
       const host = document.createElement('div');
       host.className = 'badge-toast px-toast';
@@ -5737,7 +6161,20 @@
     pxShowing = true;
     const host = document.createElement('div');
     host.className = 'px-overlay';
-    if(it.kind === 'level'){
+    if(it.kind === 'bossdown'){
+      const b = gameStats().boss;
+      host.style.setProperty('--rc', '#EF4444');
+      host.innerHTML = `
+        <div class="px-reveal" style="--rc:#EF4444">
+          <div class="px-rays"></div>
+          <div class="px-kicker" style="color:#F87171">BOSS VAINCU</div>
+          <div class="px-bigsprite px-bossko">${PX.bossSprite(b.month, 200, 'ko')}</div>
+          <div class="px-reveal-name">${b.name}</div>
+          <div class="px-reveal-sub">K.O. avec ${(Math.round(b.dmg / 100) / 10).toLocaleString('fr-FR')} t soulevées ce mois-ci · +300 XP</div>
+          <button class="btn" data-action="px-close-overlay">Continuer</button>
+        </div>`;
+      setTimeout(confetti, 700);
+    } else if(it.kind === 'level'){
       const s = gameStats();
       const nx = nextOutfit(s);
       host.innerHTML = `
@@ -5811,6 +6248,200 @@
   }
 
   /* ----- carte de l'accueil ----- */
+  const ACC_RULES = [
+    ['lunettes',  'level',          8,  'Niveau 8'],
+    ['serviette', 'sessions',       10, '10 séances'],
+    ['montre',    'bestStreak',     10, 'Série de 10 jours'],
+    ['casque',    'level',          12, 'Niveau 12'],
+    ['casquette', 'challengesDone', 6,  '6 défis de la semaine réussis'],
+    ['chaine',    'records',        15, '15 records battus'],
+  ];
+  const DECOR_RULES = [
+    ['neutre', 'one',        1,  'Au départ'],
+    ['salle',  'sessions',   10, '10 séances'],
+    ['plage',  'bestStreak', 14, 'Série de 14 jours'],
+    ['dojo',   'sessions',   30, '30 séances'],
+    ['ville',  'level',      20, 'Niveau 20'],
+    ['arene',  'bossWins',   1,  'Battre un boss du mois'],
+    ['espace', 'level',      35, 'Niveau 35'],
+  ];
+  const ruleInfo = (rules, id, s) => { const r = rules.find(x => x[0] === id); const val = s[r[1]] || 0; return { id, val, goal: r[2], owned: val >= r[2], label: r[3] }; };
+
+  function auraTier(st){
+    st = st == null ? logStreak() : st;
+    return st >= 365 ? 4 : st >= 100 ? 3 : st >= 30 ? 2 : st >= 7 ? 1 : 0;
+  }
+  const AURA_INFO = [[7, 'Étincelles', '#C6F432'], [30, 'Flammes', '#F59E0B'], [100, 'Flammes bleues', '#38BDF8'], [365, 'Flammes mythiques', '#A855F7']];
+
+  function pxToast(icon, kicker, title, color){
+    const host = document.createElement('div');
+    host.className = 'badge-toast px-toast';
+    if(color) host.style.borderColor = color;
+    host.innerHTML = `<div class="px-toast-ava">${icon}</div><div><span ${color ? `style="color:${color} !important"` : ''}>${kicker}</span><b>${title}</b></div>`;
+    document.body.appendChild(host);
+    haptic('success');
+    setTimeout(() => { host.remove(); pxShowNext(); }, 3400);
+  }
+
+  function renderChallengesCard(){
+    const s = gameStats();
+    const left = 7 - ((new Date().getDay() + 6) % 7);
+    const n = s.challenges.filter(c => c.done).length;
+    return `
+      <div class="card px-ch">
+        <div class="card-title"><span>Défis de la semaine</span><span class="px-count">${n}/3</span></div>
+        ${s.challenges.map(c => `
+          <div class="px-ch-row ${c.done ? 'done' : ''}">
+            <i class="px-ch-check">${c.done ? '✓' : ''}</i>
+            <div class="px-ch-main">
+              <div class="px-ch-top"><span>${c.label}</span><b>${Math.min(c.val, c.goal)}${c.unit}/${c.goal}${c.unit}</b></div>
+              <div class="px-tbar" style="--rc:${c.done ? 'var(--brand)' : '#A855F7'}"><i style="width:${Math.min(100, c.val / c.goal * 100)}%"></i></div>
+            </div>
+          </div>`).join('')}
+        <div class="chart-note">${n === 3 ? 'Les 3 défis sont réussis : coffre bonus gagné (+150 XP) !' : `+100 XP par défi, +150 XP si les 3 sont réussis. Nouveaux défis dans ${left} jour${left > 1 ? 's' : ''}.`}</div>
+      </div>`;
+  }
+
+  function renderBossCard(){
+    const b = gameStats().boss;
+    const t = v => (Math.round(v / 100) / 10).toLocaleString('fr-FR');
+    const pct = b.hp ? Math.max(0, b.left / b.hp * 100) : 0;
+    return `
+      <div class="card px-boss ${b.dead ? 'dead' : ''}">
+        <div class="px-boss-spr">${PX.bossSprite(b.month, 92)}</div>
+        <div class="px-boss-main">
+          <div class="px-kicker" style="color:#F87171">BOSS DE ${MONTHS_FR[b.month].toUpperCase()}</div>
+          <div class="px-boss-name">${b.name}</div>
+          <div class="px-hp"><i style="width:${pct}%"></i><span>${b.dead ? 'K.O.' : t(b.left) + ' t'}</span></div>
+          <div class="px-boss-sub">${b.dead ? 'Vaincu ! +300 XP. Un nouveau boss arrive le 1er du mois.' : `Chaque kilo soulevé en séance lui fait des dégâts. ${t(b.dmg)} t sur ${t(b.hp)} t · ${b.daysLeft} jour${b.daysLeft > 1 ? 's' : ''} restant${b.daysLeft > 1 ? 's' : ''}.`}</div>
+        </div>
+      </div>`;
+  }
+
+  function showBossHit(dmg, b){
+    const t = v => (Math.round(v / 100) / 10).toLocaleString('fr-FR');
+    const host = document.createElement('div');
+    host.className = 'px-boss-hit';
+    host.innerHTML = `
+      <div class="px-boss-spr">${PX.bossSprite(b.month, 64, 'hit')}</div>
+      <div class="px-boss-main">
+        <b>${b.name}</b>
+        <div class="px-hp"><i style="width:${Math.max(0, (b.left + dmg) / b.hp * 100)}%" data-to="${Math.max(0, b.left / b.hp * 100)}"></i></div>
+        <span>−${t(dmg)} t · reste ${t(b.left)} t</span>
+      </div>
+      <em>−${t(dmg)} t</em>`;
+    document.body.appendChild(host);
+    haptic('success');
+    setTimeout(() => { const i = host.querySelector('.px-hp i'); if(i) i.style.width = i.dataset.to + '%'; }, 450);
+    setTimeout(() => { host.classList.add('out'); setTimeout(() => { host.remove(); pxShowNext(); }, 350); }, 3200);
+  }
+
+  /* ----- courbe de force par exercice ----- */
+  function strengthSeries(){
+    const by = {};
+    Object.values(state.sessions).forEach(s => (s.exercises || []).forEach(e => {
+      const v = e1rm(e.weight, e.reps);
+      if(!v) return;
+      const k = e.exercise;
+      (by[k] = by[k] || {})[s.date] = Math.max((by[k] || {})[s.date] || 0, v);
+    }));
+    const out = {};
+    Object.keys(by).forEach(k => { const pts = Object.keys(by[k]).sort().map(d => ({ d, v: by[k][d] })); if(pts.length >= 2) out[k] = pts; });
+    return out;
+  }
+  function renderStrength(){
+    const series = strengthSeries();
+    const names = Object.keys(series).sort((a, b) => series[b].length - series[a].length);
+    if(!names.length) return `<div class="card">${emptyState('chart', 'Pas encore de courbe', 'Fais au moins deux séances avec le même exercice (poids et répétitions) pour voir ta progression.')}</div>`;
+    const ex = names.includes(state.strengthEx) ? state.strengthEx : names[0];
+    const pts = series[ex];
+    const W = 340, H = 190, pl = 34, pr = 12, pt = 14, pb = 26;
+    const vs = pts.map(p => p.v), lo = Math.floor(Math.min(...vs) * 0.92), hi = Math.ceil(Math.max(...vs) * 1.04);
+    const t0 = new Date(pts[0].d).getTime(), t1 = new Date(pts[pts.length - 1].d).getTime() || t0 + 1;
+    const X = d => pl + (W - pl - pr) * ((new Date(d).getTime() - t0) / Math.max(1, t1 - t0));
+    const Y = v => pt + (H - pt - pb) * (1 - (v - lo) / Math.max(1, hi - lo));
+    let best = 0;
+    const dots = pts.map(p => { const rec = p.v > best; best = Math.max(best, p.v); return { ...p, rec }; });
+    const line = dots.map((p, i) => (i ? 'L' : 'M') + X(p.d).toFixed(1) + ' ' + Y(p.v).toFixed(1)).join(' ');
+    const area = line + ` L ${X(pts[pts.length - 1].d).toFixed(1)} ${H - pb} L ${pl} ${H - pb} Z`;
+    const first = pts[0].v, last = pts[pts.length - 1].v, gain = last - first;
+    const fmt = v => String(Math.round(v * 10) / 10).replace('.', ',');
+    const grid = [lo, (lo + hi) / 2, hi].map(v => `<line x1="${pl}" x2="${W - pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="rgba(255,255,255,0.07)"/><text x="${pl - 6}" y="${Y(v) + 3}" text-anchor="end" font-size="9" fill="#7C7C86">${Math.round(v)}</text>`).join('');
+    const top = names.map(n => { const p = series[n]; const g = (p[p.length - 1].v - p[0].v) / p[0].v * 100; return { n, g }; }).sort((a, b) => b.g - a.g).slice(0, 5);
+    return `
+      <div class="card">
+        <div class="card-title">Courbe de force</div>
+        <select class="px-select" data-action="noop" id="strength-ex">${names.map(n => `<option ${n === ex ? 'selected' : ''}>${escHtml(n)}</option>`).join('')}</select>
+        <div class="px-str-head">
+          <div><b>${fmt(last)} kg</b><span>1RM estimé actuel</span></div>
+          <div><b class="${gain >= 0 ? 'up' : 'down'}">${gain >= 0 ? '+' : ''}${fmt(gain)} kg</b><span>depuis le ${shortDateLabel(pts[0].d)}</span></div>
+          <div><b>${pts.length}</b><span>séances</span></div>
+        </div>
+        <svg class="px-str-chart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
+          <defs><linearGradient id="strG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34D399" stop-opacity=".35"/><stop offset="1" stop-color="#34D399" stop-opacity="0"/></linearGradient></defs>
+          ${grid}
+          <path d="${area}" fill="url(#strG)"/>
+          <path d="${line}" fill="none" stroke="#34D399" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+          ${dots.map(p => `<circle cx="${X(p.d)}" cy="${Y(p.v)}" r="${p.rec ? 4 : 2.6}" fill="${p.rec ? '#F5B544' : '#34D399'}" stroke="#000" stroke-width="1.2"/>`).join('')}
+          <text x="${pl}" y="${H - 8}" font-size="9" fill="#7C7C86">${shortDateLabel(pts[0].d)}</text>
+          <text x="${W - pr}" y="${H - 8}" font-size="9" fill="#7C7C86" text-anchor="end">${shortDateLabel(pts[pts.length - 1].d)}</text>
+        </svg>
+        <div class="chart-note">Force estimée sur une répétition (formule d’Epley) avec ta meilleure série de chaque séance. Points dorés : records.</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Meilleures progressions</div>
+        ${top.map(x => `<button class="px-str-row ${x.n === ex ? 'on' : ''}" data-action="strength-pick" data-ex="${escHtml(x.n)}"><span>${escHtml(x.n)}</span><b class="${x.g >= 0 ? 'up' : 'down'}">${x.g >= 0 ? '+' : ''}${Math.round(x.g)} %</b></button>`).join('')}
+      </div>`;
+  }
+
+  /* ----- repas enregistrés ----- */
+  async function saveSavedMeals(){
+    try{ await window.storage.set('nutripanel:meals', JSON.stringify(state.savedMeals || []), false); }catch(e){ /* ignore */ }
+  }
+  function renderSavedMealsRow(){
+    const meals = state.savedMeals || [];
+    const dk = todayKey();
+    const cur = (state.logs[dk] || []).filter(e => e.mealType === state.mealType);
+    const meal = MEAL_TYPES.find(m => m.id === state.mealType);
+    let html = '';
+    if(meals.length){
+      html += `<div class="quick-title">Mes repas</div><div class="quick-row">${meals.map(m => `
+        <button class="quick-chip px-meal-chip" data-action="add-saved-meal" data-id="${m.id}">
+          <span class="quick-name">${escHtml(m.name)}</span>
+          <span class="quick-qty">${m.items.length} alim. · ${Math.round(m.items.reduce((t, e) => t + e.kcal, 0))} kcal</span>
+          <span class="quick-plus">+</span>
+        </button>`).join('')}</div>`;
+    }
+    if(cur.length || meals.length){
+      html += `<div class="px-meal-actions">
+        ${cur.length ? `<button data-action="open-save-meal">＋ Enregistrer ce ${meal.label.toLowerCase()} comme repas</button>` : ''}
+        ${meals.length ? '<button data-action="open-manage-meals">Gérer</button>' : ''}
+      </div>`;
+    }
+    return html;
+  }
+  function renderSaveMealSheet(){
+    const meal = MEAL_TYPES.find(m => m.id === state.mealType);
+    const cur = (state.logs[todayKey()] || []).filter(e => e.mealType === state.mealType);
+    const manage = state.saveMealOpen === 'manage';
+    return `
+      <div class="portion-panel" data-action="close-save-meal">
+        <div class="portion-sheet" data-action="px-noop">
+          <div class="sheet-header"><h3>${manage ? 'Mes repas enregistrés' : 'Enregistrer ce repas'}</h3><button class="sheet-close-btn" data-action="close-save-meal" aria-label="Fermer">✕</button></div>
+          ${manage ? `
+            ${(state.savedMeals || []).map(m => `
+              <div class="meal-entry"><div class="meal-entry-info"><div class="meal-entry-name">${escHtml(m.name)}</div><div class="meal-entry-meta">${m.items.map(e => escHtml(e.name)).join(', ')}</div></div>
+              <div class="meal-entry-kcal">${Math.round(m.items.reduce((t, e) => t + e.kcal, 0))} kcal</div>
+              <button class="del-btn" data-action="delete-saved-meal" data-id="${m.id}" aria-label="Supprimer">✕</button></div>`).join('') || '<div class="chart-note">Aucun repas enregistré.</div>'}
+          ` : `
+            <div class="field"><label>Nom du repas</label><input type="text" id="meal-name" placeholder="Ex : mon bowl poulet riz" value="Mon ${meal.label.toLowerCase()}"></div>
+            ${cur.map(e => `<div class="meal-entry"><div class="meal-entry-info"><div class="meal-entry-name">${escHtml(e.name)}</div><div class="meal-entry-meta">${e.unitType === 'piece' ? e.qty + ' ' + e.pieceLabel : e.grams + (e.unit || 'g')}</div></div><div class="meal-entry-kcal">${Math.round(e.kcal)} kcal</div></div>`).join('')}
+            <button class="btn" data-action="confirm-save-meal" style="margin-top:12px">Enregistrer (${Math.round(cur.reduce((t, e) => t + e.kcal, 0))} kcal)</button>
+          `}
+        </div>
+      </div>`;
+  }
+
   function renderAvatarHero(){
     const s = gameStats();
     const nx = nextOutfit(s);
@@ -5858,8 +6489,9 @@
           <h1 class="page-title">Mon personnage</h1>
           <span class="px-lvl">NIV ${s.level}</span>
         </div>
-        <div class="px-stage">
-          <div class="px-floor"></div>
+        <div class="px-stage ${a.decor !== 'neutre' ? 'has-decor' : ''}">
+          ${PX.decorSvg(a.decor)}
+          ${a.decor === 'neutre' ? '<div class="px-floor"></div>' : ''}
           ${mySprite(250, IDLE_FRAMES.concat([{ pose:'squat' }, {}]), { dur: 7 })}
         </div>
         <div class="px-name"><b>${prenom}</b> · tenue ${PX.OUTFITS[a.outfit] ? PX.OUTFITS[a.outfit].name : 'Débutant'}</div>
@@ -5872,6 +6504,44 @@
           ${Object.keys(MUSCLE_LABELS).map(k => `
             <div class="px-mrow"><span>${MUSCLE_LABELS[k]}</span><div class="px-cells">${[1,2,3,4].map(n => `<i class="${s.m[k] >= n ? 'on' : ''}"></i>`).join('')}</div></div>`).join('')}
           <div class="chart-note">${s.vol[strongest] > 0 ? `Calculé avec tes séries des 4 dernières semaines. Le groupe le plus travaillé : ${MUSCLE_LABELS[strongest].toLowerCase()}.` : 'Enregistre des séances : chaque groupe musculaire travaillé fait grossir la partie du corps correspondante.'} Si tu arrêtes, il redescend doucement.</div>
+        </div>
+
+        ${renderBossCard()}
+
+        <div class="card">
+          <div class="card-title"><span>Aura de série</span><span class="px-count">${logStreak()} j</span></div>
+          <div class="px-auras">
+            ${AURA_INFO.map(([d, name, c], i) => { const on = logStreak() >= d; return `
+              <div class="px-aura ${on ? 'on' : ''}" style="--rc:${c}">
+                <div class="px-aura-spr">${on ? mySprite(70, [{}], { aura: i + 1 }) : PX.sprite([look(a.outfit)], 70, { silhouette: c + '88' })}</div>
+                <b>${name}</b><small>${d} jours</small>
+              </div>`; }).join('')}
+          </div>
+          <div class="chart-note">L’aura apparaît partout autour de ton personnage tant que ta série tient. Si elle casse, l’aura disparaît jusqu’à la prochaine.</div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span>Accessoires</span><span class="px-count">${ACC_RULES.filter(r => ruleInfo(ACC_RULES, r[0], s).owned).length}/${ACC_RULES.length}</span></div>
+          <div class="px-grid">
+            ${ACC_RULES.map(r => { const x = ruleInfo(ACC_RULES, r[0], s), on = a.acc.includes(r[0]); return `
+              <button class="px-tile ${x.owned ? 'owned' : 'locked'} ${on && x.owned ? 'worn' : ''}" style="--rc:${x.owned ? '#34D399' : '#6B7280'}" data-action="px-acc" data-id="${r[0]}">
+                <div class="px-tile-spr">${x.owned ? PX.sprite([look(a.outfit, { acc: [r[0]] })], 76, { viewBox: [2, 0, 36, 40] }) : PX.sprite([look(a.outfit)], 76, { silhouette: '#6B728099', viewBox: [2, 0, 36, 40] }) + '<span class="px-q" style="--rc:#9AA0AA">?</span>'}</div>
+                <b>${x.owned ? PX.ACCESSORIES[r[0]] : '? ? ?'}</b>
+                <small>${x.owned ? (on ? 'Porté' : 'Appuie pour porter') : x.label}</small>
+                ${!x.owned && x.goal > 1 && x.val > 0 ? `<div class="px-tbar" style="--rc:#9AA0AA"><i style="width:${Math.min(100, x.val / x.goal * 100)}%"></i></div>` : ''}
+              </button>`; }).join('')}
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span>Décors</span><span class="px-count">${DECOR_RULES.filter(r => ruleInfo(DECOR_RULES, r[0], s).owned).length}/${DECOR_RULES.length}</span></div>
+          <div class="px-decors">
+            ${DECOR_RULES.map(r => { const x = ruleInfo(DECOR_RULES, r[0], s); return `
+              <button class="px-decor-tile ${x.owned ? '' : 'locked'} ${a.decor === r[0] ? 'on' : ''}" data-action="px-decor" data-id="${r[0]}">
+                <div class="px-decor-thumb">${r[0] === 'neutre' ? '' : PX.decorSvg(r[0])}${x.owned ? '' : '<span>?</span>'}</div>
+                <b>${x.owned ? PX.DECORS[r[0]] : '? ? ?'}</b><small>${x.owned ? (a.decor === r[0] ? 'Actif' : '') : x.label}</small>
+              </button>`; }).join('')}
+          </div>
         </div>
 
         <div class="card">
@@ -5911,6 +6581,8 @@
             <div><span>Record battu (3 par séance au plus)</span><b>+40</b></div>
             <div><span>Activité ou pesée</span><b>+20 / +10</b></div>
             <div><span>Coffre de la semaine (5 jours suivis et 2 séances)</span><b>+150</b></div>
+            <div><span>Défi de la semaine réussi (bonus si les 3)</span><b>+100 / +150</b></div>
+            <div><span>Boss du mois vaincu</span><b>+300</b></div>
           </div>
         </div>
         ${state.pxSheet ? renderPxSheet() : ''}
@@ -6583,11 +7255,12 @@
       <div class="screen">
         <h1 class="page-title">Sport</h1>
         <div class="cat-tabs">
-          <button class="cat-tab ${sub==='current'?'active':''}" data-action="set-training-subtab" data-tab="current">Séance en cours</button>
+          <button class="cat-tab ${sub==='current'?'active':''}" data-action="set-training-subtab" data-tab="current">Séance</button>
           <button class="cat-tab ${sub==='week'?'active':''}" data-action="set-training-subtab" data-tab="week">Semaine</button>
           <button class="cat-tab ${sub==='activities'?'active':''}" data-action="set-training-subtab" data-tab="activities">Activités</button>
+          <button class="cat-tab ${sub==='progress'?'active':''}" data-action="set-training-subtab" data-tab="progress">Progrès</button>
         </div>
-        ${sub === 'current' ? renderCurrentSession() : sub === 'week' ? renderWeekView() : renderActivities()}
+        ${sub === 'current' ? renderBossCard() + renderCurrentSession() : sub === 'week' ? renderWeekView() : sub === 'progress' ? renderStrength() : renderActivities()}
       </div>
       ${state.openSessionId ? renderSessionDetail() : ''}
       ${state.aiPlanOpen ? renderAiPlanSheet() : ''}
@@ -7506,6 +8179,79 @@
       render();
     }
 
+    else if(action === 'px-acc'){
+      const id = el.dataset.id;
+      if(!ruleInfo(ACC_RULES, id, gameStats()).owned){ showToast('À débloquer : ' + ruleInfo(ACC_RULES, id, gameStats()).label.toLowerCase()); return; }
+      const av = state.profile.avatar = Object.assign(avatarCfg(), state.profile.avatar || {});
+      let acc = (av.acc || []).slice();
+      if(acc.includes(id)) acc = acc.filter(k => k !== id);
+      else { if(id === 'casque' || id === 'casquette') acc = acc.filter(k => k !== 'casque' && k !== 'casquette'); acc.push(id); }
+      av.acc = acc;
+      haptic('light');
+      await saveProfile(state.profile);
+      render();
+    }
+
+    else if(action === 'px-decor'){
+      const id = el.dataset.id;
+      if(!ruleInfo(DECOR_RULES, id, gameStats()).owned){ showToast('À débloquer : ' + ruleInfo(DECOR_RULES, id, gameStats()).label.toLowerCase()); return; }
+      state.profile.avatar = Object.assign(avatarCfg(), state.profile.avatar || {}, { decor: id });
+      haptic('light');
+      await saveProfile(state.profile);
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    else if(action === 'strength-pick'){
+      state.strengthEx = el.dataset.ex;
+      render();
+    }
+
+    else if(action === 'open-save-meal' || action === 'open-manage-meals'){
+      state.saveMealOpen = action === 'open-manage-meals' ? 'manage' : 'save';
+      render();
+    }
+
+    else if(action === 'close-save-meal'){
+      state.saveMealOpen = null;
+      render();
+    }
+
+    else if(action === 'confirm-save-meal'){
+      const name = (document.getElementById('meal-name').value || '').trim() || 'Mon repas';
+      const cur = (state.logs[todayKey()] || []).filter(e => e.mealType === state.mealType);
+      if(!cur.length) return;
+      state.savedMeals = [{ id: 'm' + Date.now(), name, items: cur.map(e => { const c = { ...e }; delete c.id; return c; }) }].concat(state.savedMeals || []);
+      await saveSavedMeals();
+      state.saveMealOpen = null;
+      haptic('success');
+      showToast('Repas « ' + name + ' » enregistré ✓');
+    }
+
+    else if(action === 'delete-saved-meal'){
+      state.savedMeals = (state.savedMeals || []).filter(m => m.id !== el.dataset.id);
+      await saveSavedMeals();
+      render();
+    }
+
+    else if(action === 'add-saved-meal'){
+      const m = (state.savedMeals || []).find(x => x.id === el.dataset.id);
+      if(!m) return;
+      const dk = todayKey();
+      const meal = MEAL_TYPES.find(x => x.id === state.mealType);
+      if(!state.logs[dk]) state.logs[dk] = [];
+      const sum = { kcal:0, protein:0, carbs:0, fat:0 };
+      m.items.forEach(e => {
+        state.logs[dk].push({ ...e, mealType: state.mealType, mealLabel: meal ? meal.label : e.mealLabel, id: 'e' + Date.now() + Math.random().toString(36).slice(2, 7) });
+        ['kcal','protein','carbs','fat'].forEach(k => sum[k] += e[k] || 0);
+      });
+      await saveDayLog(dk);
+      haptic('success');
+      const r = el.getBoundingClientRect();
+      pxAddBurst(sum, r.left + r.width / 2, r.top);
+      showToast(m.name + ' ajouté ✓');
+    }
+
     else if(action === 'px-edit'){
       state.pxEdit = true;
       render();
@@ -8185,6 +8931,7 @@
   });
 
   document.addEventListener('change', (e) => {
+    if(e.target.id === 'strength-ex'){ state.strengthEx = e.target.value; render(); return; }
     if(e.target.id && e.target.id.endsWith('-exercise-select')){
       const prefix = e.target.id.replace('-exercise-select', '');
       const wrap = document.getElementById(prefix+'-exercise-custom-wrap');
