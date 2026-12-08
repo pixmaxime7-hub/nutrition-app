@@ -1952,6 +1952,12 @@
     {id:'boeuf', name:'Bœuf haché 5% cuit', category:'aliment', unit:'g', kcal:137, protein:21, carbs:0, fat:5, fiber:0, vitC:0, iron:2.1, calcium:10, vitD:0, potassium:318, magnesium:20, sodium:66},
     {id:'saumon', name:'Saumon cuit', category:'aliment', unit:'g', kcal:206, protein:22, carbs:0, fat:13, fiber:0, vitC:0, iron:0.5, calcium:9, vitD:11, potassium:384, magnesium:27, sodium:59},
     {id:'thon', name:'Thon en boîte (au naturel)', category:'aliment', unit:'g', kcal:116, protein:26, carbs:0, fat:1, fiber:0, vitC:0, iron:1.3, calcium:11, vitD:1.7, potassium:237, magnesium:30, sodium:247},
+    {id:'nouilles-riz-cuites', name:'Nouilles de riz cuites', category:'aliment', unit:'g', kcal:108, protein:1.8, carbs:24, fat:0.2, fiber:1, vitC:0, iron:0.1, calcium:4, vitD:0, potassium:4, magnesium:3, sodium:19},
+    {id:'nouilles-riz-seches', name:'Nouilles de riz sèches', category:'aliment', unit:'g', kcal:364, protein:6, carbs:80, fat:0.6, fiber:1.6, vitC:0, iron:0.7, calcium:18, vitD:0, potassium:30, magnesium:12, sodium:180},
+    {id:'nouilles-oeufs-cuites', name:'Nouilles aux œufs cuites', category:'aliment', unit:'g', kcal:138, protein:4.5, carbs:25, fat:2.1, fiber:1.2, vitC:0, iron:0.6, calcium:12, vitD:0.1, potassium:38, magnesium:21, sodium:5},
+    {id:'nouilles-udon-cuites', name:'Nouilles udon cuites', category:'aliment', unit:'g', kcal:99, protein:2.6, carbs:21.6, fat:0.4, fiber:0.8, vitC:0, iron:0.2, calcium:6, vitD:0, potassium:9, magnesium:6, sodium:120},
+    {id:'nouilles-soba-cuites', name:'Nouilles soba cuites', category:'aliment', unit:'g', kcal:99, protein:5.1, carbs:21.4, fat:0.1, fiber:1.5, vitC:0, iron:0.5, calcium:4, vitD:0, potassium:35, magnesium:9, sodium:60},
+    {id:'nouilles-instantanees', name:'Nouilles instantanées (ramen), sachet', category:'aliment', unit:'g', unitType:'piece', pieceLabel:'sachet', pieceGrams:85, kcal:440, protein:9, carbs:63, fat:17, fiber:2.5, vitC:0, iron:1.5, calcium:20, vitD:0, potassium:120, magnesium:20, sodium:1700},
     {id:'oeuf', name:'Œuf entier', category:'aliment', unit:'g', unitType:'piece', pieceLabel:'œuf', pieceGrams:50, kcal:155, protein:13, carbs:1.1, fat:11, fiber:0, vitC:0, iron:1.8, calcium:56, vitD:2, potassium:126, magnesium:12, sodium:124},
     {id:'riz', name:'Riz blanc cuit', category:'aliment', unit:'g', kcal:130, protein:2.7, carbs:28, fat:0.3, fiber:0.4, vitC:0, iron:0.2, calcium:10, vitD:0, potassium:35, magnesium:12, sodium:1},
     {id:'pates', name:'Pâtes cuites', category:'aliment', unit:'g', kcal:131, protein:5, carbs:25, fat:1.1, fiber:1.8, vitC:0, iron:0.5, calcium:7, vitD:0, potassium:44, magnesium:18, sodium:1},
@@ -2949,13 +2955,31 @@
   }
 
   // Score d'un aliment pour la recherche (plus petit = meilleur, null = exclu)
+  const STOP_WORDS = new Set(['de','du','des','la','le','les','l','d','a','au','aux','et','en','un','une','avec','sans']);
+  const SYNONYMS = {
+    nouille: ['nouille','nouilles','vermicelle','vermicelles','pates'], nouilles: ['nouille','nouilles','vermicelle','vermicelles','pates'],
+    vermicelle: ['vermicelle','vermicelles','nouille','nouilles'], vermicelles: ['vermicelle','vermicelles','nouille','nouilles'],
+    spaghetti: ['spaghetti','spaghettis','pates'], spaghettis: ['spaghetti','spaghettis','pates'], tagliatelles: ['tagliatelles','pates'],
+    penne: ['penne','pates'], coquillettes: ['coquillettes','pates'], ramen: ['ramen','nouilles','instantanees'],
+    hummus: ['hummus','houmous'], houmous: ['hummus','houmous'], steak: ['steak','boeuf','bifteck'], yogourt: ['yaourt'], yoghourt: ['yaourt'],
+    patate: ['patate','pomme','terre'], frites: ['frites','frite'], coca: ['coca','cola'], soda: ['soda','cola','limonade'],
+  };
+  function queryWords(q){
+    const ws = normTxt(q.trim()).split(/[^a-z0-9]+/).filter(Boolean);
+    const kept = ws.filter(w => !STOP_WORDS.has(w));
+    return kept.length ? kept : ws;
+  }
+
   function searchScore(food, words){
     if(food._n == null){ food._n = normTxt(food.name); food._w = food._n.split(/[^a-z0-9]+/).filter(Boolean); }
     const n = food._n;
     const nWords = food._w;
     let total = 0;
-    for(const w of words){
-      if(n.includes(w)){ total += nWords.some(x => x.startsWith(w)) ? 0 : 0.3; continue; }
+    for(const w0 of words){
+      const alts = SYNONYMS[w0] || [w0];
+      const hit = alts.find(w => n.includes(w));
+      if(hit){ total += (nWords.some(x => x.startsWith(hit)) ? 0 : 0.3) + (hit === w0 ? 0 : 0.2); continue; }
+      const w = w0;
       const allowed = w.length <= 3 ? 0 : w.length <= 6 ? 1 : 2;
       if(!allowed) return null;
       let best = Infinity;
@@ -2973,7 +2997,7 @@
   }
 
   function foodListHtml(){
-    const words = normTxt(state.searchQuery.trim()).split(/[^a-z0-9]+/).filter(Boolean);
+    const words = queryWords(state.searchQuery);
     let filtered = FOODS.concat(Object.values(state.customFoods));
     let more = 0;
     if(words.length && state.ciqual) filtered = filtered.concat(Object.values(state.ciqual));
