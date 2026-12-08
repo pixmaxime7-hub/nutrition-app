@@ -1849,6 +1849,46 @@
   .px-fr-stats b{ display:block; font-size: 18px; font-weight: 800; }
   .px-fr-stats span{ font-size: 10.5px; color: var(--ink-faint); }
   .px-danger{ color: var(--danger) !important; margin-top: 6px; }
+
+  .badge-item{ font: inherit; color: var(--ink); }
+  .badge-item.on{ opacity: 1; border-color: color-mix(in srgb, var(--b) 45%, transparent); background: radial-gradient(90% 60% at 50% 0%, color-mix(in srgb, var(--a) 14%, transparent), var(--surface-soft) 70%); }
+  .bdg-medal{ position:relative; width: 48px; height: 48px; border-radius: 50%; display:flex; align-items:center; justify-content:center; margin-bottom: 6px; background: radial-gradient(circle at 32% 28%, var(--a), var(--b) 70%); color: var(--ink); box-shadow: inset 0 -3px 0 rgba(0,0,0,0.25), inset 0 2px 0 rgba(255,255,255,0.5), 0 0 0 3px color-mix(in srgb, var(--b) 35%, transparent); overflow: visible; }
+  .bdg-medal .ico{ width: 22px; height: 22px; position:relative; z-index:1; }
+  .bdg-medal.off{ background: rgba(255,255,255,0.06); color: var(--ink-faint); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08); }
+  .bdg-medal.t4, .bdg-medal.t5, .bdg-medal.t6, .bdg-medal.t7, .bdg-medal.t8{ box-shadow: inset 0 -3px 0 rgba(0,0,0,0.25), inset 0 2px 0 rgba(255,255,255,0.6), 0 0 0 3px color-mix(in srgb, var(--b) 45%, transparent), 0 0 18px color-mix(in srgb, var(--b) 55%, transparent); }
+  .bdg-medal.t6::after, .bdg-medal.t7::after, .bdg-medal.t8::after{ content:''; position:absolute; inset:0; border-radius:50%; background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,0.7) 45%, transparent 60%); background-size: 250% 100%; animation: bdgShine 2.6s ease-in-out infinite; }
+  .bdg-medal.t8{ background: conic-gradient(from 0deg, #F5D0FE, #7C3AED, #22D3EE, #F5C342, #F472B6, #F5D0FE); animation: bdgSpin 6s linear infinite; }
+  .bdg-medal.t8 .ico{ animation: bdgSpin 6s linear infinite reverse; }
+  @keyframes bdgShine{ 0%{ background-position: 150% 0; } 60%,100%{ background-position: -100% 0; } }
+  @keyframes bdgSpin{ to{ transform: rotate(360deg); } }
+  .bdg-stars{ position:absolute; bottom: -6px; left: 50%; transform: translateX(-50%); display:flex; gap: 1px; z-index:2; }
+  .bdg-stars span{ width: 4px; height: 4px; background: var(--a); box-shadow: 0 0 0 1px rgba(0,0,0,0.6); transform: rotate(45deg); }
+  .bdg-medal.big{ width: 96px; height: 96px; }
+  .bdg-medal.big .ico{ width: 44px; height: 44px; }
+  .bdg-medal.big .bdg-stars{ bottom: -8px; gap: 3px; }
+  .bdg-medal.big .bdg-stars span{ width: 7px; height: 7px; }
+  .bdg-mat{ font-size: 10px !important; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--b, var(--ink-faint)) !important; }
+  .badge-item.on .bdg-mat{ color: color-mix(in srgb, var(--a) 70%, var(--b)) !important; }
+  .bdg-bar{ width: 80%; height: 4px; background: rgba(255,255,255,0.08); margin: 3px 0 1px; }
+  .bdg-bar i{ display:block; height:100%; background: var(--n); }
+  .bdg-legend{ display:flex; align-items:center; gap: 3px; margin: -2px 0 12px; }
+  .bdg-legend i{ width: 14px; height: 14px; border-radius: 50%; }
+  .bdg-legend span{ font-size: 11px; color: var(--ink-faint); margin-left: 6px; }
+  .bdg-toast{ border-color: color-mix(in srgb, var(--b) 60%, transparent) !important; }
+  .bdg-toast .bdg-medal{ margin:0; }
+  .bdg-toast span{ color: var(--a) !important; }
+  .bdg-toast small{ display:block; font-size: 11.5px; color: var(--ink-dim); margin-top: 1px; }
+  .bdg-sheet{ text-align:center; }
+  .bdg-sheet-top{ display:flex; justify-content:center; padding: 10px 0 8px; }
+  .bdg-steps{ text-align:left; margin-bottom: 14px; }
+  .bdg-step{ display:grid; grid-template-columns: 20px 82px 1fr 44px; align-items:center; gap: 10px; padding: 8px 4px; border-bottom: 1px solid var(--line); font-size: 13px; color: var(--ink-faint); }
+  .bdg-step i{ width: 18px; height: 18px; border-radius: 50%; opacity: .35; }
+  .bdg-step.done{ color: var(--ink); }
+  .bdg-step.done i{ opacity: 1; }
+  .bdg-step.cur{ color: var(--ink); background: rgba(255,255,255,0.04); }
+  .bdg-step.cur i{ opacity: .8; }
+  .bdg-step b{ font-weight: 600; }
+  .bdg-step em{ font-style:normal; text-align:right; font-weight: 700; color: var(--brand); }
 </style>
 </head>
 <body>
@@ -6114,6 +6154,7 @@
       squatRecord: recs.some(r => /squat/i.test(r.ex)) ? 1 : 0,
       recWeekMax: Math.max(0, ...Object.values(recWeek)), bestWeekSess: Math.max(0, ...Object.values(sessWeek)),
       weekDays: daysWeek[curWeek] || 0, weekSess: sessWeek[curWeek] || 0,
+      onTarget, totalTonnes: Math.floor(Object.values(monthVol).reduce((a, b) => a + b, 0) / 1000),
       challenges, challengeWeeks, challengesDone, boss, bossWins, weekXp: weekXp + (chests && (daysWeek[curWeek] || 0) >= 5 && (sessWeek[curWeek] || 0) >= 2 ? 150 : 0),
       decDays: seasonMax([12], monthDays), summerDays: seasonMax([7, 8], monthDays), octSess: seasonMax([10], monthSess),
     };
@@ -7029,80 +7070,115 @@
     return Object.values(state.sessions).some(s => s.date === dk && s.status === 'terminee' && (s.exercises || []).length);
   }
 
+  // Badges évolutifs : chaque palier atteint change la matière et l'objectif suivant est plus dur
+  const BADGE_TIERS = [
+    { name:'Bronze',    a:'#F0B27A', b:'#A0522D', ink:'#2A1200' },
+    { name:'Argent',    a:'#F1F5F9', b:'#94A3B8', ink:'#1E293B' },
+    { name:'Or',        a:'#FFE08A', b:'#D99A16', ink:'#2A1A00' },
+    { name:'Platine',   a:'#E0FFFB', b:'#5EC4BC', ink:'#063B37' },
+    { name:'Émeraude',  a:'#A7F3D0', b:'#059669', ink:'#022C22' },
+    { name:'Diamant',   a:'#E0F2FE', b:'#38BDF8', ink:'#0C2A4A' },
+    { name:'Rubis',     a:'#FECDD3', b:'#E11D48', ink:'#3B0410' },
+    { name:'Légende',   a:'#F5D0FE', b:'#7C3AED', ink:'#FFFFFF' },
+  ];
+  const BADGE_DEFS = [
+    { id:'streak',  icon:'flame',    name:'Série',            unit:'jours d’affilée',       stat:'bestStreak',     goals:[3, 7, 14, 30, 60, 100, 200, 365] },
+    { id:'sess',    icon:'dumbbell', name:'Assidu',           unit:'séances terminées',     stat:'sessions',       goals:[1, 10, 25, 50, 100, 200, 350, 500] },
+    { id:'kcal',    icon:'target',   name:'Dans le mille',    unit:'jours dans tes calories', stat:'onTarget',     goals:[3, 10, 25, 50, 100, 200, 300, 365] },
+    { id:'prot',    icon:'sparkle',  name:'Protéiné',         unit:'jours de protéines d’affilée', stat:'protBest', goals:[3, 7, 14, 30, 60, 100, 150, 200] },
+    { id:'pr',      icon:'trophy',   name:'Recordman',        unit:'records battus',        stat:'records',        goals:[1, 5, 10, 25, 50, 100, 175, 250] },
+    { id:'tonnes',  icon:'medal',    name:'Déménageur',       unit:'tonnes soulevées',      stat:'totalTonnes',    goals:[5, 25, 75, 150, 300, 600, 1000, 2000] },
+    { id:'food',    icon:'leaf',     name:'Carnet de bord',   unit:'aliments notés',        stat:'entries',        goals:[25, 100, 250, 500, 1000, 2000, 3500, 5000] },
+    { id:'chal',    icon:'check',    name:'Relève le défi',   unit:'défis de la semaine',   stat:'challengesDone', goals:[1, 5, 15, 30, 60, 100, 150, 200] },
+    { id:'boss',    icon:'star',     name:'Chasseur de boss', unit:'boss vaincus',          stat:'bossWins',       goals:[1, 2, 3, 6, 9, 12, 18, 24] },
+    { id:'cardio',  icon:'run',      name:'Cardio',           unit:'activités cardio',      stat:'cardio',         goals:[1, 5, 15, 30, 60, 100, 150, 250] },
+    { id:'weigh',   icon:'scale',    name:'Suivi du poids',   unit:'pesées',                stat:'weighs',         goals:[3, 10, 25, 50, 100, 150, 250, 365] },
+    { id:'scan',    icon:'scan',     name:'Scanner',          unit:'produits scannés',      stat:'scanned',        goals:[1, 5, 15, 30, 50, 80, 120, 200] },
+  ];
+
   function computeBadges(){
-    const t = state.profile.targets;
-    const done = Object.values(state.sessions).filter(s => s.status === 'terminee' && (s.exercises || []).length).length;
-    const streak = logStreak();
-    // meilleure série de jours d'affilée avec protéines atteintes
-    let protRun = 0, protBest = 0;
-    const days = Object.keys(state.logs).sort();
-    let prev = null;
-    days.forEach(dk => {
-      const ok = dayTotals(dk).protein >= t.protein - toleranceFor('protein', t.protein);
-      const consecutive = prev && (new Date(dk + 'T00:00:00') - new Date(prev + 'T00:00:00')) === 86400000;
-      protRun = ok ? (consecutive ? protRun + 1 : 1) : 0;
-      protBest = Math.max(protBest, protRun);
-      prev = dk;
+    const s = Object.assign({}, gameStats(), { scanned: Object.values(state.customFoods).filter(f => f.barcode).length });
+    return BADGE_DEFS.map(d => {
+      const val = s[d.stat] || 0;
+      const tier = d.goals.filter(g => val >= g).length;          // 0 = pas encore de matière
+      const next = d.goals[tier];
+      const prevGoal = tier ? d.goals[tier - 1] : 0;
+      return { ...d, val, tier, next, maxed: tier === d.goals.length, unlocked: tier > 0,
+        pct: next ? Math.min(100, (val - prevGoal) / (next - prevGoal) * 100) : 100,
+        mat: tier ? BADGE_TIERS[tier - 1] : null, nextMat: BADGE_TIERS[Math.min(tier, BADGE_TIERS.length - 1)] };
     });
-    let records = 0;
-    const firstSeen = {};
-    Object.values(state.sessions).sort((a,b) => a.date < b.date ? -1 : 1).forEach(s => (s.exercises || []).forEach(e => {
-      const v = e1rm(e.weight, e.reps);
-      if(!v) return;
-      if(firstSeen[e.exercise] != null && v > firstSeen[e.exercise]) records++;
-      firstSeen[e.exercise] = Math.max(firstSeen[e.exercise] || 0, v);
-    }));
-    const scanned = Object.values(state.customFoods).filter(f => f.barcode).length;
-    const weighs = Object.keys(state.weights).length;
-    return [
-      { id:'streak3',  icon:'flame',    name:'Lancé',          desc:'3 jours de suivi d’affilée',       val: streak, goal: 3 },
-      { id:'streak7',  icon:'flame',    name:'Régulier',       desc:'7 jours de suivi d’affilée',       val: streak, goal: 7 },
-      { id:'streak30', icon:'flame',    name:'Inarrêtable',    desc:'30 jours de suivi d’affilée',      val: streak, goal: 30 },
-      { id:'sess1',    icon:'dumbbell', name:'Première séance',desc:'Terminer une séance',              val: done, goal: 1 },
-      { id:'sess10',   icon:'dumbbell', name:'Assidu',         desc:'10 séances terminées',             val: done, goal: 10 },
-      { id:'sess50',   icon:'dumbbell', name:'Machine',        desc:'50 séances terminées',             val: done, goal: 50 },
-      { id:'sess100',  icon:'medal',    name:'Centurion',      desc:'100 séances terminées',            val: done, goal: 100 },
-      { id:'prot7',    icon:'target',   name:'Protéiné',       desc:'Protéines atteintes 7 jours d’affilée', val: protBest, goal: 7 },
-      { id:'pr1',      icon:'trophy',   name:'Record battu',   desc:'Battre un record sur un exercice', val: records, goal: 1 },
-      { id:'pr10',     icon:'trophy',   name:'Collectionneur', desc:'10 records battus',                val: records, goal: 10 },
-      { id:'scan1',    icon:'scan',     name:'Scanner',        desc:'Scanner un premier produit',       val: scanned, goal: 1 },
-      { id:'weigh5',   icon:'scale',    name:'Suivi du poids', desc:'5 pesées enregistrées',            val: weighs, goal: 5 },
-    ].map(b => ({ ...b, unlocked: b.val >= b.goal }));
   }
 
-  // Signale un badge tout juste débloqué
+  function badgeMedal(b, big){
+    const m = b.mat;
+    return `<div class="bdg-medal ${big ? 'big' : ''} ${m ? 't' + b.tier : 'off'}" style="${m ? `--a:${m.a}; --b:${m.b}; --ink:${m.ink}` : ''}">${ico(b.icon)}${m ? `<i class="bdg-stars">${'<span></span>'.repeat(Math.min(b.tier, 8))}</i>` : ''}</div>`;
+  }
+
+  // Signale un badge qui passe à la matière supérieure
   function checkNewBadges(){
-    let seen = [];
-    try{ seen = JSON.parse(localStorage.getItem('np_badges') || '[]'); }catch(e){}
-    const first = !localStorage.getItem('np_badges');
-    const unlocked = computeBadges().filter(b => b.unlocked);
-    const fresh = unlocked.filter(b => !seen.includes(b.id));
-    try{ localStorage.setItem('np_badges', JSON.stringify(unlocked.map(b => b.id))); }catch(e){}
-    if(first || !fresh.length) return;
-    const b = fresh[fresh.length - 1];
+    let seen = null;
+    try{ seen = JSON.parse(localStorage.getItem('np_badges2') || 'null'); }catch(e){}
+    const badges = computeBadges();
+    const now = {};
+    badges.forEach(b => now[b.id] = b.tier);
+    try{ localStorage.setItem('np_badges2', JSON.stringify(now)); }catch(e){}
+    if(!seen) return;
+    const up = badges.filter(b => b.tier > (seen[b.id] || 0));
+    if(!up.length) return;
+    const b = up[up.length - 1];
     setTimeout(() => {
       const host = document.createElement('div');
-      host.className = 'badge-toast';
-      host.innerHTML = `<div class="badge-toast-ico">${ico(b.icon)}</div><div><span>Badge débloqué</span><b>${b.name}</b></div>`;
+      host.className = 'badge-toast bdg-toast';
+      host.style.setProperty('--a', b.mat.a); host.style.setProperty('--b', b.mat.b);
+      host.innerHTML = `${badgeMedal(b)}<div><span>Badge ${b.tier === 1 ? 'débloqué' : 'amélioré'} · ${b.mat.name}</span><b>${b.name}</b><small>${b.maxed ? 'Niveau maximum atteint !' : 'Prochain palier : ' + b.next + ' ' + b.unit}</small></div>`;
       document.body.appendChild(host);
       haptic('success');
-      setTimeout(() => host.remove(), 3600);
+      if(b.tier >= 3) confetti();
+      setTimeout(() => host.remove(), 4200);
     }, 600);
   }
 
   function renderBadgesCard(){
     const badges = computeBadges();
-    const n = badges.filter(b => b.unlocked).length;
+    const total = badges.reduce((t, b) => t + b.tier, 0), max = badges.length * BADGE_TIERS.length;
     return `
       <div class="card">
-        <div class="card-title"><span>Badges</span><span class="badge-count">${n}/${badges.length}</span></div>
+        <div class="card-title"><span>Badges</span><span class="badge-count">${total}/${max} paliers</span></div>
+        <div class="bdg-legend">${BADGE_TIERS.map(t => `<i style="background:linear-gradient(135deg, ${t.a}, ${t.b})" title="${t.name}"></i>`).join('')}<span>Bronze → Légende</span></div>
         <div class="badge-grid">
           ${badges.map(b => `
-            <div class="badge-item ${b.unlocked ? 'on' : ''}">
-              <div class="badge-ico">${ico(b.icon)}</div>
+            <button class="badge-item ${b.unlocked ? 'on' : ''}" data-action="badge-open" data-id="${b.id}" style="${b.mat ? `--a:${b.mat.a}; --b:${b.mat.b}` : ''}">
+              ${badgeMedal(b)}
               <b>${b.name}</b>
-              <span>${b.unlocked ? b.desc : `${Math.min(b.val, b.goal)}/${b.goal}`}</span>
-            </div>`).join('')}
+              <span class="bdg-mat">${b.mat ? b.mat.name : 'À débloquer'}</span>
+              ${b.maxed ? '<span>Niveau max</span>' : `
+                <div class="bdg-bar" style="--n:${b.nextMat.b}"><i style="width:${b.pct}%"></i></div>
+                <span>${b.val}/${b.next}</span>`}
+            </button>`).join('')}
+        </div>
+      </div>
+      ${state.badgeSheet ? renderBadgeSheet() : ''}`;
+  }
+
+  function renderBadgeSheet(){
+    const b = computeBadges().find(x => x.id === state.badgeSheet);
+    if(!b) return '';
+    return `
+      <div class="portion-panel" data-action="badge-close">
+        <div class="portion-sheet bdg-sheet" data-action="px-noop">
+          <div class="bdg-sheet-top">${badgeMedal(b, true)}</div>
+          <div class="px-sheet-name">${b.name}</div>
+          <div class="px-sheet-sub">${b.val} ${b.unit}${b.mat ? ' · matière actuelle : <b>' + b.mat.name + '</b>' : ''}</div>
+          <div class="bdg-steps">
+            ${b.goals.map((g, i) => { const t = BADGE_TIERS[i], done = b.val >= g, cur = i === b.tier; return `
+              <div class="bdg-step ${done ? 'done' : ''} ${cur ? 'cur' : ''}">
+                <i style="background:linear-gradient(135deg, ${t.a}, ${t.b})"></i>
+                <span>${t.name}</span>
+                <b>${g} ${b.unit}</b>
+                <em>${done ? '✓' : cur ? Math.round(b.pct) + ' %' : ''}</em>
+              </div>`; }).join('')}
+          </div>
+          <button class="btn secondary" data-action="badge-close">Fermer</button>
         </div>
       </div>`;
   }
@@ -8470,6 +8546,17 @@
     else if(action === 'friend-remove'){
       await Friends.remove(el.dataset.id);
       showToast('Ami retiré');
+    }
+
+    else if(action === 'badge-open'){
+      state.badgeSheet = el.dataset.id;
+      haptic('light');
+      render();
+    }
+
+    else if(action === 'badge-close'){
+      state.badgeSheet = null;
+      render();
     }
 
     else if(action === 'px-acc'){
