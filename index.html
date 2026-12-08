@@ -1709,6 +1709,31 @@
   .px-perch{ position:absolute; right: 62px; top: -37px; pointer-events:none; z-index: 2; }
   .rest-pill .px-sprite{ margin: -6px -4px -12px -8px; }
   @media (prefers-reduced-motion: reduce){ .px-rays, .px-chest.ok .px-chest-ico{ animation:none; } }
+  .px-colors{ text-align:left; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 12px 4px; margin-bottom: 14px; }
+  .px-colors-head{ display:flex; justify-content:space-between; align-items:center; font-size: 11.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 8px; }
+  .px-colors-head button{ font-size: 11.5px; text-transform:none; letter-spacing:0; color: var(--brand); background:none; border:none; font-weight:600; padding:0; }
+  .px-colrow{ margin-bottom: 10px; }
+  .px-colrow small{ display:block; font-size: 12px; color: var(--ink-dim); margin-bottom: 6px; }
+  .px-swatches.mini{ flex-wrap: nowrap; overflow-x:auto; padding: 2px 2px 4px; scrollbar-width:none; }
+  .px-swatches.mini::-webkit-scrollbar{ display:none; }
+  .px-swatches.mini button{ width: 30px; height: 30px; border-radius: 8px; flex-shrink:0; }
+  .px-sheet{ max-height: 90vh; overflow-y: auto; }
+  .px-hairs{ grid-template-columns: repeat(4, 1fr) !important; }
+  .px-toggle-row{ width:100%; display:flex; align-items:center; gap: 12px; text-align:left; background: var(--surface-soft); border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin: 6px 0 8px; color: var(--ink); font: inherit; }
+  .px-toggle-row span{ flex:1; }
+  .px-toggle-row b{ display:block; font-size: 14px; }
+  .px-toggle-row small{ display:block; font-size: 12px; color: var(--ink-dim); margin-top: 2px; }
+  .px-toggle-row i{ width: 44px; height: 26px; border-radius: 99px; background: var(--line-strong); position:relative; flex-shrink:0; transition: background .2s; }
+  .px-toggle-row i::after{ content:''; position:absolute; top:3px; left:3px; width:20px; height:20px; border-radius:50%; background:#fff; transition: transform .2s; }
+  .px-toggle-row i.on{ background: var(--brand); }
+  .px-toggle-row i.on::after{ transform: translateX(18px); }
+  .px-edit-note{ font-size: 12px; color: var(--ink-faint); margin-top: 14px; text-align:left; line-height:1.4; }
+  .px-wander{ position: fixed; z-index: 44; left: 0; bottom: calc(78px + env(safe-area-inset-bottom)); transform: translateX(var(--x0)); pointer-events:none; }
+  .px-wander.walk-in{ transform: translateX(var(--x1)); transition: transform 2.2s linear; }
+  .px-wander.walk-out{ transform: translateX(var(--x2)); transition: transform 2.4s linear; }
+  .px-bubble{ position:absolute; bottom: 70px; left: 50%; transform: translateX(-30%); white-space:nowrap; background: #F7F7F8; color: #0B0B0D; font-size: 12px; font-weight: 700; padding: 7px 10px; border-radius: 10px; box-shadow: 0 8px 20px rgba(0,0,0,0.5); animation: pxBubble .35s cubic-bezier(.2,.9,.3,1.4); }
+  .px-bubble::after{ content:''; position:absolute; left: 22%; bottom: -5px; width: 10px; height: 10px; background:#F7F7F8; transform: rotate(45deg); }
+  @keyframes pxBubble{ from{ opacity:0; transform: translate(-30%, 8px) scale(.8); } }
 </style>
 </head>
 <body>
@@ -2657,6 +2682,7 @@
       await maybeAutoGenerateWeekPlan();
       await maybeShowWeeklyRecap();
       setTimeout(gameCheck, 4000);
+      startWander();
     }
     render();
   }
@@ -2984,8 +3010,6 @@
           ${logStreak() > 0 ? `<div class="streak">${ico('flame')}<b>${logStreak()}</b><span>jour${logStreak() > 1 ? 's' : ''}</span></div>` : ''}
         </div>
 
-        ${renderAvatarHero()}
-
         <div class="card">
           <div class="card-title">Conseil du jour</div>
           <div class="advice-headline">${advice.icon} ${advice.headline}</div>
@@ -3073,6 +3097,8 @@
             </div>
           `).join('')}
         </div>
+
+        ${renderAvatarHero()}
       </div>
       ${state.portionFood ? renderPortionSheet() : ''}
     `;
@@ -5028,7 +5054,10 @@
       return '#' + v.map(n => n.toString(16).padStart(2, '0')).join('');
     };
     const SKINS = { s1:'#F6D2B8', s2:'#E8B48C', s3:'#C88A5C', s4:'#94603C', s5:'#5E3A24' };
-    const HAIRS = { court:'Court', boucles:'Bouclés', long:'Longs', chignon:'Chignon', rase:'Rasé' };
+    const HAIRS = { court:'Court', meche:'Mèche', frange:'Frange', boucles:'Bouclés', afro:'Afro', long:'Longs', queue:'Queue', tresses:'Tresses', chignon:'Chignon', crete:'Crête', rase:'Rasé', chauve:'Chauve' };
+    const BEARDS = { none:'Aucune', courte:'Courte', complete:'Complète', bouc:'Bouc', moustache:'Moustache' };
+    const EYE_COLORS = ['#1B1B22', '#5A3A22', '#8B6B3E', '#2F7DE1', '#16A34A', '#6B7280'];
+    const CLOTH_COLORS = ['#F4F4F6', '#1E1E26', '#6B7280', '#E2474B', '#FF6B4A', '#F5C342', '#C6F432', '#34D399', '#22D3EE', '#2563EB', '#7C6CF2', '#EC4899', '#7C4A21'];
     const HAIR_COLORS = ['#2B1B12', '#5A3A22', '#A0622D', '#E0B357', '#1A1A1F', '#B9BCC4', '#C0392B'];
     const RARITY = {
       'Commun':     { c:'#9AA0AA', rank:0 },
@@ -5076,7 +5105,7 @@
 
     function build(opt){
       const skin = opt.skin || 's2', hair = opt.hair || 'court', hairC = opt.hairC || '#2B1B12';
-      const o = OUTFITS[opt.outfit] || OUTFITS.base;
+      const o = Object.assign({}, OUTFITS[opt.outfit] || OUTFITS.base, opt.colors || {});
       const m = Object.assign({ pecs:0, epaules:0, bras:0, abdos:0, jambes:0 }, opt.m || {});
       const pose = opt.pose || 'stand', arms = opt.arms || 'down', eyes = opt.eyes || 'open';
       const S = SKINS[skin] || skin, Sd = shade(S, .8), Sl = shade(S, 1.08);
@@ -5276,7 +5305,9 @@
       if(eyes === 'closed'){
         g.rect(cx - 4, hy + 7, cx - 2, hy + 7, '#1B1B22'); g.rect(cx + 1, hy + 7, cx + 3, hy + 7, '#1B1B22');
       } else {
-        g.rect(cx - 4, hy + 6, cx - 3, hy + 7, '#1B1B22'); g.rect(cx + 2, hy + 6, cx + 3, hy + 7, '#1B1B22');
+        const ec = opt.eyeC || '#1B1B22';
+        g.rect(cx - 4, hy + 6, cx - 3, hy + 7, ec); g.rect(cx + 2, hy + 6, cx + 3, hy + 7, ec);
+        g.set(cx - 3, hy + 7, '#1B1B22'); g.set(cx + 3, hy + 7, '#1B1B22');
         g.set(cx - 4, hy + 6, '#FFFFFF'); g.set(cx + 2, hy + 6, '#FFFFFF');
       }
       g.rect(cx - 5, hy + 4, cx - 2, hy + 4, shade(hairC, .9)); g.rect(cx + 1, hy + 4, cx + 4, hy + 4, shade(hairC, .9));
@@ -5299,6 +5330,49 @@
         g.rect(cx - 7, hy + 1, cx - 6, hy + 4, hc);
       } else if(hair === 'rase'){
         g.rect(cx - 6, hy - 1, cx + 5, hy, shade(hc, 1.0)); g.rect(cx - 5, hy + 1, cx + 4, hy + 1, shade(hc, .9));
+      } else if(hair === 'meche'){
+        g.rect(cx - 7, hy - 2, cx + 5, hy + 1, hc); g.rect(cx - 7, hy + 1, cx - 6, hy + 5, hc); g.rect(cx + 5, hy + 1, cx + 6, hy + 4, hc);
+        g.rect(cx - 6, hy + 2, cx - 1, hy + 2, hc); g.rect(cx - 6, hy + 3, cx - 3, hy + 3, hc);
+        g.rect(cx - 5, hy - 1, cx + 3, hy - 1, hcd); g.rect(cx - 4, hy - 3, cx + 2, hy - 3, hc);
+      } else if(hair === 'frange'){
+        g.rect(cx - 6, hy - 2, cx + 5, hy + 3, hc); g.rect(cx - 7, hy, cx - 6, hy + 7, hc); g.rect(cx + 5, hy, cx + 6, hy + 7, hc);
+        for(let x = cx - 5; x <= cx + 4; x += 2) g.set(x, hy + 4, hc);
+        g.rect(cx - 4, hy + 1, cx + 3, hy + 1, hcd);
+      } else if(hair === 'afro'){
+        for(let y = hy - 6; y <= hy + 6; y++) for(let x = cx - 10; x <= cx + 9; x++){
+          const d = Math.pow((x + .5 - cx) / 10, 2) + Math.pow((y - hy + .5) / 7, 2);
+          const face = x >= cx - 6 && x <= cx + 5 && y >= hy + 3;
+          if(d <= 1 && !face) g.set(x, y, ((x + y) % 4 === 0) ? hcd : hc);
+        }
+      } else if(hair === 'queue'){
+        g.rect(cx - 6, hy - 1, cx + 5, hy + 2, hc); g.rect(cx - 7, hy + 1, cx - 6, hy + 5, hc); g.rect(cx + 5, hy + 1, cx + 6, hy + 4, hc);
+        g.rect(cx - 3, hy - 2, cx + 3, hy - 2, hc);
+        g.rect(cx + 7, hy + 2, cx + 8, hy + 3, '#E2474B'); g.rect(cx + 7, hy + 4, cx + 9, hy + 12, hc); g.rect(cx + 8, hy + 13, cx + 9, hy + 14, hcd);
+      } else if(hair === 'tresses'){
+        g.rect(cx - 6, hy - 1, cx + 5, hy + 2, hc); g.rect(cx - 3, hy - 2, cx + 3, hy - 2, hc); g.set(cx - 1, hy, hcd); g.set(cx - 1, hy + 1, hcd);
+        for(let y = hy + 1; y <= hy + 17; y++){ const c = (y % 2) ? hc : hcd; g.rect(cx - 8, y, cx - 7, y, c); g.rect(cx + 6, y, cx + 7, y, c); }
+      } else if(hair === 'crete'){
+        g.rect(cx - 6, hy, cx + 5, hy + 1, shade(hc, .55)); g.rect(cx - 2, hy - 5, cx + 1, hy + 1, hc); g.rect(cx - 1, hy - 6, cx, hy - 6, hc); g.rect(cx - 1, hy - 4, cx, hy - 1, hcd);
+      } else if(hair === 'chauve'){
+        g.set(cx - 3, hy + 1, Sl); g.set(cx - 2, hy + 1, Sl); g.set(cx - 4, hy + 2, Sl);
+      }
+      // barbe choisie (les tenues à barbe gardent la leur)
+      const bd = o.beard ? 'none' : (opt.beard || 'none');
+      if(bd !== 'none'){
+        const bc = hairC, mix = shade(hairC, 1.0);
+        if(bd === 'courte'){
+          for(let y = hy + 8; y <= hy + 11; y++) for(let x = cx - 6; x <= cx + 5; x++){
+            const jaw = y >= hy + 10 || x <= cx - 5 || x >= cx + 4;
+            if(jaw && (x + y) % 2 === 0) g.set(x, y, mix);
+          }
+        } else if(bd === 'complete'){
+          g.rect(cx - 6, hy + 8, cx + 5, hy + 12, bc); g.rect(cx - 4, hy + 13, cx + 3, hy + 13, bc);
+          g.rect(cx - 2, hy + 9, cx + 1, hy + 9, '#6B2F2F'); g.rect(cx - 4, hy + 8, cx - 3, hy + 8, S); g.rect(cx + 2, hy + 8, cx + 3, hy + 8, S);
+        } else if(bd === 'bouc'){
+          g.rect(cx - 3, hy + 8, cx + 2, hy + 8, bc); g.rect(cx - 2, hy + 10, cx + 1, hy + 12, bc);
+        } else if(bd === 'moustache'){
+          g.rect(cx - 3, hy + 8, cx + 2, hy + 8, bc); g.set(cx - 3, hy + 9, bc); g.set(cx + 2, hy + 9, bc);
+        }
       }
       // accessoires
       if(o.band){ g.rect(cx - 6, hy + 2, cx + 5, hy + 3, o.band); g.rect(cx + 6, hy + 3, cx + 8, hy + 4, o.band); }
@@ -5379,6 +5453,14 @@
           if(g.get(x, y) == null) g.set(x, y, c);
         }
       }
+      // marche : une jambe levée de 2 pixels
+      if(opt.step){
+        const xs = opt.step < 0 ? [0, cx - 1] : [cx, W - 1];
+        for(let y = 37; y < H; y++) for(let x = xs[0]; x <= xs[1]; x++){
+          if(y - 2 >= 37) g.g[y - 2][x] = g.g[y][x];
+          if(y >= H - 2) g.g[y][x] = null;
+        }
+      }
       // contour arcade
       const filled = g.g.map(r => r.map(c => c != null));
       for(let y = 0; y < H; y++) for(let x = 0; x < W; x++){
@@ -5417,7 +5499,7 @@
     // Cache : un sprite n'est calculé qu'une fois pour une combinaison donnée
     const cache = new Map();
     function frame(opt, sil){
-      const key = JSON.stringify([opt.skin, opt.hair, opt.hairC, opt.outfit, opt.m, opt.pose, opt.arms, opt.eyes, sil || '']);
+      const key = JSON.stringify([opt.skin, opt.hair, opt.hairC, opt.outfit, opt.m, opt.pose, opt.arms, opt.eyes, opt.eyeC, opt.beard, opt.colors, opt.step, sil || '']);
       if(cache.has(key)) return cache.get(key);
       let g = build(opt);
       if(sil) g = silhouette(g, sil);
@@ -5438,7 +5520,7 @@
       return `<svg class="px-sprite ${opts.cls || ''}" width="${w}" height="${h}" viewBox="${vb.join(' ')}" shape-rendering="crispEdges" aria-hidden="true">${gs}</svg>`;
     }
 
-    return { W, H, SKINS, HAIRS, HAIR_COLORS, OUTFITS, RARITY, build, sprite, shade };
+    return { W, H, SKINS, HAIRS, BEARDS, EYE_COLORS, CLOTH_COLORS, HAIR_COLORS, OUTFITS, RARITY, build, sprite, shade };
   })();
 
   /* ---------------------------------------------------------------------
@@ -5493,7 +5575,13 @@
 
   function avatarCfg(){
     const a = (state.profile && state.profile.avatar) || {};
-    return { skin: a.skin || 's2', hair: a.hair || 'court', hairC: a.hairC || '#2B1B12', outfit: a.outfit || 'base' };
+    return { skin: a.skin || 's2', hair: a.hair || 'court', hairC: a.hairC || '#2B1B12', outfit: a.outfit || 'base', eyeC: a.eyeC || '#1B1B22', beard: a.beard || 'none' };
+  }
+  // Options complètes du personnage avec une tenue donnée (couleurs perso comprises)
+  function look(id, extra){
+    const a = avatarCfg();
+    const cols = (((state.profile && state.profile.avatar) || {}).colors || {})[id];
+    return Object.assign({ skin: a.skin, hair: a.hair, hairC: a.hairC, eyeC: a.eyeC, beard: a.beard, outfit: id, m: gameStats().m, colors: cols && Object.keys(cols).length ? cols : undefined }, extra || {});
   }
 
   function levelFromXp(xp){
@@ -5602,7 +5690,7 @@
   // Petit sprite de l'utilisateur, avec ses muscles et sa tenue
   function mySprite(h, frames, opts){
     const s = gameStats(), a = avatarCfg();
-    return PX.sprite((frames || [{}]).map(f => Object.assign({ skin: a.skin, hair: a.hair, hairC: a.hairC, outfit: a.outfit, m: s.m }, f)), h, opts);
+    return PX.sprite((frames || [{}]).map(f => look(a.outfit, f)), h, opts);
   }
   const IDLE_FRAMES = [{}, {}, {}, { eyes:'closed' }, {}, {}, { arms:'curl' }, {}, { arms:'curl' }, {}];
 
@@ -5664,7 +5752,7 @@
     } else {
       const info = outfitInfo(it.id);
       const a = avatarCfg(), s = gameStats();
-      const base = { skin: a.skin, hair: a.hair, hairC: a.hairC, outfit: it.id, m: s.m };
+      const base = look(it.id);
       host.innerHTML = `
         <div class="px-reveal" style="--rc:${info.color}">
           <div class="px-rays"></div>
@@ -5797,7 +5885,7 @@
             ${list.map(x => {
               const worn = x.owned && a.outfit === x.id;
               const spr = x.owned
-                ? PX.sprite([{ skin: a.skin, hair: a.hair, hairC: a.hairC, outfit: x.id, m: s.m }], 76)
+                ? PX.sprite([look(x.id)], 76)
                 : PX.sprite([{ outfit: x.id, skin: a.skin, m: s.m }], 76, { silhouette: x.color + '99' });
               const showBar = !x.owned && x.rank <= 2 && x.goal > 1 && x.val > 0;
               return `
@@ -5834,8 +5922,19 @@
     const x = outfitInfo(state.pxSheet), s = gameStats(), a = avatarCfg();
     const worn = a.outfit === x.id;
     const spr = x.owned
-      ? PX.sprite([{ skin: a.skin, hair: a.hair, hairC: a.hairC, outfit: x.id, m: s.m }, { skin: a.skin, hair: a.hair, hairC: a.hairC, outfit: x.id, m: s.m, arms:'curl' }], 220, { dur: 1.6 })
-      : PX.sprite([{ outfit: x.id, skin: a.skin, m: s.m }], 220, { silhouette: x.color });
+      ? PX.sprite([look(x.id), look(x.id, { arms:'curl' })], 200, { dur: 1.6 })
+      : PX.sprite([{ outfit: x.id, skin: a.skin, m: s.m }], 200, { silhouette: x.color });
+    const cur = Object.assign({}, x.o, look(x.id).colors || {});
+    const custom = !!look(x.id).colors;
+    const parts = [['topC', 'Haut'], ['botC', 'Bas'], ['shoeC', 'Chaussures']].filter(([k]) => x.o[k]);
+    const colorRows = x.owned ? `
+      <div class="px-colors">
+        <div class="px-colors-head"><span>Couleurs de la tenue</span>${custom ? '<button data-action="px-color-reset" data-id="' + x.id + '">Couleurs d’origine</button>' : ''}</div>
+        ${parts.map(([k, label]) => `
+          <div class="px-colrow"><small>${label}</small>
+            <div class="px-swatches mini">${[x.o[k]].concat(PX.CLOTH_COLORS.filter(c => c.toLowerCase() !== x.o[k].toLowerCase())).map(c => `<button class="${cur[k].toLowerCase() === c.toLowerCase() ? 'on' : ''}" style="background:${c}" data-action="px-color" data-id="${x.id}" data-k="${k}" data-v="${c}" aria-label="${label}"></button>`).join('')}</div>
+          </div>`).join('')}
+      </div>` : '';
     return `
       <div class="portion-panel" data-action="px-sheet-close">
         <div class="portion-sheet px-sheet" data-action="px-noop" style="--rc:${x.color}">
@@ -5845,30 +5944,105 @@
           <div class="px-sheet-sub">${x.owned ? 'Débloquée : ' + x.label.charAt(0).toLowerCase() + x.label.slice(1) : escHtml(x.hint) + (x.rank >= 2 ? '. Le nom et la tenue se révèlent quand tu la gagnes.' : '')}</div>
           ${!x.owned && x.rank <= 2 && x.goal > 1 ? `
             <div class="px-prog"><div><span>Progression</span><b>${Math.min(x.val, x.goal)} / ${x.goal}</b></div><div class="px-tbar"><i style="width:${Math.min(100, x.val / x.goal * 100)}%"></i></div></div>` : ''}
-          ${x.owned ? (worn ? '<button class="btn secondary" data-action="px-sheet-close">Déjà portée</button>' : `<button class="btn" data-action="px-equip" data-id="${x.id}">L’enfiler</button>`) : '<button class="btn secondary" data-action="px-sheet-close">Fermer</button>'}
+          ${colorRows}
+          ${x.owned ? (worn ? '<button class="btn secondary" data-action="px-sheet-close">Fermer</button>' : `<button class="btn" data-action="px-equip" data-id="${x.id}">L’enfiler</button>`) : '<button class="btn secondary" data-action="px-sheet-close">Fermer</button>'}
         </div>
       </div>`;
   }
 
   function renderPxEditor(){
-    const a = avatarCfg(), s = gameStats();
+    const a = avatarCfg();
     const create = state.pxEdit === 'create';
-    const head = (o) => PX.sprite([Object.assign({ skin: a.skin, hair: a.hair, hairC: a.hairC, outfit: 'base', m: s.m }, o)], 44, { viewBox: [9, 0, 22, 22] });
+    const head = (o) => PX.sprite([look('base', o)], 52, { viewBox: [7, 0, 26, 20] });
+    const sw = (k, list, label) => `<div class="px-swatches">${list.map(c => `<button class="${a[k] === c ? 'on' : ''}" style="background:${c}" data-action="px-set" data-k="${k}" data-v="${c}" aria-label="${label}"></button>`).join('')}</div>`;
     return `
       <div class="portion-panel px-editor ${create ? 'create' : ''}">
         <div class="portion-sheet">
           ${create ? `<div class="px-kicker" style="color:var(--brand)">DERNIÈRE ÉTAPE</div><h2 class="px-edit-title">Crée ton personnage</h2><p class="px-edit-lead">Il évoluera avec tes séances : plus tu entraînes un muscle, plus il grossit. Et tu gagneras des tenues en route.</p>` : '<div class="sheet-header"><h3>Apparence</h3><button class="sheet-close-btn" data-action="px-edit-close" aria-label="Fermer">✕</button></div>'}
-          <div class="px-edit-preview">${PX.sprite([{ skin: a.skin, hair: a.hair, hairC: a.hairC, outfit: a.outfit, m: s.m }, { skin: a.skin, hair: a.hair, hairC: a.hairC, outfit: a.outfit, m: s.m, arms:'wave' }], 170, { dur: 1.4 })}</div>
+          <div class="px-edit-preview">${PX.sprite([look(a.outfit), look(a.outfit, { arms:'wave' })], 170, { dur: 1.4 })}</div>
           <label class="px-edit-label">Peau</label>
           <div class="px-swatches">${Object.keys(PX.SKINS).map(k => `<button class="${a.skin === k ? 'on' : ''}" style="background:${PX.SKINS[k]}" data-action="px-set" data-k="skin" data-v="${k}" aria-label="Teinte ${k.slice(1)}"></button>`).join('')}</div>
           <label class="px-edit-label">Coiffure</label>
           <div class="px-hairs">${Object.keys(PX.HAIRS).map(k => `<button class="${a.hair === k ? 'on' : ''}" data-action="px-set" data-k="hair" data-v="${k}">${head({ hair: k })}<span>${PX.HAIRS[k]}</span></button>`).join('')}</div>
-          <label class="px-edit-label">Couleur des cheveux</label>
-          <div class="px-swatches">${PX.HAIR_COLORS.map(c => `<button class="${a.hairC === c ? 'on' : ''}" style="background:${c}" data-action="px-set" data-k="hairC" data-v="${c}" aria-label="Couleur"></button>`).join('')}</div>
+          <label class="px-edit-label">Couleur des cheveux et de la barbe</label>
+          ${sw('hairC', PX.HAIR_COLORS, 'Couleur des cheveux')}
+          <label class="px-edit-label">Barbe</label>
+          <div class="px-hairs">${Object.keys(PX.BEARDS).map(k => `<button class="${a.beard === k ? 'on' : ''}" data-action="px-set" data-k="beard" data-v="${k}">${head({ beard: k })}<span>${PX.BEARDS[k]}</span></button>`).join('')}</div>
+          <label class="px-edit-label">Yeux</label>
+          ${sw('eyeC', PX.EYE_COLORS, 'Couleur des yeux')}
+          <div class="px-edit-note">Les couleurs des tenues se changent dans la collection : appuie sur une tenue que tu as gagnée.</div>
           <button class="btn" data-action="px-edit-close" style="margin-top:16px">${create ? 'C’est parti' : 'Valider'}</button>
         </div>
       </div>`;
   }
+
+  /* ----- le personnage se promène de temps en temps en bas de l'écran ----- */
+  const WANDER_LINES = {
+    morning: ['Bien dormi ? On attaque !', 'Un petit-déj protéiné ?', 'Nouvelle journée, nouveau record ?'],
+    day: ['Pense à boire de l’eau', 'Une série de plus ?', 'Je m’échauffe en t’attendant', 'Tu as noté ton déjeuner ?'],
+    evening: ['Pas de grignotage, hein', 'Belle journée, on la termine bien', 'Encore un peu de protéines ?'],
+    night: ['Zzz…', 'Au lit, la récup c’est sacré'],
+    sport: ['Allez, on y va !', 'Contrôle la descente', 'Respire, souffle à l’effort'],
+  };
+  const WANDER_ACTS = {
+    curl: [{}, { arms:'curl' }],
+    squat: [{}, { pose:'squat' }],
+    jack: [{ arms:'up' }, {}],
+    wave: [{ arms:'wave' }, {}],
+    sleep: [{ eyes:'closed' }, { eyes:'closed', pose:'squat' }],
+  };
+  let wanderTimer = null, wandering = false;
+  function wanderEnabled(){ try{ return localStorage.getItem('np_wander') !== 'off'; }catch(e){ return true; } }
+  function scheduleWander(ms){
+    clearTimeout(wanderTimer);
+    wanderTimer = setTimeout(pxWander, ms != null ? ms : 75000 + Math.random() * 75000);   // toutes les 1 min 15 à 2 min 30
+  }
+  function wanderBlocked(){
+    if(!state.profile || !state.profile.targets || document.hidden) return true;
+    if(!['today', 'add', 'training', 'history', 'profile'].includes(state.screen)) return true;
+    if(document.querySelector('.px-overlay, .record-overlay, .portion-panel, .px-pop, .weekly-recap-panel')) return true;
+    const ae = document.activeElement;
+    return !!(ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA' || ae.tagName === 'SELECT'));
+  }
+  function pxWander(forced){
+    scheduleWander();
+    if(wandering || !wanderEnabled() || wanderBlocked()) return;
+    wandering = true;
+    const h = new Date().getHours() + new Date().getMinutes() / 60;
+    const night = h >= 22.5 || h < 5.5;
+    let act = forced || (night ? 'sleep' : state.screen === 'training' ? (Math.random() < .5 ? 'curl' : 'squat') : ['curl', 'squat', 'jack', 'wave', 'curl'][Math.floor(Math.random() * 5)]);
+    const pool = night ? WANDER_LINES.night : state.screen === 'training' ? WANDER_LINES.sport : h < 11 ? WANDER_LINES.morning : h >= 19 ? WANDER_LINES.evening : WANDER_LINES.day;
+    const line = forced === 'wave' && h < 12 ? 'Salut ' + (state.profile.prenom || '') + ' !' : pool[Math.floor(Math.random() * pool.length)];
+    const el = document.createElement('div');
+    el.className = 'px-wander';
+    const stopX = 16 + Math.random() * Math.max(20, Math.min(window.innerWidth, 560) - 250);
+    el.style.setProperty('--x0', '-80px');
+    el.style.setProperty('--x1', stopX + 'px');
+    el.innerHTML = `<div class="px-wander-spr">${mySprite(64, [{ step: -1 }, {}, { step: 1 }, {}], { dur: .55 })}</div>`;
+    document.body.appendChild(el);
+    requestAnimationFrame(() => el.classList.add('walk-in'));
+    setTimeout(() => {
+      el.querySelector('.px-wander-spr').innerHTML = mySprite(64, WANDER_ACTS[act], { dur: act === 'sleep' ? 2.4 : act === 'jack' ? .6 : 1.1 });
+      const b = document.createElement('div');
+      b.className = 'px-bubble'; b.textContent = line;
+      el.appendChild(b);
+    }, 2200);
+    setTimeout(() => {
+      const b = el.querySelector('.px-bubble'); if(b) b.remove();
+      el.querySelector('.px-wander-spr').innerHTML = mySprite(64, [{ step: -1 }, {}, { step: 1 }, {}], { dur: .55 });
+      el.style.setProperty('--x2', (Math.min(window.innerWidth, 560) + 80) + 'px');
+      el.classList.add('walk-out');
+    }, 7200);
+    setTimeout(() => { el.remove(); wandering = false; }, 9600);
+  }
+  // premier passage : un coucou peu après l'ouverture, puis de temps en temps
+  function startWander(){
+    let first = false;
+    try{ first = localStorage.getItem('np_wave_day') !== todayKey(); localStorage.setItem('np_wave_day', todayKey()); }catch(e){}
+    clearTimeout(wanderTimer);
+    wanderTimer = setTimeout(() => pxWander(first ? 'wave' : null), first ? 6000 : 30000 + Math.random() * 30000);
+  }
+
 
   /* ---------------------------------------------------------------------
      SÉRIE, RECORDS, BADGES, CALENDRIER
@@ -7142,6 +7316,10 @@
 
 
 
+          <button class="px-toggle-row" data-action="px-wander-toggle">
+            <span><b>Personnage qui se promène</b><small>Il passe de temps en temps en bas de l’écran (environ toutes les 2 minutes).</small></span>
+            <i class="${wanderEnabled() ? 'on' : ''}"></i>
+          </button>
           <button class="btn" data-action="apply-theme" style="margin-top:8px; margin-bottom:8px;">Appliquer</button>
           <button class="btn secondary" data-action="reset-theme" style="margin-bottom:8px;">Réinitialiser les couleurs</button>
           <button class="btn ghost" data-action="close-settings">Fermer</button>
@@ -7302,6 +7480,30 @@
 
     else if(action === 'px-close-overlay'){
       pxCloseOverlay();
+    }
+
+    else if(action === 'px-color'){
+      const av = state.profile.avatar = Object.assign(avatarCfg(), state.profile.avatar || {});
+      av.colors = Object.assign({}, av.colors || {});
+      const c = Object.assign({}, av.colors[el.dataset.id] || {});
+      if(PX.OUTFITS[el.dataset.id][el.dataset.k].toLowerCase() === el.dataset.v.toLowerCase()) delete c[el.dataset.k]; else c[el.dataset.k] = el.dataset.v;
+      av.colors[el.dataset.id] = c;
+      haptic('light');
+      render();
+      clearTimeout(window.__pxSave); window.__pxSave = setTimeout(() => saveProfile(state.profile), 600);
+    }
+
+    else if(action === 'px-color-reset'){
+      const av = state.profile.avatar || {};
+      if(av.colors) delete av.colors[el.dataset.id];
+      await saveProfile(state.profile);
+      render();
+    }
+
+    else if(action === 'px-wander-toggle'){
+      try{ localStorage.setItem('np_wander', wanderEnabled() ? 'off' : 'on'); }catch(e){}
+      if(wanderEnabled()) pxWander('wave');
+      render();
     }
 
     else if(action === 'px-edit'){
