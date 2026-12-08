@@ -1705,8 +1705,13 @@
   @keyframes pxPopOut{ from{ transform: translateY(0); } to{ transform: translateY(130%); } }
 
   .search-wrap{ position: relative; }
-  .search-wrap:has(.px-perch){ margin-top: 30px; }
-  .px-perch{ position:absolute; right: 62px; top: -37px; pointer-events:none; z-index: 2; }
+  .search-wrap:has(.px-perch){ margin-top: 36px; }
+  .px-perch{ position:absolute; right: 62px; top: -43px; pointer-events:none; z-index: 2; animation: perchIdle 3.2s steps(1) infinite; }
+  .px-perch.typing{ animation: perchType .3s steps(1) infinite; }
+  .px-perch.cheer{ animation: perchCheer .45s ease-out 3; }
+  @keyframes perchIdle{ 0%,100%{ transform: translateY(0); } 50%{ transform: translateY(-1px); } }
+  @keyframes perchType{ 0%{ transform: translateY(0) rotate(0); } 50%{ transform: translateY(-3px) rotate(-3deg); } }
+  @keyframes perchCheer{ 0%,100%{ transform: translateY(0); } 40%{ transform: translateY(-12px); } }
   .rest-pill .px-sprite{ margin: -6px -4px -12px -8px; }
   @media (prefers-reduced-motion: reduce){ .px-rays, .px-chest.ok .px-chest-ico{ animation:none; } }
   .px-colors{ text-align:left; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 12px 4px; margin-bottom: 14px; }
@@ -3434,7 +3439,7 @@
         </div>
 
         <div class="search-wrap search-with-scan">
-          <div class="px-perch">${mySprite(40, [{ pose:'squat' }, { pose:'squat' }, { pose:'squat', eyes:'closed' }, { pose:'squat' }], { dur: 4 })}</div>
+          <div class="px-perch">${perchSprite()}</div>
           <input type="text" id="food-search" placeholder="Rechercher un aliment ou une boisson…" value="${state.searchQuery.replace(/"/g,'&quot;')}" data-action="search-input">
           <button class="scan-btn" data-action="open-scan" aria-label="Scanner un code-barres">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2"/><path d="M8 8v8M11 8v8M14 8v8M17 8v8"/></svg>
@@ -6356,6 +6361,29 @@
     setTimeout(pxShowNext, 250);
   }
 
+  // Mascotte assise sur la barre de recherche : elle s'occupe en attendant
+  const PERCH_FRAMES = [
+    { pose:'squat' }, { pose:'squat' }, { pose:'squat', eyes:'closed' }, { pose:'squat' },
+    { pose:'squat', arms:'curl' }, { pose:'squat' }, { pose:'squat', arms:'curl' }, { pose:'squat' },
+    { arms:'up', eyes:'closed' }, { pose:'squat' }, { pose:'squat', arms:'wave' }, { pose:'squat', eyes:'closed' },
+  ];
+  function perchSprite(){ return mySprite(46, PERCH_FRAMES, { dur: 7.2 }); }
+  let perchTimer = null;
+  function perchReact(kind){
+    const el = document.querySelector('.px-perch');
+    if(!el) return;
+    if(kind === 'typing'){
+      el.classList.add('typing');
+      clearTimeout(perchTimer);
+      perchTimer = setTimeout(() => el.classList.remove('typing'), 700);
+      return;
+    }
+    el.innerHTML = mySprite(46, [{ pose:'stand', arms:'up' }, { pose:'squat', arms:'up' }], { dur: .45 });
+    el.classList.add('cheer');
+    clearTimeout(perchTimer);
+    perchTimer = setTimeout(() => { el.classList.remove('cheer'); el.innerHTML = perchSprite(); }, 1400);
+  }
+
   // Animation d'ajout : éclats de pixels aux couleurs des macros + l'avatar qui saute
   function pxAddBurst(entry, x, y){
     x = x || window.innerWidth / 2; y = y || window.innerHeight * 0.6;
@@ -6371,7 +6399,7 @@
     }).join('') + `<b>+${Math.round(entry.kcal)} kcal</b>`;
     document.body.appendChild(wrap);
     setTimeout(() => wrap.remove(), 1100);
-    pxPop();
+    if(document.querySelector('.px-perch')) perchReact('cheer'); else pxPop();
   }
   let popTimer = null;
   function pxPop(){
@@ -9552,6 +9580,7 @@
       if(state.obError){ state.obError = ''; const er = document.querySelector('.ob-error'); if(er) er.remove(); }
     }
     if(e.target.id && /-(sets|reps|weight)$/.test(e.target.id)) delete e.target.dataset.prefilled;
+    if(e.target.id === 'food-search') perchReact('typing');
     if(e.target.id === 'food-search'){
       state.searchQuery = e.target.value;
       updateFoodSearch();
