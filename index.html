@@ -1103,6 +1103,7 @@
   .stat-box{ min-width: 0; padding-left: 6px; padding-right: 6px; }
 
   /* Ajout rapide */
+  .food-source{ font-size: 11.5px; color: var(--ink-faint); text-align: center; padding: 14px 10px 4px; line-height: 1.45; }
   .quick-add{ margin: 2px 0 16px; }
   .repeat-meal{
     width:100%; display:flex; align-items:center; gap:12px; text-align:left;
@@ -2948,9 +2949,10 @@
   }
 
   // Score d'un aliment pour la recherche (plus petit = meilleur, null = exclu)
-  function searchScore(name, words){
-    const n = normTxt(name);
-    const nWords = n.split(/[^a-z0-9]+/).filter(Boolean);
+  function searchScore(food, words){
+    if(food._n == null){ food._n = normTxt(food.name); food._w = food._n.split(/[^a-z0-9]+/).filter(Boolean); }
+    const n = food._n;
+    const nWords = food._w;
     let total = 0;
     for(const w of words){
       if(n.includes(w)){ total += nWords.some(x => x.startsWith(w)) ? 0 : 0.3; continue; }
@@ -2973,20 +2975,26 @@
   function foodListHtml(){
     const words = normTxt(state.searchQuery.trim()).split(/[^a-z0-9]+/).filter(Boolean);
     let filtered = FOODS.concat(Object.values(state.customFoods));
+    let more = 0;
+    if(words.length && state.ciqual) filtered = filtered.concat(Object.values(state.ciqual));
     if(state.foodCategory !== 'tous') filtered = filtered.filter(f => f.category === state.foodCategory);
     if(words.length){
       filtered = filtered
-        .map(f => ({ f, s: searchScore(f.name, words) }))
+        .map(f => { const s = searchScore(f, words); return { f, s: s === null ? null : s + (f.source === 'ciqual' ? 0.6 + f.name.length / 120 : 0) }; })
         .filter(x => x.s !== null)
         .sort((a, b) => a.s - b.s)
         .map(x => x.f);
+      if(filtered.length > 60){ more = filtered.length - 60; filtered = filtered.slice(0, 60); }
     }
     if(filtered.length === 0) return emptyState('search', 'Aucun aliment trouvé', state.searchQuery.trim() ? 'Essaie le scanner, ou ajoute-le en aliment personnalisé.' : '');
+    const footer = words.length
+      ? `<div class="food-source">${more ? `+${more} autres résultats : précise ta recherche. ` : ''}Valeurs génériques : table Ciqual 2020 (Anses).</div>`
+      : `<div class="food-source">Tape un nom pour chercher parmi ${state.ciqualCount ? 'plus de ' + (Math.floor(state.ciqualCount / 100) * 100).toLocaleString('fr-FR') : 'plus de 3 000'} aliments de la table Ciqual (Anses).</div>`;
     return filtered.map(f => `
             <button class="food-item" data-action="pick-food" data-food="${escHtml(f.id)}">
               <span class="food-item-name">${(state.favorites || []).includes(f.id) ? '<span class="quick-star">★</span> ' : ''}${escHtml(f.name)}</span>
               <span class="food-item-kcal">${f.unitType === 'piece' ? Math.round(f.kcal*f.pieceGrams/100) + ' kcal/' + f.pieceLabel : f.kcal + ' kcal/100' + f.unit}${f.custom ? ' · perso' : ''}</span>
-            </button>`).join('');
+            </button>`).join('') + footer;
   }
 
   let searchFrame = null;
@@ -3644,7 +3652,29 @@
      AJOUT RAPIDE : RÉCENTS, FAVORIS, REFAIRE UN REPAS
   --------------------------------------------------------------------- */
   function findFood(id){
-    return FOODS.find(f => f.id === id) || state.customFoods[id] || null;
+    return FOODS.find(f => f.id === id) || state.customFoods[id] || (state.ciqual && state.ciqual[id]) || null;
+  }
+
+  /* Base Ciqual 2020 (Anses) : ~3 100 aliments génériques, chargée à part */
+  let ciqualPromise = null;
+  function loadCiqual(){
+    if(ciqualPromise) return ciqualPromise;
+    ciqualPromise = fetch('ciqual.json').then(r => r.ok ? r.json() : null).then(d => {
+      if(!d || !d.foods) return;
+      const map = {};
+      d.foods.forEach(r => {
+        const drink = r[2] === 1;
+        map['cq_' + r[0]] = {
+          id: 'cq_' + r[0], name: r[1], category: drink ? 'boisson' : 'aliment', unit: drink ? 'ml' : 'g', source: 'ciqual',
+          kcal: r[3], protein: r[4], carbs: r[5], fat: r[6], fiber: r[7], vitC: r[8], iron: r[9], calcium: r[10],
+          vitD: r[11], potassium: r[12], magnesium: r[13], sodium: r[14],
+        };
+      });
+      state.ciqual = map;
+      state.ciqualCount = d.foods.length;
+      if(state.screen === 'add' && state.searchQuery.trim()) updateFoodSearch();
+    }).catch(() => { ciqualPromise = null; });
+    return ciqualPromise;
   }
 
   function dateKeyOf(d){
@@ -6289,7 +6319,8 @@
 
     else if(action === 'pick-food'){
       if(document.activeElement && document.activeElement.blur) document.activeElement.blur();
-      const food = FOODS.find(f => f.id === el.dataset.food) || state.customFoods[el.dataset.food];
+      const food = findFood(el.dataset.food);
+      if(!food) return;
       state.portionFood = food;
       state.portionGrams = food.unitType === 'piece' ? 1 : 100;
       state.portionManual = false;
@@ -6949,7 +6980,7 @@
     }
   });
 
-  loadAll().then(() => Cloud.init());
+  loadAll().then(() => { Cloud.init(); loadCiqual(); });
 
   // Mode hors ligne (uniquement une fois en ligne, en https)
   if('serviceWorker' in navigator && location.protocol === 'https:'){
