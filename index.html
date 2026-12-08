@@ -1806,6 +1806,49 @@
   .px-meal-chip{ border-color: rgba(168,85,247,0.35) !important; }
   .px-meal-actions{ display:flex; justify-content:space-between; gap: 8px; margin: -2px 0 10px; }
   .px-meal-actions button{ background:none; border:none; color: var(--brand); font: inherit; font-size: 12.5px; font-weight: 600; padding: 4px 0; }
+
+  .px-fr-card{ cursor:pointer; }
+  .px-fr-row{ display:flex; align-items:center; gap: 10px; padding: 5px 0; font-size: 14px; }
+  .px-fr-row b{ flex:1; }
+  .px-fr-row span{ font-variant-numeric: tabular-nums; color: var(--ink-dim); font-size: 13px; }
+  .px-fr-row.me b{ color: var(--brand); }
+  .px-fr-more{ font-size: 12.5px; color: var(--brand); font-weight: 600; margin-top: 8px; }
+  .px-rank{ width: 24px; height: 24px; flex-shrink:0; display:flex; align-items:center; justify-content:center; font-style:normal; font-family:'Press Start 2P', monospace; font-size: 9px; background: #1C1C22; color: var(--ink-dim); }
+  .px-rank.r1{ background:#F5B544; color:#2A1A00; } .px-rank.r2{ background:#C9CED6; color:#111; } .px-rank.r3{ background:#B0703A; color:#fff; }
+  .px-podium{ display:flex; justify-content:center; align-items:flex-end; gap: 6px; margin: 8px 0 14px; }
+  .px-pod{ display:flex; flex-direction:column; align-items:center; width: 31%; }
+  .px-pod.p1{ order: 2; } .px-pod.p2{ order: 1; } .px-pod.p3{ order: 3; }
+  .px-pod-step{ width:100%; display:flex; flex-direction:column; align-items:center; gap: 2px; padding: 10px 4px; background: linear-gradient(180deg, #1F1F26, #121215); border: 1px solid var(--line); border-bottom:none; text-align:center; }
+  .px-pod.p1 .px-pod-step{ min-height: 92px; border-color: rgba(245,181,68,0.5); background: linear-gradient(180deg, rgba(245,181,68,0.18), #121215); }
+  .px-pod.p2 .px-pod-step{ min-height: 70px; } .px-pod.p3 .px-pod-step{ min-height: 56px; }
+  .px-pod-step b{ font-family:'Press Start 2P', monospace; font-size: 14px; }
+  .px-pod.p1 .px-pod-step b{ color: #F5B544; }
+  .px-pod-step span{ font-size: 12.5px; font-weight: 700; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .px-pod-step small{ font-size: 11px; color: var(--ink-dim); }
+  .px-code{ font-family:'Press Start 2P', monospace; font-size: 20px; letter-spacing: 2px; text-align:center; color: var(--brand); padding: 14px 0 16px; user-select: all; -webkit-user-select: all; }
+  .px-code-btns{ display:flex; gap: 8px; margin-bottom: 14px; }
+  .px-code-btns .btn{ flex:1; }
+  .px-add{ display:flex; gap: 8px; }
+  .px-add input{ flex:1; min-width:0; height: 48px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-soft); color: var(--ink); padding: 0 12px; font: inherit; font-size: 14px; text-transform: uppercase; }
+  .px-add .btn{ width:auto; padding: 0 16px; }
+  .px-lb-row{ width:100%; display:flex; align-items:center; gap: 10px; padding: 8px 0; border:none; border-bottom: 1px solid var(--line); background:none; color: var(--ink); font: inherit; text-align:left; }
+  .px-lb-row:last-of-type{ border-bottom:none; }
+  .px-lb-row.me{ background: linear-gradient(90deg, rgba(52,211,153,0.10), transparent); }
+  .px-lb-spr{ width: 40px; display:flex; justify-content:center; }
+  .px-lb-main{ flex:1; min-width:0; }
+  .px-lb-main b{ display:block; font-size: 14.5px; }
+  .px-lb-row.me .px-lb-main b{ color: var(--brand); }
+  .px-lb-main span{ display:block; font-size: 11.5px; color: var(--ink-faint); }
+  .px-lb-val{ text-align:right; }
+  .px-lb-val b{ display:block; font-size: 16px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .px-lb-val small{ display:block; font-size: 10px; color: var(--ink-faint); }
+  .px-lb-val em{ display:inline-flex; align-items:center; gap: 2px; font-style:normal; font-size: 11px; color: var(--carbs); font-weight: 700; }
+  .px-lb-val em .ico{ width: 12px; height: 12px; }
+  .px-fr-stats{ display:grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+  .px-fr-stats div{ background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 6px; }
+  .px-fr-stats b{ display:block; font-size: 18px; font-weight: 800; }
+  .px-fr-stats span{ font-size: 10.5px; color: var(--ink-faint); }
+  .px-danger{ color: var(--danger) !important; margin-top: 6px; }
 </style>
 </head>
 <body>
@@ -5962,6 +6005,7 @@
     let entries = 0, entryXp = 0, onTarget = 0, protDays = 0;
     let bestStreak = 0, run = 0, protRun = 0, protBest = 0, perfRun = 0, perfBest = 0, prev = null;
     const monthDays = {};
+    const wk0 = weekOf(today); let weekXp = 0;
     days.forEach(dk => {
       const n = state.logs[dk].length;
       entries += n; entryXp += Math.min(n, 10) * 2;
@@ -5970,6 +6014,8 @@
       prev = dk;
       const w = wk(weekOf(dk));
       w.days++;
+      const inW = weekOf(dk) === wk0;
+      if(inW) weekXp += 20 + Math.min(n, 10) * 2;
       if(state.logs[dk].some(e => e.mealType === 'petit-dej')) w.breakfasts++;
       monthDays[dk.slice(0, 7)] = (monthDays[dk.slice(0, 7)] || 0) + 1;
       const tot = dayTotals(dk);
@@ -5981,8 +6027,8 @@
         return;
       }
       const ok = Math.abs(tot.kcal - t.calories) <= Math.max(150, t.calories * 0.1);
-      if(ok){ onTarget++; w.kcalDays++; }
-      if(pOk){ protDays++; w.protDays++; }
+      if(ok){ onTarget++; w.kcalDays++; if(inW) weekXp += 30; }
+      if(pOk){ protDays++; w.protDays++; if(inW) weekXp += 10; }
       if(fOk) w.fibDays++;
       protRun = pOk ? (consecutive ? protRun + 1 : 1) : 0; protBest = Math.max(protBest, protRun);
       perfRun = ok && pOk ? (consecutive ? perfRun + 1 : 1) : 0; perfBest = Math.max(perfBest, perfRun);
@@ -6003,6 +6049,7 @@
         firstSeen[e.exercise] = Math.max(firstSeen[e.exercise] || 0, v);
       });
       recXp += Math.min(inSession, 3) * 40;
+      if(weekOf(s.date) === wk0) weekXp += Math.min(inSession, 3) * 40 + (s.status === 'terminee' ? 60 : 0);
       const vol = sessVolume(s), ym = s.date.slice(0, 7);
       monthVol[ym] = (monthVol[ym] || 0) + vol;
       const w = wk(weekOf(s.date));
@@ -6022,6 +6069,8 @@
       if(okN === 3){ chXp += 150; challengeWeeks++; }
     });
     const curWeek = weekOf(today), cw = wk(curWeek);
+    weekXp += cw.weighs * 10 + Object.values(state.activities).filter(a => a.date && weekOf(a.date) === wk0).length * 20;
+    { const okN = weekChallenges(curWeek).filter(c => c.f(cw) >= c.goal).length; weekXp += okN * 100 + (okN === 3 ? 150 : 0); }
     const challenges = weekChallenges(curWeek).map(c => ({ id: c.id, label: c.label, goal: c.goal, unit: c.unit || '', val: c.f(cw), done: c.f(cw) >= c.goal }));
     // boss du mois : PV = volume moyen des 2 mois précédents + 10 % (20 t au départ)
     const ymOf = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
@@ -6065,7 +6114,7 @@
       squatRecord: recs.some(r => /squat/i.test(r.ex)) ? 1 : 0,
       recWeekMax: Math.max(0, ...Object.values(recWeek)), bestWeekSess: Math.max(0, ...Object.values(sessWeek)),
       weekDays: daysWeek[curWeek] || 0, weekSess: sessWeek[curWeek] || 0,
-      challenges, challengeWeeks, challengesDone, boss, bossWins,
+      challenges, challengeWeeks, challengesDone, boss, bossWins, weekXp: weekXp + (chests && (daysWeek[curWeek] || 0) >= 5 && (sessWeek[curWeek] || 0) >= 2 ? 150 : 0),
       decDays: seasonMax([12], monthDays), summerDays: seasonMax([7, 8], monthDays), octSess: seasonMax([10], monthSess),
     };
     gameMemo = { sig, val };
@@ -6118,14 +6167,15 @@
     const chDone = s.challenges.filter(c => c.done).map(c => c.id);
     const tier = auraTier();
     try{ localStorage.setItem('np_game', JSON.stringify({ xp: s.xp, level: s.level, owned, m: s.m, accs, decs, ch: chDone, chLabels: s.challenges.map(c => c.id).join(), boss: { ym, dmg: s.boss.dmg, dead: s.boss.dead }, tier })); }catch(e){}
-    if(!prev) return;
-    if(s.xp - prev.xp > 1500) return;              // gros rattrapage (synchro d'un autre appareil) : pas d'avalanche d'animations
+    if(!prev){ Friends.push(); return; }
+    if(s.xp - prev.xp > 1500){ Friends.push(); return; }              // gros rattrapage (synchro d'un autre appareil) : pas d'avalanche d'animations
     if(s.xp > prev.xp) floatXp(s.xp - prev.xp);
     if(prev.chLabels === s.challenges.map(c => c.id).join()) chDone.filter(id => !(prev.ch || []).includes(id)).forEach(id => pxQueue.push({ kind: 'challenge', c: s.challenges.find(c => c.id === id), all: chDone.length === 3 }));
     if(prev.boss && prev.boss.ym === ym && s.boss.dmg > prev.boss.dmg && !prev.boss.dead) pxQueue.push(s.boss.dead ? { kind: 'bossdown' } : { kind: 'bosshit', dmg: s.boss.dmg - prev.boss.dmg });
     if(prev.accs) accs.filter(id => !prev.accs.includes(id)).forEach(id => pxQueue.push({ kind: 'acc', id }));
     if(prev.decs) decs.filter(id => !prev.decs.includes(id)).forEach(id => pxQueue.push({ kind: 'decor', id }));
     if(prev.tier != null && tier > prev.tier) pxQueue.push({ kind: 'aura', tier });
+    Friends.push();
     if(s.level > prev.level) pxQueue.push({ kind: 'level', level: s.level });
     owned.filter(id => !(prev.owned || []).includes(id)).forEach(id => pxQueue.push({ kind: 'outfit', id }));
     const grown = Object.keys(s.m).filter(k => s.m[k] > ((prev.m || {})[k] || 0));
@@ -6442,6 +6492,212 @@
       </div>`;
   }
 
+  /* ---------------------------------------------------------------------
+     DÉFI ENTRE POTES (Supabase : np_players, np_friends)
+  --------------------------------------------------------------------- */
+  const HEX = /^#[0-9a-fA-F]{3,8}$/;
+  function safeLook(l){
+    l = l && typeof l === 'object' ? l : {};
+    const out = {
+      skin: PX.SKINS[l.skin] ? l.skin : 's2',
+      hair: PX.HAIRS[l.hair] ? l.hair : 'court',
+      hairC: HEX.test(l.hairC || '') ? l.hairC : '#2B1B12',
+      eyeC: HEX.test(l.eyeC || '') ? l.eyeC : '#1B1B22',
+      beard: PX.BEARDS[l.beard] ? l.beard : 'none',
+      outfit: PX.OUTFITS[l.outfit] ? l.outfit : 'base',
+      m: {},
+    };
+    ['pecs', 'epaules', 'bras', 'abdos', 'jambes'].forEach(k => { out.m[k] = Math.max(0, Math.min(4, parseInt((l.m || {})[k], 10) || 0)); });
+    if(Array.isArray(l.acc)) out.acc = l.acc.filter(k => PX.ACCESSORIES[k]).slice(0, 6);
+    if(l.colors && typeof l.colors === 'object'){
+      const c = {};
+      ['topC', 'botC', 'shoeC'].forEach(k => { if(HEX.test(l.colors[k] || '')) c[k] = l.colors[k]; });
+      if(Object.keys(c).length) out.colors = c;
+    }
+    out.aura = Math.max(0, Math.min(4, parseInt(l.aura, 10) || 0));
+    return out;
+  }
+
+  const Friends = {
+    me: null, list: [], loading: false, error: '', lastPush: 0, lastLoad: 0,
+    ok(){ return !!(Cloud.available && Cloud.user && Cloud.client); },
+    genCode(){ const A = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; let c = 'NP-'; for(let i = 0; i < 6; i++) c += A[Math.floor(Math.random() * A.length)]; return c; },
+    payload(){
+      const s = gameStats(), a = avatarCfg();
+      const lk = look(a.outfit);
+      return {
+        name: (state.profile.prenom || 'Joueur').slice(0, 30), level: s.level, xp: s.xp, week_xp: s.weekXp,
+        streak: logStreak(), best_streak: s.bestStreak, week_sessions: s.weekSess, week_days: s.weekDays,
+        boss_wins: s.bossWins, outfits: PX_ORDER.filter(id => outfitInfo(id, s).owned).length,
+        look: { skin: lk.skin, hair: lk.hair, hairC: lk.hairC, eyeC: lk.eyeC, beard: lk.beard, outfit: lk.outfit, m: lk.m, acc: lk.acc || [], colors: lk.colors || null, aura: auraTier() },
+        updated_at: new Date().toISOString(),
+      };
+    },
+    async push(force){
+      if(!this.ok() || !state.profile || !state.profile.targets) return;
+      if(!force && Date.now() - this.lastPush < 60000) return;
+      this.lastPush = Date.now();
+      try{
+        const c = Cloud.client, uid = Cloud.user.id, p = this.payload();
+        if(!this.me){ const { data } = await c.from('np_players').select('*').eq('user_id', uid).maybeSingle(); this.me = data || null; }
+        if(!this.me){
+          for(let i = 0; i < 4 && !this.me; i++){
+            const { data, error } = await c.from('np_players').insert(Object.assign({ user_id: uid, code: this.genCode() }, p)).select().single();
+            if(!error) this.me = data;
+          }
+        } else {
+          const { data } = await c.from('np_players').update(p).eq('user_id', uid).select().single();
+          if(data) this.me = data;
+        }
+      }catch(e){ /* hors ligne : on réessaiera */ }
+    },
+    async load(force){
+      if(!this.ok() || this.loading) return;
+      if(!force && Date.now() - this.lastLoad < 45000) return;
+      this.loading = true; this.lastLoad = Date.now();
+      try{
+        await this.push(true);
+        const { data, error } = await Cloud.client.from('np_players').select('*');
+        if(error) throw error;
+        this.list = (data || []).filter(x => x.user_id !== Cloud.user.id);
+        this.error = '';
+      }catch(e){ this.error = 'Impossible de charger le classement (connexion ?)'; }
+      this.loading = false;
+      if(state.screen === 'friends' || state.screen === 'avatar') render();
+    },
+    async add(code){
+      code = String(code || '').trim().toUpperCase();
+      if(!code) return;
+      if(!/^NP-/.test(code)) code = 'NP-' + code;
+      try{
+        const { data, error } = await Cloud.client.rpc('np_add_friend', { p_code: code });
+        if(error) throw error;
+        state.friendCode = '';
+        haptic('success');
+        showToast((data && data.name ? data.name : 'Ton pote') + ' ajouté en ami ✓');
+        await this.load(true);
+      }catch(e){
+        const m = String((e && e.message) || '');
+        showToast(m.includes('code_inconnu') ? 'Code introuvable : vérifie-le' : m.includes('soi_meme') ? 'C’est ton propre code 😄' : 'Ajout impossible (connexion ?)');
+      }
+    },
+    async remove(id){
+      try{ await Cloud.client.rpc('np_remove_friend', { p_friend: id }); }catch(e){}
+      state.friendSheet = null;
+      await this.load(true);
+    },
+    board(mode){
+      const meRow = this.me ? Object.assign({}, this.me, this.payload(), { isMe: true }) : null;
+      const rows = this.list.concat(meRow ? [meRow] : []);
+      rows.sort(mode === 'level' ? (a, b) => b.xp - a.xp : (a, b) => b.week_xp - a.week_xp || b.xp - a.xp);
+      return rows;
+    },
+  };
+
+  function friendSprite(row, h, frames){
+    const l = safeLook(row.look);
+    return PX.sprite((frames || [{}]).map(f => Object.assign({}, l, f)), h, { aura: l.aura });
+  }
+
+  function renderFriendsCard(){
+    if(!Friends.ok()) return `
+      <div class="card px-fr-card">
+        <div class="card-title">Défi entre potes</div>
+        <div class="chart-note" style="margin-top:0">Connecte-toi à la sauvegarde (en bas du Profil) pour obtenir ton code ami et défier tes potes chaque semaine.</div>
+      </div>`;
+    Friends.load();
+    const rows = Friends.board('week').slice(0, 4);
+    return `
+      <div class="card px-fr-card" data-action="nav" data-screen="friends">
+        <div class="card-title"><span>Défi entre potes · cette semaine</span><span class="px-count">${Friends.list.length} ami${Friends.list.length > 1 ? 's' : ''}</span></div>
+        ${Friends.list.length ? rows.map((r, i) => `
+          <div class="px-fr-row ${r.isMe ? 'me' : ''}"><i class="px-rank r${i + 1}">${i + 1}</i>${friendSprite(r, 34)}<b>${escHtml(r.isMe ? 'Toi' : r.name)}</b><span>${r.week_xp} XP</span></div>`).join('')
+          : `<div class="chart-note" style="margin-top:0">Ajoute tes potes avec leur code pour un classement de la semaine.${Friends.me ? ` Ton code : <b style="color:var(--ink)">${escHtml(Friends.me.code)}</b>` : ''}</div>`}
+        <div class="px-fr-more">Classement complet et ajout d’amis ›</div>
+      </div>`;
+  }
+
+  function renderFriendsScreen(){
+    if(!Friends.ok()) return `<div class="screen px-screen"><div class="px-head"><button class="px-back" data-action="nav" data-screen="avatar">‹</button><h1 class="page-title">Défi entre potes</h1></div>${renderFriendsCard()}</div>`;
+    Friends.load();
+    const mode = state.friendMode || 'week';
+    const rows = Friends.board(mode);
+    const code = Friends.me ? Friends.me.code : '…';
+    const leader = rows[0];
+    return `
+      <div class="screen px-screen">
+        <div class="px-head">
+          <button class="px-back" data-action="nav" data-screen="avatar" aria-label="Retour">‹</button>
+          <h1 class="page-title">Défi entre potes</h1>
+        </div>
+        ${leader && Friends.list.length ? `
+          <div class="px-podium">
+            ${rows.slice(0, 3).map((r, i) => `
+              <div class="px-pod p${i + 1}">
+                ${friendSprite(r, i === 0 ? 120 : 92, i === 0 ? [{ arms:'up' }, {}] : [{}, { eyes:'closed' }, {}, {}])}
+                <div class="px-pod-step"><b>${i + 1}</b><span>${escHtml(r.isMe ? 'Toi' : r.name)}</span><small>${mode === 'level' ? 'NIV ' + r.level : r.week_xp + ' XP'}</small></div>
+              </div>`).join('')}
+          </div>` : ''}
+        <div class="card px-code-card">
+          <div class="card-title">Ton code ami</div>
+          <div class="px-code">${escHtml(code)}</div>
+          <div class="px-code-btns">
+            <button class="btn secondary" data-action="friend-copy">Copier</button>
+            <button class="btn" data-action="friend-share">Partager</button>
+          </div>
+          <div class="px-add">
+            <input type="text" id="friend-code" placeholder="Code de ton pote (ex : NP-7K2QXM)" autocapitalize="characters" autocomplete="off" value="${escHtml(state.friendCode || '')}">
+            <button class="btn" data-action="friend-add">Ajouter</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="px-filters">
+            <button class="${mode === 'week' ? 'on' : ''}" data-action="friend-mode" data-m="week">Cette semaine</button>
+            <button class="${mode === 'level' ? 'on' : ''}" data-action="friend-mode" data-m="level">Niveau</button>
+          </div>
+          ${Friends.loading && !Friends.list.length ? '<div class="chart-note">Chargement…</div>' : ''}
+          ${Friends.error ? `<div class="chart-note" style="color:var(--danger)">${Friends.error}</div>` : ''}
+          ${rows.map((r, i) => `
+            <button class="px-lb-row ${r.isMe ? 'me' : ''}" data-action="${r.isMe ? 'px-noop' : 'friend-open'}" data-id="${escHtml(r.user_id)}">
+              <i class="px-rank r${i + 1}">${i + 1}</i>
+              <div class="px-lb-spr">${friendSprite(r, 46)}</div>
+              <div class="px-lb-main"><b>${escHtml(r.isMe ? 'Toi' : r.name)}</b><span>NIV ${r.level} · ${r.week_sessions} séance${r.week_sessions > 1 ? 's' : ''} · ${r.week_days}/7 jours</span></div>
+              <div class="px-lb-val"><b>${mode === 'level' ? r.xp : r.week_xp}</b><small>${mode === 'level' ? 'XP total' : 'XP sem.'}</small>${r.streak ? `<em>${ico('flame')}${r.streak}</em>` : ''}</div>
+            </button>`).join('')}
+          ${!Friends.list.length && !Friends.loading ? '<div class="chart-note">Envoie ton code à tes potes : dès qu’un ami l’ajoute, vous apparaissez dans le classement l’un de l’autre.</div>' : ''}
+          <div class="chart-note">Le classement de la semaine repart à zéro chaque lundi. Les stats se mettent à jour quand chacun ouvre l’appli.</div>
+        </div>
+        ${state.friendSheet ? renderFriendSheet() : ''}
+      </div>`;
+  }
+
+  function renderFriendSheet(){
+    const r = Friends.list.find(x => x.user_id === state.friendSheet);
+    if(!r) return '';
+    const l = safeLook(r.look);
+    const o = PX.OUTFITS[l.outfit];
+    const ago = Math.round((Date.now() - new Date(r.updated_at).getTime()) / 3600000);
+    return `
+      <div class="portion-panel" data-action="friend-close">
+        <div class="portion-sheet px-sheet" data-action="px-noop" style="--rc:${PX.RARITY[o.rarity].c}">
+          <div class="px-sheet-tag">NIV ${r.level}</div>
+          <div class="px-sheet-spr">${friendSprite(r, 200, [{}, { arms:'curl' }, {}, { arms:'wave' }])}</div>
+          <div class="px-sheet-name">${escHtml(r.name)}</div>
+          <div class="px-sheet-sub">Tenue ${escHtml(o.name)} · ${r.outfits} tenues gagnées · vu ${ago < 1 ? 'à l’instant' : ago < 24 ? 'il y a ' + ago + ' h' : 'il y a ' + Math.round(ago / 24) + ' j'}</div>
+          <div class="px-fr-stats">
+            <div><b>${r.week_xp}</b><span>XP cette semaine</span></div>
+            <div><b>${r.streak}</b><span>jours de série</span></div>
+            <div><b>${r.week_sessions}</b><span>séances sem.</span></div>
+            <div><b>${r.best_streak}</b><span>meilleure série</span></div>
+            <div><b>${r.boss_wins}</b><span>boss battus</span></div>
+            <div><b>${r.xp}</b><span>XP total</span></div>
+          </div>
+          <button class="btn secondary" data-action="friend-close">Fermer</button>
+          <button class="btn ghost px-danger" data-action="friend-remove" data-id="${escHtml(r.user_id)}">Retirer de mes amis</button>
+        </div>
+      </div>`;
+  }
+
   function renderAvatarHero(){
     const s = gameStats();
     const nx = nextOutfit(s);
@@ -6498,6 +6754,7 @@
         <div class="px-xpbar big"><i style="width:${Math.min(100, s.into / s.need * 100)}%"></i></div>
         <div class="px-xp-meta"><span>${s.into} / ${s.need} XP</span><span>${s.xp} XP au total</span></div>
         <button class="btn secondary px-edit-btn" data-action="px-edit">Personnaliser l’apparence</button>
+        ${renderFriendsCard()}
 
         <div class="card">
           <div class="card-title">Ton physique</div>
@@ -7939,6 +8196,8 @@
       body = renderHistory();
     } else if(state.screen === 'avatar'){
       body = renderAvatarScreen();
+    } else if(state.screen === 'friends'){
+      body = renderFriendsScreen();
     }
 
     const showNav = !!state.profile;
@@ -7960,7 +8219,7 @@
           <button class="nav-btn ${state.screen==='add'?'active':''}" data-action="nav" data-screen="add">${iconAdd()}<span>Ajouter</span></button>
           <button class="nav-btn ${state.screen==='training'?'active':''}" data-action="nav" data-screen="training">${iconTraining()}<span>Sport</span></button>
           <button class="nav-btn ${state.screen==='history'?'active':''}" data-action="nav" data-screen="history">${iconHistory()}<span>Historique</span></button>
-          <button class="nav-btn ${state.screen==='profile'||state.screen==='avatar'?'active':''}" data-action="nav" data-screen="profile">${iconProfile()}<span>Profil</span></button>
+          <button class="nav-btn ${state.screen==='profile'||state.screen==='avatar'||state.screen==='friends'?'active':''}" data-action="nav" data-screen="profile">${iconProfile()}<span>Profil</span></button>
         </div>
       ` : ''}
       ${state.weeklyRecapOpen ? renderWeeklyRecapSheet() : ''}
@@ -8177,6 +8436,40 @@
       try{ localStorage.setItem('np_wander', wanderEnabled() ? 'off' : 'on'); }catch(e){}
       if(wanderEnabled()) pxWander('wave');
       render();
+    }
+
+    else if(action === 'friend-add'){
+      const inp = document.getElementById('friend-code');
+      await Friends.add(inp ? inp.value : state.friendCode);
+    }
+
+    else if(action === 'friend-copy' || action === 'friend-share'){
+      if(!Friends.me) return;
+      const code = Friends.me.code;
+      const txt = `Défie-moi sur NutriPanel ! Ajoute mon code ami ${code} dans Profil > Mon personnage > Défi entre potes : https://pixmaxime7-hub.github.io/nutrition-app/`;
+      if(action === 'friend-share' && navigator.share){ try{ await navigator.share({ text: txt }); }catch(e){} }
+      else { try{ await navigator.clipboard.writeText(action === 'friend-copy' ? code : txt); showToast('Code copié ✓'); }catch(e){ showToast('Ton code : ' + code); } }
+    }
+
+    else if(action === 'friend-mode'){
+      state.friendMode = el.dataset.m;
+      render();
+    }
+
+    else if(action === 'friend-open'){
+      state.friendSheet = el.dataset.id;
+      haptic('light');
+      render();
+    }
+
+    else if(action === 'friend-close'){
+      state.friendSheet = null;
+      render();
+    }
+
+    else if(action === 'friend-remove'){
+      await Friends.remove(el.dataset.id);
+      showToast('Ami retiré');
     }
 
     else if(action === 'px-acc'){
@@ -8988,6 +9281,7 @@
   });
 
   document.addEventListener('input', (e) => {
+    if(e.target.id === 'friend-code'){ state.friendCode = e.target.value; return; }
     if(e.target.dataset && e.target.dataset.ob && state.ob){
       state.ob.data[e.target.dataset.ob] = e.target.value;
       if(state.obError){ state.obError = ''; const er = document.querySelector('.ob-error'); if(er) er.remove(); }
