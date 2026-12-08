@@ -1368,6 +1368,185 @@
   .review-progress .review-bar i{ background: var(--brand); }
   @media (max-width: 380px){ .review-food{ flex-wrap: wrap; } .rf-meta{ order: 3; width: 100%; } }
 
+  /* =================== FINITIONS PREMIUM =================== */
+  /* Logo & icônes */
+  .logo-mark{ width: 22px; height: 22px; flex-shrink: 0; }
+  .brand-mark{ display:flex; align-items:center; gap: 8px; }
+  .ico{ width: 20px; height: 20px; flex-shrink: 0; }
+  .ico-inline{ width: 1.05em; height: 1.05em; vertical-align: -0.16em; margin-right: 2px; }
+  .ico-brand{ color: var(--brand); } .ico-carbs{ color: var(--carbs); } .ico-warn{ color: var(--carbs); }
+  .ico-flame{ color: #FF8A4C; } .ico-easy{ color: #34D399; } .ico-mid{ color: #F5B544; } .ico-hard{ color: #F87171; }
+  .advice-headline .ico-inline{ width: 1.15em; height: 1.15em; margin-right: 6px; }
+
+  /* Salutation & série */
+  .hello{ display:flex; align-items:flex-end; justify-content:space-between; gap: 12px; margin: 4px 0 18px; }
+  .hello .page-title{ margin: 2px 0 0; font-size: 27px; }
+  .hello-sub{ font-size: 12.5px; color: var(--ink-faint); text-transform: capitalize; font-weight: 500; }
+  .topbar .date{ display:none; }
+  .streak{ display:flex; align-items:center; gap: 5px; background: rgba(255,138,76,0.12); border: 1px solid rgba(255,138,76,0.3); color: #FFB37F; border-radius: 999px; padding: 7px 12px 7px 9px; flex-shrink: 0; }
+  .streak .ico{ width: 17px; height: 17px; color: #FF8A4C; }
+  .streak b{ font-size: 16px; font-weight: 800; color: #FFD2B3; }
+  .streak span{ font-size: 11.5px; font-weight: 600; }
+
+  /* Anneau principal */
+  .ring-main{ position: relative; }
+  .ring-main svg{ filter: drop-shadow(0 0 10px rgba(52,211,153,0.18)); }
+  .ring-main.goal-hit::before{ content:''; position:absolute; inset: -8px; border-radius: 50%; box-shadow: 0 0 34px 6px rgba(52,211,153,0.35); animation: goalGlow 2.4s ease-in-out infinite; }
+  @keyframes goalGlow{ 0%,100%{ opacity: 0.5; } 50%{ opacity: 1; } }
+
+  /* Hiérarchie des chiffres */
+  .ring-center .kcal-num{ font-size: 46px; font-weight: 800; letter-spacing: -0.045em; line-height: 1; }
+  .ring-center .kcal-label{ font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-faint); margin-top: 6px; }
+  .ring-center .kcal-goal{ font-size: 12px; color: var(--ink-dim); }
+  .m-val{ font-size: 17px; font-weight: 800; letter-spacing: -0.02em; }
+  .m-val .of{ font-size: 11px; font-weight: 500; color: var(--ink-faint); }
+  .stat-box .s-num{ font-size: 24px; font-weight: 800; letter-spacing: -0.03em; }
+  .stat-box .s-label{ font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--ink-faint); }
+  .goal-chip .g-val{ font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
+
+  /* Cartes en cascade */
+  #root.screen-enter .screen{ animation: none; }
+  #root.screen-enter .screen > *{ animation: cardIn 0.5s cubic-bezier(.2,.8,.2,1) both; }
+  #root.screen-enter .screen > *:nth-child(2){ animation-delay: 0.04s; }
+  #root.screen-enter .screen > *:nth-child(3){ animation-delay: 0.08s; }
+  #root.screen-enter .screen > *:nth-child(4){ animation-delay: 0.12s; }
+  #root.screen-enter .screen > *:nth-child(5){ animation-delay: 0.16s; }
+  #root.screen-enter .screen > *:nth-child(6){ animation-delay: 0.20s; }
+  #root.screen-enter .screen > *:nth-child(n+7){ animation-delay: 0.24s; }
+  @keyframes cardIn{ from{ opacity: 0; transform: translateY(12px); } to{ opacity: 1; transform: none; } }
+
+  /* Écrans vides illustrés */
+  .empty-illu{ display:flex; flex-direction:column; align-items:center; text-align:center; gap: 6px; padding: 22px 10px 18px; }
+  .empty-art{ position:relative; width: 76px; height: 76px; border-radius: 50%; display:flex; align-items:center; justify-content:center; margin-bottom: 8px;
+    background: radial-gradient(circle at 50% 40%, rgba(52,211,153,0.2), rgba(52,211,153,0.04) 70%); border: 1px solid rgba(52,211,153,0.25); }
+  .empty-art .ico{ width: 32px; height: 32px; color: var(--brand); }
+  .empty-art i{ position:absolute; width: 6px; height: 6px; border-radius: 50%; background: var(--brand); opacity: 0.5; animation: floaty 3s ease-in-out infinite; }
+  .empty-art i:nth-child(2){ top: 4px; right: 2px; }
+  .empty-art i:nth-child(3){ bottom: 8px; left: -4px; width: 4px; height: 4px; animation-delay: 1s; background: var(--carbs); }
+  .empty-art i:nth-child(4){ top: 18px; left: -8px; width: 5px; height: 5px; animation-delay: 2s; background: var(--protein); }
+  @keyframes floaty{ 0%,100%{ transform: translateY(0); } 50%{ transform: translateY(-5px); } }
+  .empty-illu b{ font-size: 15px; color: var(--ink); }
+  .empty-illu span{ font-size: 12.5px; color: var(--ink-dim); max-width: 260px; line-height: 1.45; }
+
+  /* Barre du bas flottante */
+  .bottom-nav{
+    bottom: calc(10px + env(safe-area-inset-bottom)); width: calc(100% - 24px); max-width: 460px;
+    border-radius: 26px; border: 1px solid rgba(255,255,255,0.1); border-top: 1px solid rgba(255,255,255,0.14);
+    background: rgba(24,24,28,0.78); -webkit-backdrop-filter: blur(22px) saturate(1.4); backdrop-filter: blur(22px) saturate(1.4);
+    padding: 6px; box-shadow: 0 14px 40px rgba(0,0,0,0.65);
+  }
+  .nav-btn{ border-radius: 20px; padding: 8px 0 7px; gap: 3px; font-size: 10px; transition: background 0.15s ease, color 0.15s ease; }
+  .nav-btn.active{ background: rgba(52,211,153,0.14); color: var(--brand); }
+  .nav-btn.active svg{ color: var(--brand); }
+  #root{ padding-bottom: calc(104px + env(safe-area-inset-bottom)); }
+  .rest-pill{ bottom: calc(86px + env(safe-area-inset-bottom)); }
+  .toast{ bottom: calc(96px + env(safe-area-inset-bottom)); }
+  #root:has(.rest-pill) .toast{ bottom: calc(160px + env(safe-area-inset-bottom)); }
+
+  /* Accueil */
+  .w2{ position:relative; min-height: 100vh; min-height: 100dvh; padding: calc(30px + env(safe-area-inset-top)) 22px calc(30px + env(safe-area-inset-bottom)); display:flex; flex-direction:column; overflow:hidden; }
+  .w2-glow{ position:absolute; top: -120px; left: 50%; transform: translateX(-50%); width: 420px; height: 420px; border-radius: 50%; background: radial-gradient(circle, rgba(52,211,153,0.22), transparent 65%); pointer-events:none; }
+  .w2-logo{ width: 58px; height: 58px; border-radius: 18px; background: #0B0B0D; border: 1px solid rgba(255,255,255,0.12); display:flex; align-items:center; justify-content:center; margin-bottom: 20px; position:relative; animation: cardIn 0.6s ease both; }
+  .w2-logo .logo-mark{ width: 36px; height: 36px; }
+  .w2-title{ font-size: 32px; line-height: 1.08; font-weight: 800; letter-spacing: -0.04em; margin: 0 0 10px; position:relative; animation: cardIn 0.6s ease 0.05s both; }
+  .w2-title span{ color: var(--brand); }
+  .w2-lead{ font-size: 15px; color: var(--ink-dim); margin: 0 0 18px; animation: cardIn 0.6s ease 0.1s both; }
+  .w2-list{ display:flex; flex-direction:column; gap: 8px; flex: 1; }
+  .w2-item{ display:flex; gap: 12px; align-items:center; background: linear-gradient(180deg, #17171B, #121215); border: 1px solid rgba(255,255,255,0.09); border-radius: 15px; padding: 10px 12px; animation: cardIn 0.55s cubic-bezier(.2,.8,.2,1) both; }
+  .w2-ico{ width: 36px; height: 36px; border-radius: 11px; background: var(--brand-soft); color: var(--brand); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .w2-item b{ display:block; font-size: 14.5px; margin-bottom: 2px; }
+  .w2-item span{ font-size: 12px; color: var(--ink-dim); line-height: 1.35; }
+  .w2-actions{ display:flex; flex-direction:column; gap: 8px; margin-top: 18px; animation: cardIn 0.6s ease 0.6s both; }
+  .w2-actions .btn{ margin: 0; padding: 16px; font-size: 15.5px; border-radius: 14px; }
+
+  /* Création du profil en étapes */
+  .ob{ padding-top: calc(18px + env(safe-area-inset-top)); min-height: 100vh; min-height: 100dvh; display:flex; flex-direction:column; }
+  .ob-top{ display:flex; align-items:center; gap: 12px; margin-bottom: 22px; }
+  .ob-back{ background: var(--surface); border: 1px solid rgba(255,255,255,0.1); color: var(--ink); border-radius: 12px; min-width: 38px; height: 38px; font-size: 20px; padding: 0 12px; }
+  .ob > .ob-back{ align-self:flex-start; font-size: 14px; font-weight: 600; margin-bottom: 18px; }
+  .ob-progress{ flex: 1; height: 6px; border-radius: 4px; background: rgba(255,255,255,0.08); overflow: hidden; }
+  .ob-progress i{ display:block; height: 100%; border-radius: 4px; background: linear-gradient(90deg, #1FA874, #7CF0C0); transition: width 0.35s cubic-bezier(.2,.8,.2,1); }
+  .ob-count{ font-size: 12px; color: var(--ink-faint); font-weight: 600; }
+  .ob-kicker{ font-size: 11.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--brand); margin-bottom: 6px; }
+  .ob-title{ font-size: 28px; font-weight: 800; letter-spacing: -0.035em; margin: 0 0 6px; }
+  .ob-lead{ font-size: 14.5px; color: var(--ink-dim); margin: 0 0 22px; line-height: 1.45; }
+  .ob-logo{ width: 54px; height: 54px; border-radius: 16px; background: #0B0B0D; border: 1px solid rgba(255,255,255,0.12); display:flex; align-items:center; justify-content:center; margin-bottom: 16px; }
+  .ob-logo .logo-mark{ width: 30px; height: 30px; }
+  .ob-choices{ display:flex; flex-direction:column; gap: 9px; margin-bottom: 16px; }
+  .ob-choice{ display:flex; align-items:center; gap: 12px; text-align:left; width: 100%; background: #17171B; border: 1px solid rgba(255,255,255,0.1); border-radius: 15px; padding: 13px 14px; color: var(--ink); transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease; }
+  .ob-choice:active{ transform: scale(0.98); }
+  .ob-choice.on{ border-color: var(--brand); background: rgba(52,211,153,0.08); }
+  .ob-choice-ico{ width: 36px; height: 36px; border-radius: 11px; background: var(--surface-soft); color: var(--ink-dim); display:flex; align-items:center; justify-content:center; flex-shrink: 0; }
+  .ob-choice.on .ob-choice-ico{ background: var(--brand-soft); color: var(--brand); }
+  .ob-choice-txt{ flex: 1; display:flex; flex-direction:column; gap: 2px; }
+  .ob-choice-txt b{ font-size: 14.5px; }
+  .ob-choice-txt span{ font-size: 12px; color: var(--ink-faint); }
+  .ob-radio{ width: 20px; height: 20px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.2); flex-shrink: 0; }
+  .ob-choice.on .ob-radio{ border-color: var(--brand); background: radial-gradient(circle, var(--brand) 45%, transparent 50%); }
+  .ob-chips{ display:flex; flex-wrap: wrap; gap: 8px; }
+  .ob-chip{ background: #17171B; border: 1px solid rgba(255,255,255,0.1); color: var(--ink-dim); border-radius: 12px; padding: 10px 14px; font-size: 14px; font-weight: 600; }
+  .ob-chip small{ display:block; font-size: 11px; font-weight: 500; color: var(--ink-faint); margin-top: 1px; }
+  .ob-chip.on{ background: var(--ink); color: #000; border-color: var(--ink); }
+  .ob-chip.on small{ color: #444; }
+  .ob-chips-num{ flex-wrap: nowrap; gap: 5px; }
+  .ob-chips-num .ob-chip{ flex: 1; min-width: 0; padding: 13px 0; font-size: 16px; }
+  .ob-next{ margin-top: auto; padding: 16px; font-size: 15.5px; border-radius: 14px; }
+  .ob .field-row .field{ min-width: 0; }
+  .ob-error{ background: var(--danger-soft); color: var(--danger); border-radius: 12px; padding: 10px 12px; font-size: 13px; margin-bottom: 12px; }
+  .ob-result{ justify-content: center; }
+  .ob-calc{ display:flex; flex-direction:column; gap: 10px; margin-bottom: 30px; }
+  .ob-calc-line{ display:flex; align-items:center; gap: 10px; font-size: 14.5px; color: var(--ink-dim); opacity: 0; animation: cardIn 0.45s ease both; }
+  .ob-calc-line .ico{ color: var(--brand); }
+  .ob-res{ opacity: 0; animation: cardIn 0.6s ease both; }
+  .ob-kcal{ font-size: 64px; font-weight: 800; letter-spacing: -0.05em; line-height: 1; margin: 8px 0 18px; }
+  .ob-kcal small{ font-size: 18px; color: var(--ink-faint); font-weight: 600; margin-left: 6px; letter-spacing: 0; }
+  .ob-macros{ display:grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 18px; }
+  .ob-macros div{ background: #17171B; border: 1px solid rgba(255,255,255,0.09); border-radius: 14px; padding: 12px; display:flex; flex-direction:column; gap: 3px; }
+  .ob-macros b{ font-size: 20px; font-weight: 800; }
+  .ob-macros span{ font-size: 11.5px; color: var(--ink-faint); }
+
+  /* Record & badges */
+  .record-overlay{ position: fixed; inset: 0; z-index: 85; background: rgba(0,0,0,0.75); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); display:flex; align-items:center; justify-content:center; padding: 24px; animation: fadeIn 0.2s ease; }
+  .record-card{ width: 100%; max-width: 340px; text-align:center; background: radial-gradient(120% 80% at 50% 0%, rgba(245,181,68,0.18), #141417 60%); border: 1px solid rgba(245,181,68,0.35); border-radius: 24px; padding: 28px 22px 20px; animation: recordPop 0.5s cubic-bezier(.2,.9,.3,1.3); }
+  @keyframes recordPop{ from{ transform: scale(0.85); opacity: 0; } to{ transform: none; opacity: 1; } }
+  .record-medal{ width: 74px; height: 74px; margin: 0 auto 14px; border-radius: 50%; display:flex; align-items:center; justify-content:center; background: linear-gradient(135deg, #FFD27A, #E59A1E); color: #2A1A00; box-shadow: 0 0 40px rgba(245,181,68,0.5); }
+  .record-medal .ico{ width: 36px; height: 36px; }
+  .record-kicker{ font-size: 11.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--carbs); }
+  .record-title{ font-size: 22px; font-weight: 800; letter-spacing: -0.02em; margin: 6px 0 4px; }
+  .record-perf{ font-size: 14px; color: var(--ink-dim); }
+  .record-gain{ font-size: 13px; color: var(--ink-dim); margin: 14px 0 18px; background: rgba(255,255,255,0.05); border-radius: 12px; padding: 10px; }
+  .record-gain b{ color: var(--ink); }
+  .record-gain span{ color: var(--brand); font-weight: 700; margin-left: 4px; }
+  .badge-toast{ position: fixed; top: calc(14px + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); z-index: 95; display:flex; align-items:center; gap: 12px; background: #18181C; border: 1px solid rgba(245,181,68,0.4); border-radius: 18px; padding: 10px 18px 10px 10px; box-shadow: 0 16px 40px rgba(0,0,0,0.6); animation: badgeDrop 3.6s ease forwards; }
+  @keyframes badgeDrop{ 0%{ opacity:0; transform: translate(-50%, -30px); } 10%,85%{ opacity:1; transform: translate(-50%, 0); } 100%{ opacity:0; transform: translate(-50%, -20px); } }
+  .badge-toast-ico{ width: 40px; height: 40px; border-radius: 12px; background: linear-gradient(135deg, #FFD27A, #E59A1E); color: #2A1A00; display:flex; align-items:center; justify-content:center; }
+  .badge-toast span{ display:block; font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--carbs); font-weight: 700; }
+  .badge-toast b{ font-size: 15px; }
+  .badge-count{ font-size: 11.5px; color: var(--ink-dim); text-transform: none; letter-spacing: 0; font-weight: 600; }
+  .badge-grid{ display:grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .badge-item{ background: var(--surface-soft); border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; padding: 12px 6px 10px; text-align:center; display:flex; flex-direction:column; align-items:center; gap: 3px; opacity: 0.55; }
+  .badge-item.on{ opacity: 1; border-color: rgba(245,181,68,0.35); background: linear-gradient(180deg, rgba(245,181,68,0.1), var(--surface-soft)); }
+  .badge-ico{ width: 38px; height: 38px; border-radius: 12px; display:flex; align-items:center; justify-content:center; background: rgba(255,255,255,0.06); color: var(--ink-faint); margin-bottom: 4px; }
+  .badge-item.on .badge-ico{ background: linear-gradient(135deg, #FFD27A, #E59A1E); color: #2A1A00; }
+  .badge-item b{ font-size: 12px; line-height: 1.2; }
+  .badge-item span{ font-size: 10.5px; color: var(--ink-faint); line-height: 1.25; }
+
+  /* Calendrier de régularité */
+  .cal-wrap{ display:flex; gap: 6px; }
+  .cal-days{ display:grid; grid-template-rows: repeat(7, 1fr); gap: 3px; font-size: 9px; color: var(--ink-faint); padding-top: 1px; }
+  .cal-days span{ height: 100%; display:flex; align-items:center; }
+  .cal-grid{ flex: 1; display:grid; grid-template-columns: repeat(17, 1fr); gap: 3px; }
+  .cal-col{ display:grid; grid-template-rows: repeat(7, 1fr); gap: 3px; }
+  .cal-cell{ display:block; aspect-ratio: 1; border-radius: 3px; background: rgba(255,255,255,0.06); }
+  .cal-cell.l1{ background: rgba(52,211,153,0.25); }
+  .cal-cell.l2{ background: rgba(52,211,153,0.6); }
+  .cal-cell.l3{ background: #34D399; box-shadow: 0 0 6px rgba(52,211,153,0.5); }
+  .cal-cell.future{ background: transparent; border: 1px dashed rgba(255,255,255,0.06); }
+  .cal-cell.today{ outline: 1.5px solid var(--ink); outline-offset: 1px; }
+  .cal-legend{ display:flex; justify-content:space-between; align-items:center; gap: 8px; flex-wrap: wrap; margin-top: 12px; font-size: 12px; color: var(--ink-dim); }
+  .cal-scale{ display:flex; align-items:center; gap: 3px; font-size: 10.5px; color: var(--ink-faint); }
+  .cal-scale .cal-cell{ width: 10px; height: 10px; }
+
   /* Adaptation à chaque taille d'écran */
   @media (max-width: 360px){
     .screen{ padding: 6px 14px 18px; }
@@ -1646,7 +1825,7 @@
         await loadData();
         if(state.profile){
           if(state.afterSplashScreen === 'welcome') state.afterSplashScreen = 'today';
-          if(state.screen === 'welcome') state.screen = 'today';
+          if(['welcome', 'login', 'onboarding'].includes(state.screen)) state.screen = 'today';
         }
       }
       if(changed || state.screen === 'profile') render();
@@ -1733,6 +1912,10 @@
         if(action === 'cloud-signin'){
           await Cloud.signIn(email, password);
           Cloud.message = '';
+          if(state.screen === 'login'){
+            if(state.profile){ state.screen = 'today'; }
+            else { Cloud.message = 'Connecté. Aucun profil trouvé sur ce compte : crée-le depuis l’accueil.'; }
+          }
           showToast('Connecté, données synchronisées ✓');
         } else {
           const r = await Cloud.signUp(email, password);
@@ -2606,42 +2789,14 @@
     if(el){ el.classList.add('intro-out'); setTimeout(go, 380); } else go();
   }
 
-  function renderWelcome(){
-    return `
-      <div class="welcome-wrap">
-        <div class="welcome-badge">${iconLeaf()}</div>
-        <h1>Bienvenue sur <b>NutriPanel</b></h1>
-        <p class="lead">Ton suivi nutritionnel personnalisé : des objectifs calculés selon ton profil et ton activité, et un journal simple pour tout suivre au quotidien — repas comme boissons.</p>
-
-        <div class="welcome-features">
-          <div class="welcome-feature">
-            <div class="wf-icon" style="background:var(--brand-soft); color:var(--brand-dark);">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
-            </div>
-            <div class="wf-text"><b>Objectifs sur-mesure</b><span>Calories et macros calculés selon ton profil et ton niveau d'activité.</span></div>
-          </div>
-          <div class="welcome-feature">
-            <div class="wf-icon" style="background:var(--carbs-soft); color:var(--carbs);">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
-            </div>
-            <div class="wf-text"><b>Repas & boissons</b><span>Café, whey, boissons énergisantes… ajoute tout ce que tu consommes en quelques secondes.</span></div>
-          </div>
-          <div class="welcome-feature">
-            <div class="wf-icon" style="background:var(--fat-soft); color:var(--fat);">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19h16M7 19V9M12 19V5M17 19v7"/></svg>
-            </div>
-            <div class="wf-text"><b>Jauges au quotidien</b><span>Macros et micronutriments se remplissent au fil de tes repas, jour après jour.</span></div>
-          </div>
-        </div>
-
-        <button class="btn" data-action="start-onboarding">Commencer</button>
-      </div>
-    `;
-  }
-
   /* ---------------------------------------------------------------------
      ÉCRAN: AUJOURD'HUI
   --------------------------------------------------------------------- */
+  function greeting(){
+    const h = new Date().getHours();
+    return h < 5 ? 'Bonne nuit' : h < 12 ? 'Bonjour' : h < 18 ? 'Bon après-midi' : 'Bonsoir';
+  }
+
   function renderToday(){
     const t = state.profile.targets;
     const dk = todayKey();
@@ -2668,7 +2823,13 @@
 
     return `
       <div class="screen">
-        <h1 class="page-title">Aujourd'hui</h1>
+        <div class="hello">
+          <div>
+            <div class="hello-sub">${new Date().toLocaleDateString('fr-FR', { weekday:'long', day:'numeric', month:'long' })}</div>
+            <h1 class="page-title">${greeting()}${state.profile.prenom ? ', ' + escHtml(state.profile.prenom) : ''}</h1>
+          </div>
+          ${logStreak() > 0 ? `<div class="streak">${ico('flame')}<b>${logStreak()}</b><span>jour${logStreak() > 1 ? 's' : ''}</span></div>` : ''}
+        </div>
 
         <div class="card">
           <div class="card-title">Conseil du jour</div>
@@ -2686,11 +2847,14 @@
 
         <div class="card">
           <div class="card-title">Calories</div>
+          <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+            <linearGradient id="kcalGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8CF5CB"/><stop offset="0.55" stop-color="#34D399"/><stop offset="1" stop-color="#0E9F6E"/></linearGradient>
+          </defs></svg>
           <div class="ring-cluster">
-            <div class="ring-main">
-              ${ringSvg(188, 14, kcalPct, 'var(--brand)', 'var(--surface-soft)')}
+            <div class="ring-main ${kcalPct >= 0.95 && kcalPct <= 1.1 ? 'goal-hit' : ''}">
+              ${ringSvg(188, 14, kcalPct, 'url(#kcalGrad)', 'var(--surface-soft)')}
               <div class="ring-center">
-                <div class="kcal-num">${Math.round(totals.kcal)}</div>
+                <div class="kcal-num" data-count="${Math.round(totals.kcal)}">${Math.round(totals.kcal)}</div>
                 <div class="kcal-label">kcal consommées</div>
                 <div class="kcal-goal">objectif ${t.calories} kcal</div>
               </div>
@@ -2742,7 +2906,7 @@
             <span style="font-family:var(--font-mono); color:var(--ink-faint); text-transform:none; font-size:12px; font-weight:400;">${entries.length} entrée${entries.length>1?'s':''}</span>
           </div>
           ${entries.length === 0 ? `
-            <div class="empty-state">Rien d'enregistré pour l'instant.<br>Ajoute ton premier aliment ou boisson depuis l'onglet "Ajouter".</div>
+            ${emptyState('meal', 'Ton journal est vide', 'Ajoute ton premier repas depuis l’onglet « Ajouter ».')}
           ` : entries.slice().reverse().map(e => `
             <div class="meal-entry">
               <div class="meal-entry-info">
@@ -2817,7 +2981,7 @@
         .sort((a, b) => a.s - b.s)
         .map(x => x.f);
     }
-    if(filtered.length === 0) return `<div class="empty-state">Aucun résultat.${state.searchQuery.trim() ? '<br>Essaie le scanner, ou ajoute-le en aliment personnalisé.' : ''}</div>`;
+    if(filtered.length === 0) return emptyState('search', 'Aucun aliment trouvé', state.searchQuery.trim() ? 'Essaie le scanner, ou ajoute-le en aliment personnalisé.' : '');
     return filtered.map(f => `
             <button class="food-item" data-action="pick-food" data-food="${escHtml(f.id)}">
               <span class="food-item-name">${(state.favorites || []).includes(f.id) ? '<span class="quick-star">★</span> ' : ''}${escHtml(f.name)}</span>
@@ -3213,6 +3377,7 @@
               : (targets.meta ? renderTargetsExplain(targets) : `<div class="chart-note">Appuie sur « Calculer mes objectifs » pour profiter du nouveau calcul détaillé.</div>`)) : ''}
           </div>
         ` : ''}
+        ${state.profile ? renderBadgesCard() : ''}
         ${Object.keys(state.customExercises || {}).length ? `
           <div class="card">
             <div class="card-title">Mes exercices</div>
@@ -3697,7 +3862,7 @@
     if(pill){
       const t = pill.querySelector('.rest-time');
       const bar = pill.querySelector('.rest-bar i');
-      if(t) t.textContent = r.done ? 'C’est reparti 💪' : fmtClock(left);
+      if(t) t.textContent = r.done ? 'C’est reparti !' : fmtClock(left);
       if(bar) bar.style.width = (r.done ? 100 : Math.max(0, Math.min(100, (1 - left / r.total) * 100))) + '%';
       pill.classList.toggle('done', r.done);
     }
@@ -3711,7 +3876,7 @@
       <div class="rest-pill ${r.done ? 'done' : ''}">
         <div class="rest-main">
           <span class="rest-label">Repos</span>
-          <span class="rest-time">${r.done ? 'C’est reparti 💪' : fmtClock(left)}</span>
+          <span class="rest-time">${r.done ? 'C’est reparti !' : fmtClock(left)}</span>
         </div>
         <div class="rest-actions">
           <button data-action="rest-adjust" data-delta="-15" aria-label="Moins 15 secondes">−15</button>
@@ -4556,6 +4721,453 @@
       </div>`;
   }
 
+
+  /* ---------------------------------------------------------------------
+     IDENTITÉ VISUELLE : logo, icônes, écrans vides
+  --------------------------------------------------------------------- */
+  function logoMark(cls){
+    return `<svg class="logo-mark ${cls || ''}" viewBox="0 0 24 24" aria-hidden="true">
+      <defs><linearGradient id="lmGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7CF0C0"/><stop offset="1" stop-color="#1FA874"/></linearGradient></defs>
+      <path d="M4 20c8 0 14-6 14-14V4h-2C8 4 4 10 4 18v2Z" fill="url(#lmGrad)"/>
+      <path d="M4 20 14 10" stroke="#000" stroke-width="1.15" stroke-linecap="round"/>
+    </svg>`;
+  }
+
+  const ICO = {
+    sun:    '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+    alert:  '<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/>',
+    chart:  '<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>',
+    plate:  '<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="3.5"/><path d="M2 5v6a2 2 0 0 0 2 2V21M2 5v4M4 5v4M22 21V3c-1.7 0-3 2-3 5v5h3"/>',
+    flame:  '<path d="M12 22c4 0 7-2.9 7-7 0-3.6-2.4-6-4-8 0 2.5-1.5 4-3 4 .5-3-1-6-4-8 .3 3-3 5.8-3 11 0 4.1 3 8 7 8Z"/>',
+    check:  '<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',
+    scale:  '<path d="M12 3v18M5 21h14M6 7h12M6 7l-3 7a3 3 0 0 0 6 0L6 7ZM18 7l-3 7a3 3 0 0 0 6 0l-3-7Z"/>',
+    trophy: '<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>',
+    wind:   '<path d="M3 8h11a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7"/>',
+    up:     '<path d="m3 17 6-6 4 4 8-8"/><path d="M14 7h7v7"/>',
+    down:   '<path d="m3 7 6 6 4-4 8 8"/><path d="M14 17h7v-7"/>',
+    info:   '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/>',
+    star:   '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/>',
+    dumbbell:'<path d="M6 7v10M18 7v10M3 9v6M21 9v6M6 12h12"/>',
+    refresh:'<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>',
+    arrow:  '<path d="M5 12h14M13 6l6 6-6 6"/>',
+    target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',
+    message:'<path d="M21 12a8 8 0 0 1-11.8 7L3 21l2-5.6A8 8 0 1 1 21 12Z"/>',
+    sparkle:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8Z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8Z"/>',
+    brain:  '<path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 6 1V5a2 2 0 0 0-3-1ZM15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-6 1"/>',
+    cloud:  '<path d="M17.5 19a4.5 4.5 0 1 0-1.4-8.8A6 6 0 0 0 4.3 12.5 3.5 3.5 0 0 0 6.5 19Z"/>',
+    dotG:   '<circle cx="12" cy="12" r="6" fill="currentColor" stroke="none"/>',
+    calendar:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+    search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
+    run:    '<circle cx="14" cy="4" r="2"/><path d="m6 20 3-6 3 2v5M9 14l1-5 4 1 3 3M10 9 7 10l-2 3"/>',
+    user:   '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+    leaf:   '<path d="M4 20c8 0 14-6 14-14V4h-2C8 4 4 10 4 18v2Z"/><path d="M4 20 14 10"/>',
+    scan:   '<path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2"/><path d="M8 8v8M11 8v8M14 8v8M17 8v8"/>',
+    sync:   '<path d="M21 12a9 9 0 0 1-15.5 6.2M3 12A9 9 0 0 1 18.5 5.8"/><path d="M21 4v5h-5M3 20v-5h5"/>',
+    medal:  '<circle cx="12" cy="15" r="6"/><path d="M8.5 10 6 3h4l2 4 2-4h4l-2.5 7"/><path d="m12 12.5 1 2 2.2.3-1.6 1.5.4 2.2-2-1.1-2 1.1.4-2.2-1.6-1.5 2.2-.3Z"/>',
+  };
+  function ico(name, cls){
+    return `<svg class="ico ${cls || ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[name] || ''}</svg>`;
+  }
+
+  // Les émojis restants sont remplacés par des icônes fines au moment de l'affichage
+  const EMOJI_ICONS = {
+    '🌅':['sun','ico-carbs'], '⚠️':['alert','ico-warn'], '⚠':['alert','ico-warn'], '📊':['chart',''], '🍽️':['plate',''], '🍽':['plate',''],
+    '🔥':['flame','ico-flame'], '👍':['check','ico-brand'], '⚖️':['scale',''], '⚖':['scale',''], '🏆':['trophy','ico-carbs'], '💨':['wind',''],
+    '📈':['up','ico-brand'], '📉':['down','ico-warn'], '😮':['info',''], '⭐':['star','ico-carbs'], '💪':['dumbbell','ico-brand'],
+    '🔄':['refresh',''], '➡️':['arrow',''], '➡':['arrow',''], '🎯':['target','ico-brand'], '👌':['check','ico-brand'], '💬':['message',''],
+    '✨':['sparkle','ico-brand'], '🧠':['brain','ico-brand'], '☁️':['cloud',''], '☁':['cloud',''], '🎉':['sparkle','ico-carbs'],
+    '😌':['dotG','ico-easy'], '😐':['dotG','ico-mid'], '🥵':['dotG','ico-hard'],
+  };
+  const EMOJI_RE = new RegExp(Object.keys(EMOJI_ICONS).sort((a,b) => b.length - a.length).map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), 'g');
+  function iconifyEmojis(html){
+    return html.replace(EMOJI_RE, m => { const [n, c] = EMOJI_ICONS[m]; return ico(n, 'ico-inline ' + c); });
+  }
+
+  const EMPTY_ART = {
+    meal: 'plate', session: 'dumbbell', history: 'calendar', search: 'search', activity: 'run', exo: 'dumbbell',
+  };
+  function emptyState(kind, title, text){
+    return `
+      <div class="empty-illu">
+        <div class="empty-art">${ico(EMPTY_ART[kind] || 'leaf')}<i></i><i></i><i></i></div>
+        <b>${title}</b>
+        ${text ? `<span>${text}</span>` : ''}
+      </div>`;
+  }
+
+  // Chiffres qui défilent à l'ouverture d'un écran
+  function animateCounters(){
+    document.querySelectorAll('[data-count]').forEach(el => {
+      const target = parseFloat(el.dataset.count) || 0;
+      const dec = parseInt(el.dataset.dec || '0', 10);
+      const t0 = performance.now(), dur = 750;
+      const step = (now) => {
+        const p = Math.min(1, (now - t0) / dur);
+        const e = 1 - Math.pow(1 - p, 3);
+        el.textContent = (target * e).toFixed(dec).replace('.', ',');
+        if(p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    });
+  }
+
+  /* ---------------------------------------------------------------------
+     SÉRIE, RECORDS, BADGES, CALENDRIER
+  --------------------------------------------------------------------- */
+  function logStreak(){
+    let n = 0;
+    const d = new Date();
+    if(!(state.logs[dateKeyOf(d)] || []).length) d.setDate(d.getDate() - 1);   // la journée en cours ne casse pas la série
+    while((state.logs[dateKeyOf(d)] || []).length){ n++; d.setDate(d.getDate() - 1); }
+    return n;
+  }
+
+  function e1rm(weight, reps){
+    const w = parseFloat(weight) || 0, r = parseInt(reps, 10) || 0;
+    if(!w || !r) return 0;
+    return w * (1 + Math.min(r, 12) / 30);           // formule d'Epley
+  }
+
+  // Meilleure perf passée sur un exercice (hors entrée donnée)
+  function bestE1rm(exercise, excludeId){
+    let best = 0;
+    Object.values(state.sessions).forEach(s => (s.exercises || []).forEach(e => {
+      if(e.exercise === exercise && e.id !== excludeId) best = Math.max(best, e1rm(e.weight, e.reps));
+    }));
+    return best;
+  }
+
+  function showRecord(ex, now, before){
+    const gain = Math.round((now - before) * 10) / 10;
+    const host = document.createElement('div');
+    host.className = 'record-overlay';
+    host.innerHTML = `
+      <div class="record-card">
+        <div class="record-medal">${ico('trophy')}</div>
+        <div class="record-kicker">Nouveau record</div>
+        <div class="record-title">${escHtml(ex.exercise)}</div>
+        <div class="record-perf">${ex.sets} × ${ex.reps} · ${String(ex.weight).replace('.', ',')} kg</div>
+        <div class="record-gain">Force estimée (1RM) : <b>${String(Math.round(now * 10) / 10).replace('.', ',')} kg</b> <span>+${String(gain).replace('.', ',')} kg</span></div>
+        <button class="btn" data-action="close-record">Continuer</button>
+      </div>`;
+    document.body.appendChild(host);
+    haptic('success');
+    confetti();
+  }
+
+  function dayIsOnTarget(dk){
+    const entries = state.logs[dk] || [];
+    if(!entries.length) return false;
+    const t = state.profile.targets;
+    const tot = dayTotals(dk);
+    return Math.abs(tot.kcal - t.calories) <= Math.max(150, t.calories * 0.1);
+  }
+
+  function sessionDoneOn(dk){
+    return Object.values(state.sessions).some(s => s.date === dk && s.status === 'terminee' && (s.exercises || []).length);
+  }
+
+  function computeBadges(){
+    const t = state.profile.targets;
+    const done = Object.values(state.sessions).filter(s => s.status === 'terminee' && (s.exercises || []).length).length;
+    const streak = logStreak();
+    // meilleure série de jours d'affilée avec protéines atteintes
+    let protRun = 0, protBest = 0;
+    const days = Object.keys(state.logs).sort();
+    let prev = null;
+    days.forEach(dk => {
+      const ok = dayTotals(dk).protein >= t.protein - toleranceFor('protein', t.protein);
+      const consecutive = prev && (new Date(dk + 'T00:00:00') - new Date(prev + 'T00:00:00')) === 86400000;
+      protRun = ok ? (consecutive ? protRun + 1 : 1) : 0;
+      protBest = Math.max(protBest, protRun);
+      prev = dk;
+    });
+    let records = 0;
+    const firstSeen = {};
+    Object.values(state.sessions).sort((a,b) => a.date < b.date ? -1 : 1).forEach(s => (s.exercises || []).forEach(e => {
+      const v = e1rm(e.weight, e.reps);
+      if(!v) return;
+      if(firstSeen[e.exercise] != null && v > firstSeen[e.exercise]) records++;
+      firstSeen[e.exercise] = Math.max(firstSeen[e.exercise] || 0, v);
+    }));
+    const scanned = Object.values(state.customFoods).filter(f => f.barcode).length;
+    const weighs = Object.keys(state.weights).length;
+    return [
+      { id:'streak3',  icon:'flame',    name:'Lancé',          desc:'3 jours de suivi d’affilée',       val: streak, goal: 3 },
+      { id:'streak7',  icon:'flame',    name:'Régulier',       desc:'7 jours de suivi d’affilée',       val: streak, goal: 7 },
+      { id:'streak30', icon:'flame',    name:'Inarrêtable',    desc:'30 jours de suivi d’affilée',      val: streak, goal: 30 },
+      { id:'sess1',    icon:'dumbbell', name:'Première séance',desc:'Terminer une séance',              val: done, goal: 1 },
+      { id:'sess10',   icon:'dumbbell', name:'Assidu',         desc:'10 séances terminées',             val: done, goal: 10 },
+      { id:'sess50',   icon:'dumbbell', name:'Machine',        desc:'50 séances terminées',             val: done, goal: 50 },
+      { id:'sess100',  icon:'medal',    name:'Centurion',      desc:'100 séances terminées',            val: done, goal: 100 },
+      { id:'prot7',    icon:'target',   name:'Protéiné',       desc:'Protéines atteintes 7 jours d’affilée', val: protBest, goal: 7 },
+      { id:'pr1',      icon:'trophy',   name:'Record battu',   desc:'Battre un record sur un exercice', val: records, goal: 1 },
+      { id:'pr10',     icon:'trophy',   name:'Collectionneur', desc:'10 records battus',                val: records, goal: 10 },
+      { id:'scan1',    icon:'scan',     name:'Scanner',        desc:'Scanner un premier produit',       val: scanned, goal: 1 },
+      { id:'weigh5',   icon:'scale',    name:'Suivi du poids', desc:'5 pesées enregistrées',            val: weighs, goal: 5 },
+    ].map(b => ({ ...b, unlocked: b.val >= b.goal }));
+  }
+
+  // Signale un badge tout juste débloqué
+  function checkNewBadges(){
+    let seen = [];
+    try{ seen = JSON.parse(localStorage.getItem('np_badges') || '[]'); }catch(e){}
+    const first = !localStorage.getItem('np_badges');
+    const unlocked = computeBadges().filter(b => b.unlocked);
+    const fresh = unlocked.filter(b => !seen.includes(b.id));
+    try{ localStorage.setItem('np_badges', JSON.stringify(unlocked.map(b => b.id))); }catch(e){}
+    if(first || !fresh.length) return;
+    const b = fresh[fresh.length - 1];
+    setTimeout(() => {
+      const host = document.createElement('div');
+      host.className = 'badge-toast';
+      host.innerHTML = `<div class="badge-toast-ico">${ico(b.icon)}</div><div><span>Badge débloqué</span><b>${b.name}</b></div>`;
+      document.body.appendChild(host);
+      haptic('success');
+      setTimeout(() => host.remove(), 3600);
+    }, 600);
+  }
+
+  function renderBadgesCard(){
+    const badges = computeBadges();
+    const n = badges.filter(b => b.unlocked).length;
+    return `
+      <div class="card">
+        <div class="card-title"><span>Badges</span><span class="badge-count">${n}/${badges.length}</span></div>
+        <div class="badge-grid">
+          ${badges.map(b => `
+            <div class="badge-item ${b.unlocked ? 'on' : ''}">
+              <div class="badge-ico">${ico(b.icon)}</div>
+              <b>${b.name}</b>
+              <span>${b.unlocked ? b.desc : `${Math.min(b.val, b.goal)}/${b.goal}`}</span>
+            </div>`).join('')}
+        </div>
+      </div>`;
+  }
+
+  function renderConsistencyCard(){
+    const weeks = 17;
+    const today = new Date(); today.setHours(0,0,0,0);
+    const dow = (today.getDay() + 6) % 7;                       // lundi = 0
+    const start = new Date(today); start.setDate(today.getDate() - dow - (weeks - 1) * 7);
+    let cells = '', good = 0, tracked = 0;
+    for(let w = 0; w < weeks; w++){
+      let col = '';
+      for(let d = 0; d < 7; d++){
+        const day = new Date(start); day.setDate(start.getDate() + w * 7 + d);
+        const dk = dateKeyOf(day);
+        const future = day > today;
+        let lvl = 0;
+        if(!future){
+          const logged = (state.logs[dk] || []).length > 0;
+          const onT = dayIsOnTarget(dk), sess = sessionDoneOn(dk);
+          lvl = onT && sess ? 3 : (onT || sess) ? 2 : logged ? 1 : 0;
+          if(lvl >= 2) good++;
+          if(lvl >= 1) tracked++;
+        }
+        col += `<i class="cal-cell l${lvl} ${future ? 'future' : ''} ${dk === todayKey() ? 'today' : ''}" title="${dk}"></i>`;
+      }
+      cells += `<div class="cal-col">${col}</div>`;
+    }
+    return `
+      <div class="card">
+        <div class="card-title"><span>Régularité</span><span class="badge-count">${logStreak()} j de série</span></div>
+        <div class="cal-wrap">
+          <div class="cal-days"><span>L</span><span></span><span>M</span><span></span><span>V</span><span></span><span>D</span></div>
+          <div class="cal-grid">${cells}</div>
+        </div>
+        <div class="cal-legend">
+          <span>${good} jours réussis · ${tracked} jours suivis</span>
+          <span class="cal-scale">Moins <i class="cal-cell l0"></i><i class="cal-cell l1"></i><i class="cal-cell l2"></i><i class="cal-cell l3"></i> Plus</span>
+        </div>
+        <div class="chart-note">Clair : repas saisis · Vert : calories dans la cible ou séance faite · Vert vif : les deux.</div>
+      </div>`;
+  }
+
+  /* ---------------------------------------------------------------------
+     ACCUEIL, CONNEXION, CRÉATION DU PROFIL EN ÉTAPES
+  --------------------------------------------------------------------- */
+  function renderWelcome(){
+    const feats = [
+      ['target', 'Des objectifs faits pour toi', 'Calories et macros calculées selon ton corps, ton quotidien et ton sport.'],
+      ['plate', 'Un suivi en quelques secondes', 'Recherche, favoris, scanner de code-barres et repas d’hier en un appui.'],
+      ['dumbbell', 'Ton coach de muscu', 'Séances, RPE, minuteur de repos, records et fiches techniques en vidéo.'],
+      ['sparkle', 'Des conseils au bon moment', 'Point d’étape, bilan de journée et aliments pour combler tes manques.'],
+      ['sync', 'Partout avec toi', 'Tes données sauvegardées et synchronisées entre iPhone et Mac.'],
+    ];
+    return `
+      <div class="w2">
+        <div class="w2-glow"></div>
+        <div class="w2-logo">${logoMark()}</div>
+        <h1 class="w2-title">Ton coach nutrition<br>& sport, <span>dans ta poche.</span></h1>
+        <p class="w2-lead">Mange mieux, progresse plus vite, sans prise de tête.</p>
+        <div class="w2-list">
+          ${feats.map((f, i) => `
+            <div class="w2-item" style="animation-delay:${0.15 + i * 0.08}s">
+              <div class="w2-ico">${ico(f[0])}</div>
+              <div><b>${f[1]}</b><span>${f[2]}</span></div>
+            </div>`).join('')}
+        </div>
+        <div class="w2-actions">
+          <button class="btn" data-action="start-onboarding">Créer mon profil</button>
+          <button class="btn ghost" data-action="welcome-login">J’ai déjà un compte</button>
+        </div>
+      </div>`;
+  }
+
+  function renderLogin(){
+    return `
+      <div class="screen ob">
+        <button class="ob-back" data-action="ob-home">‹ Retour</button>
+        <div class="ob-logo">${logoMark()}</div>
+        <h1 class="ob-title">Content de te revoir</h1>
+        <p class="ob-lead">Connecte-toi pour retrouver ton profil, tes repas et tes séances.</p>
+        ${renderCloudCard()}
+      </div>`;
+  }
+
+  const OB_STEPS = ['Toi', 'Ton quotidien', 'Ton sport', 'Ton objectif'];
+
+  function obChoice(field, val, label, sub, icon){
+    const on = String(state.ob.data[field]) === String(val);
+    return `<button type="button" class="ob-choice ${on ? 'on' : ''}" data-action="ob-set" data-field="${field}" data-val="${val}">
+      ${icon ? `<span class="ob-choice-ico">${ico(icon)}</span>` : ''}
+      <span class="ob-choice-txt"><b>${label}</b>${sub ? `<span>${sub}</span>` : ''}</span>
+      <span class="ob-radio"></span>
+    </button>`;
+  }
+  function obChip(field, val, label){
+    const on = String(state.ob.data[field]) === String(val);
+    return `<button type="button" class="ob-chip ${on ? 'on' : ''}" data-action="ob-set" data-field="${field}" data-val="${val}">${label}</button>`;
+  }
+  function obInput(field, label, ph, mode){
+    const v = state.ob.data[field];
+    return `<div class="field"><label>${label}</label><input type="text" inputmode="${mode || 'text'}" data-ob="${field}" value="${v != null ? escHtml(String(v)) : ''}" placeholder="${ph}"></div>`;
+  }
+
+  function renderOnboarding(){
+    const ob = state.ob;
+    const d = ob.data;
+    if(ob.step === 5) return renderObResult();
+    let body = '';
+    if(ob.step === 1){
+      body = `
+        <h1 class="ob-title">Faisons connaissance</h1>
+        <p class="ob-lead">Ces infos servent à calculer ton métabolisme.</p>
+        ${obInput('prenom', 'Prénom', 'Ton prénom')}
+        <div class="field"><label>Sexe</label><div class="ob-chips">${obChip('sexe','homme','Homme')}${obChip('sexe','femme','Femme')}</div></div>
+        <div class="field-row">
+          ${obInput('age', 'Âge', '25', 'numeric')}
+          ${obInput('poids', 'Poids (kg)', '75', 'decimal')}
+          ${obInput('taille', 'Taille (cm)', '178', 'numeric')}
+        </div>`;
+    } else if(ob.step === 2){
+      body = `
+        <h1 class="ob-title">Ton quotidien</h1>
+        <p class="ob-lead">En dehors du sport, comment se passent tes journées ?</p>
+        <div class="ob-choices">
+          ${obChoice('metier','bureau','Plutôt assis','Bureau, études, télétravail','user')}
+          ${obChoice('metier','mixte','Mixte','Assis et debout selon les moments','arrow')}
+          ${obChoice('metier','debout','Debout, en mouvement','Vente, restauration, soins…','run')}
+          ${obChoice('metier','physique','Très physique','Chantier, manutention, livraison…','dumbbell')}
+        </div>
+        ${obInput('pas', 'Pas par jour en moyenne (optionnel)', 'Ex : 8000', 'numeric')}`;
+    } else if(ob.step === 3){
+      body = `
+        <h1 class="ob-title">Ton sport</h1>
+        <p class="ob-lead">Combien de séances par semaine, en moyenne ?</p>
+        <div class="ob-chips ob-chips-num">${[0,1,2,3,4,5,6,7].map(n => obChip('seances', n, String(n))).join('')}</div>
+        <div class="field" style="margin-top:16px;"><label>Durée d’une séance</label><div class="ob-chips">${[30,45,60,75,90,120].map(n => obChip('dureeSeance', n, n + ' min')).join('')}</div></div>
+        <div class="field"><label>Type d’entraînement</label>
+          <div class="ob-choices">
+            ${obChoice('typeSport','muscu','Musculation','Poids, machines, poids du corps','dumbbell')}
+            ${obChoice('typeSport','mixte','Mixte','Muscu + cardio, sports collectifs','refresh')}
+            ${obChoice('typeSport','endurance','Endurance','Course, vélo, natation…','run')}
+          </div>
+        </div>`;
+    } else if(ob.step === 4){
+      const r = d.objectif === 'perte'
+        ? [['doux','Doux','~0,25 kg/sem'],['modere','Modéré','~0,5 kg/sem'],['rapide','Rapide','~0,75 kg/sem']]
+        : d.objectif === 'prise' ? [['propre','Propre','~0,2 kg/sem'],['standard','Plus rapide','~0,35 kg/sem']] : null;
+      body = `
+        <h1 class="ob-title">Ton objectif</h1>
+        <p class="ob-lead">On ajuste tes calories et tes protéines en fonction.</p>
+        <div class="ob-choices">
+          ${obChoice('objectif','perte','Perdre du gras','Déficit maîtrisé, protéines élevées','down')}
+          ${obChoice('objectif','recompo','Recomposition','Perdre du gras et prendre du muscle','refresh')}
+          ${obChoice('objectif','maintien','Maintien','Garder ta forme actuelle','target')}
+          ${obChoice('objectif','prise','Prendre du muscle','Léger surplus, prise propre','up')}
+        </div>
+        ${r ? `<div class="field" style="margin-top:14px;"><label>Rythme</label><div class="ob-chips">${r.map(x => obChip('rythme', x[0], `${x[1]} <small>${x[2]}</small>`)).join('')}</div></div>` : ''}
+        ${obInput('masseGrasse', 'Masse grasse en % (optionnel, plus précis)', 'Ex : 15', 'decimal')}`;
+    }
+    return `
+      <div class="screen ob">
+        <div class="ob-top">
+          <button class="ob-back" data-action="${ob.step === 1 ? 'ob-home' : 'ob-prev'}">‹</button>
+          <div class="ob-progress"><i style="width:${ob.step / 4 * 100}%"></i></div>
+          <span class="ob-count">${ob.step}/4</span>
+        </div>
+        <div class="ob-kicker">${OB_STEPS[ob.step - 1]}</div>
+        ${body}
+        ${state.obError ? `<div class="ob-error">${state.obError}</div>` : ''}
+        <button class="btn ob-next" data-action="ob-next">${ob.step === 4 ? 'Calculer mes objectifs' : 'Continuer'}</button>
+      </div>`;
+  }
+
+  function renderObResult(){
+    const t = state.profile.targets;
+    const m = t.meta || {};
+    const prenom = state.profile.prenom ? escHtml(state.profile.prenom) : '';
+    return `
+      <div class="screen ob ob-result">
+        <div class="ob-calc">
+          ${['Métabolisme de base', 'Dépense quotidienne', 'Ajustement à ton objectif', 'Répartition des macros'].map((s, i) => `
+            <div class="ob-calc-line" style="animation-delay:${0.2 + i * 0.35}s">${ico('check')} ${s}</div>`).join('')}
+        </div>
+        <div class="ob-res" style="animation-delay:1.7s">
+          <div class="ob-kicker">${prenom ? prenom + ', ton' : 'Ton'} objectif quotidien</div>
+          <div class="ob-kcal"><span data-count="${t.calories}">0</span><small>kcal</small></div>
+          <div class="ob-macros">
+            <div><b style="color:var(--protein)"><span data-count="${t.protein}">0</span> g</b><span>protéines</span></div>
+            <div><b style="color:var(--carbs)"><span data-count="${t.carbs}">0</span> g</b><span>glucides</span></div>
+            <div><b style="color:var(--fat)"><span data-count="${t.fat}">0</span> g</b><span>lipides</span></div>
+          </div>
+          <p class="ob-lead">Dépense estimée ${m.tdee || '–'} kcal/jour. Le détail du calcul est dans ton Profil.</p>
+          <button class="btn" data-action="ob-finish">C’est parti</button>
+        </div>
+      </div>`;
+  }
+
+  function obValidate(step){
+    const d = state.ob.data;
+    const num = v => parseFloat(String(v == null ? '' : v).replace(',', '.'));
+    if(step === 1){
+      if(!(num(d.age) >= 12 && num(d.age) <= 100)) return 'Indique ton âge.';
+      if(!(num(d.poids) >= 30 && num(d.poids) <= 300)) return 'Indique ton poids en kg.';
+      if(!(num(d.taille) >= 120 && num(d.taille) <= 230)) return 'Indique ta taille en cm.';
+    }
+    return null;
+  }
+
+  async function obFinish(){
+    const d = state.ob.data;
+    const num = v => parseFloat(String(v == null ? '' : v).replace(',', '.'));
+    const mg = num(d.masseGrasse);
+    const profile = {
+      prenom: (d.prenom || '').trim(), nom: '', photo: null,
+      age: Math.round(num(d.age)), sexe: d.sexe || 'homme', poids: num(d.poids), taille: Math.round(num(d.taille)),
+      metier: d.metier || 'bureau', pas: parseInt(d.pas, 10) || null,
+      seances: parseInt(d.seances, 10) || 0, dureeSeance: parseInt(d.dureeSeance, 10) || 60, typeSport: d.typeSport || 'muscu',
+      objectif: d.objectif || 'maintien', rythme: (d.objectif === 'perte' || d.objectif === 'prise') ? (d.rythme || (d.objectif === 'prise' ? 'propre' : 'modere')) : null,
+      masseGrasse: mg > 3 && mg < 60 ? mg : null,
+    };
+    profile.targets = computeTargets(profile);
+    await saveProfile(profile);
+    state.ob.step = 5;
+    render();
+  }
+
   /* ---------------------------------------------------------------------
      EXERCICES PERSONNALISÉS & RPE
   --------------------------------------------------------------------- */
@@ -4760,7 +5372,7 @@
       return `
         ${finishedToday.map(s => renderFinishedTodayCard(s)).join('')}
         <div class="card">
-          <div class="empty-state">Aucune séance en cours aujourd'hui.<br>Lance-toi 💪</div>
+          ${emptyState('session', 'Pas encore de séance aujourd’hui', 'Lance-toi : chaque séance compte.')}
           <button class="btn" data-action="start-session" style="margin-top:6px;">Démarrer une séance</button>
         </div>
       `;
@@ -4859,7 +5471,7 @@
           <span style="font-family:var(--font-mono); color:var(--ink-faint); text-transform:none; font-size:12px; font-weight:400;">${todayActivities.length}</span>
         </div>
         ${todayActivities.length === 0 ? `
-          <div class="empty-state">Aucune activité enregistrée aujourd'hui.</div>
+          ${emptyState('activity', 'Aucune activité aujourd’hui', 'Course, vélo, foot… ajoute-les pour ajuster tes calories.')}
         ` : todayActivities.slice().reverse().map(a => `
           <div class="meal-entry">
             <div class="meal-entry-info">
@@ -5213,13 +5825,14 @@
     return `
       <div class="screen">
         <h1 class="page-title">Historique</h1>
+        ${renderConsistencyCard()}
         ${renderWeightCard()}
         ${renderMacroChart()}
         <div class="card" data-action="open-weekly-recap" style="cursor:pointer;">
           <div class="card-title"><span>Bilan hebdomadaire</span><span class="badge success">Voir</span></div>
           <div class="exo-meta">Nutrition et entraînement de ta dernière semaine complète.</div>
         </div>
-        ${dates.length === 0 ? `<div class="card"><div class="empty-state">Pas encore d'historique. Reviens ici après avoir enregistré quelques journées.</div></div>` : dates.map(dateKey => {
+        ${dates.length === 0 ? `<div class="card">${emptyState('history', 'Ton historique arrive', 'Il se remplit dès tes premières journées suivies.')}</div>` : dates.map(dateKey => {
           const totals = dayTotals(dateKey);
           const pct = Math.min(totals.kcal / t.calories, 1);
           const d = new Date(dateKey + 'T00:00:00');
@@ -5398,7 +6011,12 @@
     }
 
     if(state.screen === 'welcome'){
-      root.innerHTML = renderWelcome();
+      root.innerHTML = iconifyEmojis(renderWelcome());
+      return;
+    }
+    if(state.screen === 'onboarding' || state.screen === 'login'){
+      root.innerHTML = iconifyEmojis(state.screen === 'login' ? renderLogin() : renderOnboarding());
+      if(root.classList.contains('screen-enter') || state.ob && state.ob.step === 5) animateCounters();
       return;
     }
 
@@ -5417,9 +6035,9 @@
 
     const showNav = !!state.profile;
 
-    root.innerHTML = `
+    root.innerHTML = iconifyEmojis(`
       <div class="topbar">
-        <div class="brand-mark">Nutri<b>Panel</b></div>
+        <div class="brand-mark">${logoMark()}<span>Nutri<b>Panel</b></span></div>
         <div class="topbar-right">
           <div class="date">${new Date().toLocaleDateString('fr-FR', { weekday:'long', day:'numeric', month:'long' })}</div>
           <button class="settings-btn" data-action="open-settings" aria-label="Réglages">${iconSettings()}</button>
@@ -5439,9 +6057,10 @@
       ` : ''}
       ${state.weeklyRecapOpen ? renderWeeklyRecapSheet() : ''}
       ${state.settingsOpen ? renderSettingsSheet() : ''}
-    `;
+    `);
 
     attachInputFocus(focusInfo);
+    if(root.classList.contains('screen-enter')) animateCounters();
   }
 
   function renderSettingsSheet(){
@@ -5461,7 +6080,6 @@
           </div>
 
 
-          <div class="manual-note">Les émoticônes (😌 💪 🎉…) gardent leurs couleurs d'origine, propres au système — seules les couleurs de l'interface sont personnalisables.</div>
 
           <button class="btn" data-action="apply-theme" style="margin-top:8px; margin-bottom:8px;">Appliquer</button>
           <button class="btn secondary" data-action="reset-theme" style="margin-bottom:8px;">Réinitialiser les couleurs</button>
@@ -5489,8 +6107,10 @@
   /* ---------------------------------------------------------------------
      ACTIONS
   --------------------------------------------------------------------- */
+  let badgeTimer = null;
   document.addEventListener('click', async (e) => {
     unlockAudio();
+    if(state.profile){ clearTimeout(badgeTimer); badgeTimer = setTimeout(checkNewBadges, 900); }
     if(e.target.classList && e.target.classList.contains('tech-panel')){
       closeTechOverlay();
       return;
@@ -5545,8 +6165,54 @@
     }
 
     else if(action === 'start-onboarding'){
-      state.screen = 'profile';
+      state.ob = { step: 1, data: { sexe: 'homme', metier: 'bureau', seances: 3, dureeSeance: 60, typeSport: 'muscu', objectif: 'maintien' } };
+      state.obError = '';
+      state.screen = 'onboarding';
       render();
+    }
+
+    else if(action === 'welcome-login'){
+      state.screen = 'login';
+      render();
+    }
+
+    else if(action === 'ob-home'){
+      state.screen = 'welcome';
+      render();
+    }
+
+    else if(action === 'ob-set'){
+      const f = el.dataset.field;
+      state.ob.data[f] = el.dataset.val;
+      if(f === 'objectif') state.ob.data.rythme = null;
+      haptic('light');
+      render();
+    }
+
+    else if(action === 'ob-prev'){
+      state.ob.step = Math.max(1, state.ob.step - 1);
+      state.obError = '';
+      render();
+    }
+
+    else if(action === 'ob-next'){
+      const err = obValidate(state.ob.step);
+      if(err){ state.obError = err; render(); return; }
+      state.obError = '';
+      if(state.ob.step < 4){ state.ob.step++; window.scrollTo(0, 0); render(); }
+      else { await obFinish(); haptic('success'); }
+    }
+
+    else if(action === 'ob-finish'){
+      state.ob = null;
+      state.screen = 'today';
+      render();
+      confetti();
+    }
+
+    else if(action === 'close-record'){
+      const o = document.querySelector('.record-overlay');
+      if(o) o.remove();
     }
 
     else if(action === 'nav'){
@@ -5835,9 +6501,12 @@
       let savedNew = false;
       if(saveCustom) savedNew = await saveCustomExercise(group, exercise);
       await saveSession(session);
-      state.justAddedExoId = session.exercises[session.exercises.length - 1].id;
+      const added = session.exercises[session.exercises.length - 1];
+      state.justAddedExoId = added.id;
+      const nowE = e1rm(added.weight, added.reps), beforeE = bestE1rm(added.exercise, added.id);
       haptic('success');
       render();
+      if(nowE && beforeE && nowE > beforeE + 0.05) setTimeout(() => showRecord(added, nowE, beforeE), 350);
       setTimeout(() => { state.justAddedExoId = null; }, 50);
       if(state.restDefault) startRest(state.restDefault);
       showToast(exercise + (savedNew ? ' ajouté et enregistré dans tes exercices ✓' : ' ajouté à la séance ✓'));
@@ -6252,6 +6921,10 @@
   });
 
   document.addEventListener('input', (e) => {
+    if(e.target.dataset && e.target.dataset.ob && state.ob){
+      state.ob.data[e.target.dataset.ob] = e.target.value;
+      if(state.obError){ state.obError = ''; const er = document.querySelector('.ob-error'); if(er) er.remove(); }
+    }
     if(e.target.id && /-(sets|reps|weight)$/.test(e.target.id)) delete e.target.dataset.prefilled;
     if(e.target.id === 'food-search'){
       state.searchQuery = e.target.value;
